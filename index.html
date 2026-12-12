@@ -38,7 +38,7 @@ header small{display:block;font:500 12px Barlow,sans-serif;color:#B3B3B3;text-tr
 /* ask */
 .ask{background:#fff;padding:14px 16px 12px;border-bottom:1px solid var(--line)}
 .ask label{display:block;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
-.abar{display:flex;gap:8px}
+.old-abar{display:flex;gap:8px}
 .abar input{flex:1;height:54px;border:2.5px solid #000;border-radius:0;padding:0 14px;font-size:18px;font-weight:500;background:#fff;-webkit-appearance:none}
 .abar input::placeholder{color:#8C8C8C}
 .mic{width:54px;height:54px;flex:none;border:0;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center}
@@ -57,6 +57,33 @@ header small{display:block;font:500 12px Barlow,sans-serif;color:#B3B3B3;text-tr
 .ex button{text-align:left;background:#fff;border:1.5px solid var(--line);padding:12px 14px;font-size:16px;font-weight:500;display:flex;gap:10px;align-items:center}
 .ex button:hover{border-color:#000}
 .ex button::before{content:"“";font:800 28px/0 "Barlow Condensed",sans-serif;color:var(--red);transform:translateY(6px)}
+
+/* hero + composer */
+.hero{background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;min-height:calc(100svh - 64px - 60px - 168px - env(safe-area-inset-bottom));padding:24px 16px 8px}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bigmic{width:min(56vw,220px);aspect-ratio:1;border-radius:50%;border:0;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 0 0 14px rgba(217,11,45,.12),0 0 0 28px rgba(217,11,45,.06);margin:30px 0 26px;transition:transform .15s}
+.bigmic:hover{background:#B00924}.bigmic:active{transform:scale(.96)}
+.herot{margin:0;font:800 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.heros{margin:0;color:var(--soft);font-size:15px;max-width:300px}
+.ask{border-bottom:0}
+.comp{display:flex;align-items:center;gap:4px;background:var(--bg2);border:1.5px solid #D9D9D9;border-radius:28px;padding:5px 5px 5px 18px;transition:border-color .15s,box-shadow .15s}
+.comp:focus-within{border-color:#000;box-shadow:0 2px 10px rgba(0,0,0,.08);background:#fff}
+.comp input{flex:1;height:44px;border:0;background:transparent;font-size:17px;font-weight:500;outline:none;-webkit-appearance:none}
+.comp input::placeholder{color:#8C8C8C}
+.cmic{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:transparent;color:#000;display:flex;align-items:center;justify-content:center}
+.cmic:hover{background:#E6E6E6}
+.send{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center}
+.send:disabled{background:#CCC;cursor:default}
+.histb{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:1.5px solid #000;border-radius:20px;background:#fff;font-weight:700;font-size:14px}
+.histb:hover{background:#000;color:#fff}
+.vrow{margin-top:10px}
+.hlist{display:flex;flex-direction:column;gap:1px;background:var(--line)}
+.hitem{background:#fff;border:0;text-align:left;padding:12px 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%}
+.hitem:hover{background:var(--bg2)}
+.hitem b{font-size:16px}
+.hitem small{color:var(--soft);font-size:13px;white-space:nowrap}
+.hitem span{grid-column:1/-1;font-size:13px;color:var(--mut)}
+.hempty{padding:24px 4px;color:var(--soft);text-align:center}
 
 /* results */
 main{padding:0 0 16px}
@@ -189,10 +216,18 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
 
 <main>
 <div id="find">
- <div class="ask"><div class="wrap">
-  <label for="ai">What do you know about the customer?</label>
-  <form class="abar" id="af" autocomplete="off"><input id="ai" type="text" enterkeyhint="search" placeholder="e.g. junior, 90 lb, P28, under 200" autocapitalize="off" spellcheck="false"><button class="mic" id="mic" type="button" aria-label="Speak instead"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form>
-  <div class="vrow"><span id="vhint">Type or tap the mic. Add facts one at a time or all at once.</span><div class="lang" role="group" aria-label="Voice language"><button type="button" data-l="en-CA" aria-pressed="true">EN</button><button type="button" data-l="fr-CA" aria-pressed="false">FR</button></div></div>
+ <div class="hero" id="hero"><div class="wrap">
+  <button class="bigmic" id="bigmic" type="button" aria-label="Tap to talk"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+  <p class="herot">Tap to talk</p>
+  <p class="heros">Say what you know about the customer: size, weight, curve, budget, how they shoot.</p>
+ </div></div>
+ <div class="ask" id="askbox"><div class="wrap">
+  <form class="comp" id="af" autocomplete="off">
+   <input id="ai" type="text" enterkeyhint="send" placeholder="Describe the customer…" aria-label="Describe the customer" autocapitalize="off" spellcheck="false">
+   <button class="cmic" id="mic" type="button" aria-label="Speak instead"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+   <button class="send" id="send" type="submit" aria-label="Send" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  </form>
+  <div class="vrow"><button class="histb" id="histb" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Show history</button><div class="lang" role="group" aria-label="Voice language"><button type="button" data-l="en-CA" aria-pressed="true">EN</button><button type="button" data-l="fr-CA" aria-pressed="false">FR</button></div></div>
   <div id="chips"></div>
  </div></div>
  <section class="pane"><div class="wrap" id="out"></div></section>
@@ -247,6 +282,7 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
 
 <div class="cbar" id="cbar" hidden><span id="ccount"></span><button class="clr" id="cclr" type="button">Clear</button><button class="go" id="cgo" type="button">Compare</button></div>
 <div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="Compare sticks"><div class="top"><h2>Compare</h2><button class="x" id="cclose" type="button">Close</button></div><div class="cmp" id="cmp"></div></div></div>
+<div class="ov" id="hv" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="History"><div class="top"><h2>History</h2><div style="display:flex;gap:8px"><button class="x" id="hclr" type="button">Clear</button><button class="x" id="hclose" type="button">Close</button></div></div><div id="hlist"></div></div></div>
 <div class="vo" id="vo" hidden role="dialog" aria-modal="true" aria-label="Listening"><div class="ring"><button class="big" id="vstop" type="button" aria-label="Stop listening"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><div class="st" id="vst">Listening…</div><p id="vtx"></p><div class="hint">Tap the mic when you're done</div></div>
 <div class="toast" id="toast" hidden role="status"></div>
 
@@ -462,7 +498,8 @@ function rowCard(x,showWhy){const m=x.m,s=x.s,st=SL[m.sc];
 const EX=["Junior, 90 lb, uses a P92, under 200","D-man, heavy shot, likes TRUE, around 400","CCM or Bauer, quick release, P28, under 300","Senior mid kick, best deal"];
 function renderOut(){
  const o=document.getElementById("out");
- if(!anySet()){o.innerHTML=`<div class="uh" style="margin:2px 0 8px">Try one of these</div><div class="ex">${EX.map(e=>`<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join("")}</div><p class="note" style="margin-top:14px">Or browse <a href="#models" data-go="models">all ${M.length} sticks</a>. Store stock is not verified here, check the POS.</p>`;return}
+ const empty=!anySet();document.getElementById("hero").hidden=!empty;
+ if(empty){o.innerHTML=`<p class="note" style="text-align:center;margin:8px 0 0">Or browse <a href="#models" data-go="models">all ${M.length} sticks</a>. Store stock is not verified here, check the POS.</p>`;return}
  const r=results();const strict=P.strict;
  const list=strict?r.exact:r.all;
  let h="";
@@ -491,18 +528,28 @@ function renderAll(){P=merge(B,live);renderChips();renderOut();renderCmpBar()}
 
 /* ---------- input ---------- */
 const ai=document.getElementById("ai");
-const commit=()=>{if(!ai.value.trim())return;const p=parse(ai.value);B=merge(B,p);live={};ai.value="";shown=10;save();renderAll()};
-ai.addEventListener("input",()=>{live=parse(ai.value);shown=10;renderAll()});
+let H=[],sess=null;try{H=JSON.parse(localStorage.getItem("sfg3h")||"[]")}catch(e){}
+const saveH=()=>{try{localStorage.setItem("sfg3h",JSON.stringify(H.slice(0,40)))}catch(e){}};
+function logH(txt){if(!sess){sess=Date.now().toString(36);H.unshift({id:sess,t:Date.now(),said:[],p:null})}const e=H.find(x=>x.id===sess);if(!e)return;if(txt)e.said.push(txt.trim());e.p=JSON.parse(JSON.stringify(B));e.t=Date.now();H=[e,...H.filter(x=>x!==e)];if(!chipList(B).length)H=H.filter(x=>x!==e);saveH()}
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);if(m<1)return"just now";if(m<60)return m+" min ago";const h=Math.round(m/60);if(h<24)return h+" h ago";const d=new Date(t);return d.toLocaleDateString(undefined,{month:"short",day:"numeric"})+" "+d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})};
+const hv=document.getElementById("hv");
+function renderH(){document.getElementById("hlist").innerHTML=H.length?`<div class="hlist">${H.map(e=>`<button class="hitem" type="button" data-h="${e.id}"><b>${esc(chipList(Object.assign(blank(),e.p)).map(c=>c[1]).join(" · "))}</b><small>${ago(e.t)}</small>${e.said.length?`<span>“${esc(e.said.join(" · "))}”</span>`:""}</button>`).join("")}</div>`:`<p class="hempty">No searches yet. Each customer you look up is saved here on this phone.</p>`}
+document.getElementById("histb").addEventListener("click",()=>{if(ai.value.trim())commit();renderH();hv.hidden=false;document.getElementById("hclose").focus()});
+document.getElementById("hclose").addEventListener("click",()=>hv.hidden=true);
+hv.addEventListener("click",e=>{if(e.target===hv){hv.hidden=true;return}const b=e.target.closest("[data-h]");if(!b)return;const en=H.find(x=>x.id===b.dataset.h);if(!en)return;B=Object.assign(blank(),en.p);sess=en.id;live={};ai.value="";shown=10;save();hv.hidden=true;show("find");renderAll()});
+document.getElementById("hclr").addEventListener("click",()=>{H=[];sess=null;saveH();renderH()});
+const commit=()=>{if(!ai.value.trim())return;const txt=ai.value;const p=parse(txt);B=merge(B,p);live={};ai.value="";sendB.disabled=true;shown=10;save();logH(txt);renderAll()};
+const sendB=document.getElementById("send");
+ai.addEventListener("input",()=>{sendB.disabled=!ai.value.trim();live=parse(ai.value);shown=10;renderAll()});
 document.getElementById("af").addEventListener("submit",e=>{e.preventDefault();commit();ai.blur()});
 ai.addEventListener("blur",()=>{if(ai.value.trim())commit()});
 const RM={brand:p=>p.brand=[],bud:p=>p.bud=null,cc:p=>{p.cc="";p.cn=""},kick:p=>{p.kick=null;p.kfrom=null},cat:p=>p.cat=null,wt:p=>{p.wt="";p.cut=null},cut:p=>p.cut=null,shot:p=>p.shot=null,pos:p=>p.pos=null,lvl:p=>p.lvl=null,age:p=>p.age=null};
-document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;commit();RM[b.dataset.rm](B);shown=10;save();renderAll()});
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;commit();RM[b.dataset.rm](B);shown=10;save();logH("");renderAll()});
 document.getElementById("out").addEventListener("click",e=>{
- const ex=e.target.closest("[data-ex]");if(ex){ai.value=ex.dataset.ex;commit();return}
- if(e.target.closest("#tog,#tog2")){B.strict=!B.strict;shown=10;save();renderAll();return}
+  if(e.target.closest("#tog,#tog2")){B.strict=!B.strict;shown=10;save();renderAll();return}
  if(e.target.closest("#more")){shown+=10;renderOut();return}
  const g=e.target.closest("[data-go]");if(g){e.preventDefault();show(g.dataset.go)}});
-document.getElementById("newc").addEventListener("click",()=>{B=blank();live={};ai.value="";shown=10;cmpSel=[];save();show("find");renderAll();scrollTo(0,0)});
+document.getElementById("newc").addEventListener("click",()=>{sess=null;B=blank();live={};ai.value="";shown=10;cmpSel=[];save();show("find");renderAll();scrollTo(0,0)});
 
 /* ---------- voice ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -510,7 +557,7 @@ const vo=document.getElementById("vo"),vtx=document.getElementById("vtx"),vst=do
 let rec=null,heard="";
 const toast=t=>{const el=document.getElementById("toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,4500)};
 const stopV=()=>{try{rec&&rec.stop()}catch(e){}};
-document.getElementById("mic").addEventListener("click",()=>{
+function startVoice(){
  if(!SR){toast("Voice isn't available in this browser. Open the phone site in Chrome or Safari, or type instead.");ai.focus();return}
  heard="";vtx.textContent="";vst.textContent=vlang==="fr-CA"?"J'écoute…":"Listening…";vo.hidden=false;
  rec=new SR();rec.lang=vlang;rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
@@ -518,7 +565,9 @@ document.getElementById("mic").addEventListener("click",()=>{
  rec.onerror=ev=>{vo.hidden=true;live={};renderAll();toast(ev.error==="not-allowed"||ev.error==="service-not-allowed"?"Microphone blocked. Allow it for this site, or type instead.":ev.error==="no-speech"?"Didn't hear anything. Tap the mic and try again.":"Voice didn't work here. Type instead.")};
  rec.onend=()=>{vo.hidden=true;if(heard.trim()){ai.value=heard;commit()}else{live={};renderAll()}};
  try{rec.start()}catch(e){vo.hidden=true;toast("Voice didn't start. Type instead.")}
-});
+}
+document.getElementById("mic").addEventListener("click",startVoice);
+document.getElementById("bigmic").addEventListener("click",startVoice);
 document.getElementById("vstop").addEventListener("click",stopV);
 vo.addEventListener("click",e=>{if(e.target===vo)stopV()});
 const langEl=document.querySelector(".lang");
@@ -540,7 +589,7 @@ document.getElementById("cgo").addEventListener("click",()=>{const ms=cmpSel.map
 const closeOv=()=>{ov.hidden=true};
 document.getElementById("cclose").addEventListener("click",closeOv);
 ov.addEventListener("click",e=>{if(e.target===ov)closeOv()});
-addEventListener("keydown",e=>{if(e.key==="Escape"){closeOv();stopV()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeOv();stopV();hv.hidden=true}});
 
 /* ---------- curves ---------- */
 const cb=document.getElementById("cb"),cc=document.getElementById("cc");
