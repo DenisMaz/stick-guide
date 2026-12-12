@@ -2,215 +2,266 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
 <meta name="robots" content="noindex,nofollow">
-<title>Stick floor guide</title>
-<meta name="claude:search" content="A phone app for hockey store staff that ranks about 85 hockey sticks against a customer's profile: size, weight, how they shoot, kick feel, position, level, budget, brand and new-vs-deal, all optional. It shows a match percentage with reasons, a flex suggestion, curve conversion across Bauer, CCM, Warrior, TRUE and Sherwood, and a side-by-side compare. Ice-white with blue-line and red-line colours. Also called a stick finder, stick advisor or sales assistant.">
+<title>Stick Finder</title>
+<meta name="claude:search" content="A phone app for hockey store staff: type or say what you know about the customer (brand, budget, curve, kick, size, weight, position, shot) and it picks the best hockey stick from about 85 Bauer, CCM, Warrior, TRUE and Sherwood models, with alternatives, curve conversion, flex suggestion and compare. Black, white and red, Barlow type. Also called a stick floor guide or stick advisor.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1620);--ice:light-dark(#eaf2fb,#16222f);--ink:light-dark(#0f1b28,#e8eef5);--mut:light-dark(#566577,#9fb0c2);--blue:light-dark(#0b3d91,#7fa8ec);--red:light-dark(#c8102e,#ff5a6e);--line:light-dark(#d5dfea,#2a3a4c);--card:light-dark(#ffffff,#121e2b);--good:light-dark(#1d7a46,#6fd39a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--red:#D90B2D;--ink:#000;--mut:#4D4D4D;--soft:#666;--line:#E6E6E6;--bg2:#F2F2F2;--good:#00804F;--blue:#3355FF;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
-button,select,input{font:inherit;color:inherit}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg2);color:var(--ink);font:16px/1.45 Barlow,Arial,sans-serif;overflow-x:clip;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,Arial,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut)}.stack td:empty{display:none}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:#000;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+header .wrap{display:flex;align-items:center;gap:10px}
+header h1{font-size:24px;flex:1}
+header h1 span{color:var(--red)}
+header small{display:block;font:500 12px Barlow,sans-serif;color:#B3B3B3;text-transform:none}
+.newc{height:40px;padding:0 12px;border:1.5px solid #fff;background:transparent;color:#fff;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.3px;display:flex;align-items:center;gap:6px}
+.newc:hover{background:#fff;color:#000}
+
+/* ask */
+.ask{background:#fff;padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+.ask label{display:block;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.abar{display:flex;gap:8px}
+.abar input{flex:1;height:54px;border:2.5px solid #000;border-radius:0;padding:0 14px;font-size:18px;font-weight:500;background:#fff;-webkit-appearance:none}
+.abar input::placeholder{color:#8C8C8C}
+.mic{width:54px;height:54px;flex:none;border:0;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center}
+.mic:hover{background:#B00924}
+.vrow{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;font-size:13px;color:var(--soft)}
+.lang{display:flex;border:1.5px solid #000}
+.lang button{border:0;background:#fff;height:30px;padding:0 10px;font-size:12px;font-weight:700}
+.lang button[aria-pressed=true]{background:#000;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:#000;color:#fff;border:0;height:34px;padding:0 6px 0 11px;font-size:14px;font-weight:600}
+.chip svg{opacity:.75}
+.chip:hover svg{opacity:1}
+.chip.live{background:#fff;color:#000;border:1.5px dashed #000;padding-right:11px}
+.uh{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin:12px 0 -4px}
+.ex{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.ex button{text-align:left;background:#fff;border:1.5px solid var(--line);padding:12px 14px;font-size:16px;font-weight:500;display:flex;gap:10px;align-items:center}
+.ex button:hover{border-color:#000}
+.ex button::before{content:"“";font:800 28px/0 "Barlow Condensed",sans-serif;color:var(--red);transform:translateY(6px)}
+
+/* results */
+main{padding:0 0 16px}
+section.pane{padding:12px 16px}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:4px 0 10px}
+.rhead h2{font-size:20px}
+.tog{background:none;border:0;padding:6px 0;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.helpers{display:grid;gap:8px;margin-bottom:12px}
+.hb{background:#fff;padding:12px 14px;border-left:4px solid #000}
+.hb h3{font-size:14px;letter-spacing:.6px;color:var(--mut)}
+.hb .big{font:800 30px/1 "Barlow Condensed",sans-serif}
+.hb p{margin:4px 0 0;font-size:13px;color:var(--soft)}
+.cmini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px;text-align:center}
+.cmini div{background:var(--bg2);padding:6px 2px;font-size:11px;color:var(--soft)}
+.cmini strong{display:block;font-size:14px;color:#000;overflow-wrap:anywhere}
+
+.best{background:#000;color:#fff;border-top:6px solid var(--red);padding:16px;display:flex;flex-direction:column;gap:10px}
+.best .lbl{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red)}
+.best .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.best h2{font-size:26px;flex:1 1 auto;overflow-wrap:anywhere}
+.best .pr{flex:none;font:800 28px/1 "Barlow Condensed",sans-serif;white-space:nowrap;text-align:right}
+.pr.long{font-size:17px!important;line-height:1.15!important;white-space:normal!important;max-width:7.5em;text-align:right}
+.best .pr small{display:block;font:500 12px Barlow,sans-serif;color:#B3B3B3;text-transform:none}
+.best ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:15px}
+.best li.n{color:#B3B3B3}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:12px;font-weight:700;padding:3px 7px;border:1px solid currentColor;text-transform:uppercase;letter-spacing:.3px}
+.tag.cur{color:var(--good)}.best .tag.cur{color:#3DDC97}
+.tag.clr{color:var(--red)}.best .tag.clr{color:#FF5A72}
+.acts{display:flex;gap:8px}
+.btn{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:14px;text-transform:uppercase;text-decoration:none;border:2px solid #000;background:#000;color:#fff;padding:0 10px;text-align:center}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn.ghost{background:transparent;color:#000}
+.best .btn.ghost{color:#fff;border-color:#fff}
+.btn[aria-pressed=true]{background:var(--good);border-color:var(--good);color:#fff}
+details.spec>summary{list-style:none;cursor:pointer;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px;display:inline-flex;align-items:center;gap:4px;padding:4px 0}
+details.spec>summary::-webkit-details-marker{display:none}
+details.spec>summary::after{content:"+";font-size:16px}
+details.spec[open]>summary::after{content:"–"}
+dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;margin:8px 0 4px;font-size:14px}
+dt{color:var(--soft);font-weight:600}.best dt{color:#B3B3B3}
+dd{margin:0}
+
+.alts-h{font-size:18px;margin:18px 0 8px}
+.alt{background:#fff;border-left:5px solid var(--kc,#000);padding:12px 14px;margin-bottom:8px}
+.alt .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.alt b.nm{font-size:17px;line-height:1.2}
+.alt .pr{font:800 22px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.alt .diff{font-size:14px;color:var(--mut);margin-top:3px}
+.alt .diff .x{color:var(--red)}
+
+.row{background:#fff;border-left:5px solid var(--kc,#000);margin-bottom:6px}
+.row>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:11px 14px;align-items:center}
+.row>summary::-webkit-details-marker{display:none}
+.row .nm{font-weight:700;font-size:16px;line-height:1.2}
+.row .pr{font:800 20px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.row .meta{font-size:13px;color:var(--soft)}
+.row .st{font-size:12px;font-weight:700;text-transform:uppercase;text-align:right}
+.row .st.cur{color:var(--good)}.row .st.clr{color:var(--red)}
+.row .inner{padding:0 14px 14px}
+.row .why{font-size:13px;margin-top:2px}
+.why .y{color:var(--good)}.why .n{color:var(--red)}
+.more{width:100%;height:46px;border:2px solid #000;background:#fff;font-weight:700;text-transform:uppercase;font-size:14px;margin-top:4px}
+.empty{background:#fff;padding:18px;text-align:center}
+.empty p{margin:0 0 10px}
+
+/* other panes */
+.pane h2.t{font-size:24px;margin:6px 0 10px}
+.pane h3.t{font-size:18px;margin:20px 0 8px}
+.note{font-size:13px;color:var(--soft)}
+.fld{height:48px;border:2px solid #000;border-radius:0;padding:0 10px;background:#fff;font-size:16px;width:100%;-webkit-appearance:none}
+.cv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res{display:grid;gap:1px;background:var(--line);margin-top:10px}
+.res div{background:#fff;display:flex;justify-content:space-between;gap:10px;padding:11px 14px}
+.res div.me{background:#000;color:#fff}
+.res span{color:var(--soft)}.res div.me span{color:#B3B3B3}
+.res strong{font-size:17px;text-align:right}
+.conf{background:#fff;padding:10px 14px;font-size:14px;margin-top:8px;border-left:4px solid var(--red)}
+.fchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-top:8px;scrollbar-width:none}
+.fchips button{flex:none;height:36px;padding:0 12px;border:1.5px solid #B3B3B3;background:#fff;font-size:14px;font-weight:600;color:var(--mut)}
+.fchips button[aria-pressed=true]{background:#000;border-color:#000;color:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 12px 2px 7.2em;position:relative}.stack td::before{content:attr(data-l);position:absolute;left:12px;width:6.5em;color:var(--soft);font-size:12px;font-weight:600;text-transform:uppercase}.stack td:empty{display:none}}
+.ladder{display:grid;gap:1px;background:var(--line)}
+.ladder div{background:#fff;display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:12px;padding:10px 14px 10px 0;align-items:center}
+.ladder i{align-self:stretch}
+.ladder small{display:block;color:var(--soft);font-size:13px}
+.ladder em{font-style:normal;font-weight:700}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:1px;background:var(--line)}
+ol.steps li{background:#fff;padding:11px 14px 11px 48px;position:relative;counter-increment:s;font-size:14px}
+ol.steps li::before{content:counter(s);position:absolute;left:14px;top:10px;font:800 22px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+ol.steps b{display:block;font-size:16px}
+.pts p{background:#fff;margin:0 0 1px;padding:10px 14px;font-size:14px}
+
+/* bottom nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#000;display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{height:60px;border:0;background:none;color:#B3B3B3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;border-top:3px solid transparent}
+nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
+
+/* compare */
+.cbar{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:25;background:#fff;border-top:2px solid #000;padding:8px 16px;display:flex;gap:8px;align-items:center}
+.cbar span{flex:1;font-weight:700}
+.cbar button{height:42px;padding:0 14px;font-weight:700;text-transform:uppercase;font-size:13px;border:2px solid #000}
+.cbar .go{background:var(--red);border-color:var(--red);color:#fff}
+.cbar .clr{background:#fff}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:900px;max-height:88vh;overflow:auto;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sheet .top h2{font-size:24px}
+.cmp{overflow-x:auto}.cmp table{min-width:520px}.cmp td:first-child{color:var(--soft);width:6.5em;font-weight:600}
+.x{height:40px;padding:0 12px;border:2px solid #000;background:#fff;font-weight:700;text-transform:uppercase;font-size:13px}
+
+/* voice overlay */
+.vo{position:fixed;inset:0;z-index:60;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px}
+.vo .ring{width:180px;height:180px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.vo .ring::before,.vo .ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);opacity:0;animation:pulse 1.8s ease-out infinite}
+.vo .ring::after{animation-delay:.9s}
+@keyframes pulse{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1);opacity:0}}
+.vo button.big{width:104px;height:104px;border-radius:50%;border:0;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.vo .st{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red)}
+.vo p{margin:0;font-size:24px;font-weight:500;text-align:center;max-width:520px;min-height:2.6em}
+.vo .hint{font-size:14px;color:#B3B3B3}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:70;background:#000;color:#fff;padding:12px 14px;font-size:14px;max-width:560px;margin:0 auto}
+</style>
 </head>
 <body>
-<style>
-header{background:var(--blue);color:#fff;border-bottom:6px solid var(--red)}
-header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:4px 16px;padding-top:12px;padding-bottom:8px}
-header h1{font-size:32px;color:#fff}
-header p{margin:0;font-size:12.5px;opacity:.85}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-top:6px;padding-bottom:6px}
-nav button{min-height:44px;border:0;border-radius:10px;background:transparent;font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;color:var(--mut);cursor:pointer}
-nav button[aria-selected=true]{background:var(--blue);color:#fff}
-</style>
-<header><div class="wrap"><div><h1>Stick floor guide</h1><p>Trio Hockey catalogue, 11 Dec 2026 · Bauer · CCM · Warrior · Sherwood · TRUE</p></div>
-<p>Online prices · Store stock not verified, check POS</p></div></header>
-<nav><div class="wrap" role="tablist">
-<button role="tab" id="t-match" data-v="match">Match</button><button role="tab" id="t-curve" data-v="curve">Curves</button><button role="tab" id="t-models" data-v="models">Models</button><button role="tab" id="t-ask" data-v="ask">Ask</button>
-</div></nav>
+<header><div class="wrap"><h1>Stick <span>Finder</span><small id="hsub"></small></h1><button class="newc" id="newc" type="button" aria-label="New customer: clear everything"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>New</button></div></header>
 
-<style>
-main{padding:14px 0 90px}
-section[hidden]{display:none}
-.mgrid{display:grid;gap:16px}
-@media(min-width:900px){.mgrid{grid-template-columns:minmax(0,400px) minmax(0,1fr);align-items:start}.prof{position:sticky;top:70px;max-height:calc(100vh - 80px);overflow:auto;padding-right:4px}}
-.prof{display:grid;gap:4px}
-.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
-.ph h2{font-size:26px;color:var(--blue)}
-.new{min-height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:600;cursor:pointer}
-.q{border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.more-h{font-size:17px;color:var(--mut);margin:12px 2px 2px}
-#qs{display:grid;gap:4px}
-.q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;padding:6px 12px}
-.q summary::-webkit-details-marker{display:none}
-.q summary b{font-family:"Barlow Condensed",sans-serif;font-size:19px}
-.q summary span{font-size:13.5px;color:var(--mut);text-align:end}
-.q summary span.set{color:var(--blue);font-weight:600}
-.q .in{padding:0 12px 12px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{min-height:44px;padding:0 13px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);cursor:pointer;font-size:15px}
-.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.hint{font-size:12.5px;color:var(--mut);margin:6px 0 0}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.fld{min-height:48px;width:100%;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
-.helper{display:grid;gap:8px;margin-top:6px}
-.hb{background:var(--ice);border-radius:12px;padding:10px 12px;font-size:14px}
-.hb h3{font-size:18px;color:var(--blue);margin-bottom:4px}
-.hb .big{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:700;color:var(--red);line-height:1}
-.cmini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:4px}
-.cmini div{background:var(--card);border-radius:8px;padding:4px 6px;font-size:12px;color:var(--mut)}
-.cmini strong{display:block;color:var(--ink);font-size:14px}
-</style>
-<main class="wrap">
-<section id="match">
-<div class="mgrid">
- <div class="prof" id="prof">
-  <div class="ph"><h2>Customer</h2><button class="new" id="newc" type="button">New customer</button></div>
-  <p class="hint" style="margin:0 0 6px">Everything is optional. In <b>Exact matches</b> mode, each answer removes sticks that don't fit it (brand, budget, curve, kick…). Tap a selected chip again to clear it.</p>
-  <div id="qs"></div>
-  <div class="helper" id="helper"></div>
- </div>
- <div>
-  <style>
-  .sum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:10px 12px;background:var(--ice);border-radius:12px;margin-bottom:8px;font-size:14px}
-  .sum b{font-family:"Barlow Condensed",sans-serif;font-size:22px;color:var(--red)}
-  .list{display:grid;gap:8px}
-  .card{border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;background:var(--card)}
-  .card summary{list-style:none;cursor:pointer;padding:10px 12px 10px 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:start}
-  .card summary::-webkit-details-marker{display:none}
-  .pct{width:60px;text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:24px;line-height:1;padding-top:2px}
-  .pct small{display:block;font:500 10.5px Inter,sans-serif;color:var(--mut);margin-top:2px}
-  .pct i{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}
-  .pct i u{display:block;height:100%;background:var(--good)}
-  .nm{font-weight:600}.nm small{display:block;font-weight:500;color:var(--mut);font-size:13px}
-  .pr{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;text-align:end;white-space:nowrap}
-  .tags{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
-  .tag{font-size:12.5px;padding:2px 8px;border-radius:10px;background:var(--ice)}
-  .tag.cur{background:#dff3e4;color:#14532d}.tag.clr{background:#fde2e4;color:#8a1020}.tag.le{background:#fdf0d8;color:#7a4a00}
-  @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tag.cur{background:#163524;color:#9be0b1}:root:not([data-theme=light]) .tag.clr{background:#3a1a20;color:#ffb3bd}:root:not([data-theme=light]) .tag.le{background:#3a2c12;color:#f3cf8a}}
-  :root[data-theme=dark] .tag.cur{background:#163524;color:#9be0b1}:root[data-theme=dark] .tag.clr{background:#3a1a20;color:#ffb3bd}:root[data-theme=dark] .tag.le{background:#3a2c12;color:#f3cf8a}
-  .why{grid-column:2/-1;font-size:13px;color:var(--mut);margin-top:3px}
-  .why .y{color:var(--good)}.why .n{color:var(--red)}
-  .spec{padding:0 12px 12px;font-size:14px}
-  .spec dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 10px;margin:0 0 10px}
-  .spec dt{color:var(--mut)}.spec dd{margin:0}
-  .acts{display:flex;flex-wrap:wrap;gap:8px}
-  .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer}
-  .btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
-  .btn.ghost[aria-pressed=true]{background:var(--blue);color:#fff}
-  .more{width:100%;min-height:48px;margin-top:8px;border:1.5px dashed var(--line);border-radius:12px;background:none;cursor:pointer;color:var(--blue);font-weight:600}
-  .k-ultra{border-left-color:#8a0a1e!important}.k-low{border-left-color:#e0393e!important}.k-duo{border-left-color:#e8742a!important}.k-lowmid{border-left-color:#d9a21b!important}.k-hybrid{border-left-color:#6a4fb3!important}.k-adaptive{border-left-color:#1d8a7a!important}.k-mid{border-left-color:#0b3d91!important}.k-unknown{border-left-color:#9aa6b2!important}
-  </style>
-  <div class="chips" id="mode" style="margin-bottom:8px"></div>
-  <div class="sum"><span id="msum"></span><span class="hint" style="margin:0">Left edge = kick colour · tap a stick for specs</span></div>
-  <div class="list" id="mres"></div>
-  <button class="more" id="more" type="button">Show more</button>
- </div>
+<main>
+<div id="find">
+ <div class="ask"><div class="wrap">
+  <label for="ai">What do you know about the customer?</label>
+  <form class="abar" id="af" autocomplete="off"><input id="ai" type="text" enterkeyhint="search" placeholder="e.g. junior, 90 lb, P28, under 200" autocapitalize="off" spellcheck="false"><button class="mic" id="mic" type="button" aria-label="Speak instead"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form>
+  <div class="vrow"><span id="vhint">Type or tap the mic. Add facts one at a time or all at once.</span><div class="lang" role="group" aria-label="Voice language"><button type="button" data-l="en-CA" aria-pressed="true">EN</button><button type="button" data-l="fr-CA" aria-pressed="false">FR</button></div></div>
+  <div id="chips"></div>
+ </div></div>
+ <section class="pane"><div class="wrap" id="out"></div></section>
 </div>
-</section>
 
-<style>
-.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:12px}
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.res div{background:var(--ice);border-radius:10px;padding:10px 12px}
-.res span{display:block;font-size:13px;color:var(--mut)}
-.res strong{font-family:"Barlow Condensed",sans-serif;font-size:26px;line-height:1.1}
-.res div.me{background:var(--blue);color:#fff}.res div.me span{color:#dbe6f7}
-.conf{margin:10px 0;padding:10px 12px;border-left:4px solid var(--red);background:var(--card);border-radius:6px;font-size:14px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:start;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:"Barlow Condensed",sans-serif;font-size:17px;color:var(--blue)}
-h2{font-size:28px;color:var(--blue);margin:18px 0 8px}
-.note{font-size:13px;color:var(--mut)}
-</style>
-<section id="curve" hidden>
+<section class="pane" id="curve" hidden><div class="wrap">
+ <h2 class="t">Curve converter</h2>
  <div class="cv"><select class="fld" id="cb" aria-label="Customer's current brand"></select><select class="fld" id="cc" aria-label="Customer's current curve"></select></div>
  <div class="res" id="cres"></div>
  <div class="conf" id="cconf"></div>
- <p class="note">These are approximate matches. Lie, toe shape, face angle, rocker and blade height differ by brand, so have the customer hold both blades side by side.</p>
- <h2>Full chart</h2>
+ <p class="note">Approximate matches. Lie, toe, face angle and blade height differ by brand, so have the customer hold both blades side by side.</p>
+ <h3 class="t">Full chart</h3>
  <table class="stack" id="ctab"><thead><tr><th>Bauer</th><th>CCM</th><th>Warrior</th><th>TRUE</th><th>Sherwood</th><th>Shape</th></tr></thead><tbody></tbody></table>
  <p class="note">TRUE renamed its curves: TC2 is now T92, TC2.5 is T92.5 (lie 5), TC4 is T28, MC is T88 and TC6 is T90T. Max-height blades (P92M, M03, PP92MX…) are taller and not direct swaps.</p>
-</section>
+</div></section>
 
-<section id="models" hidden>
- <input class="fld" id="q" type="search" placeholder="Search a model: pulse, ribcor, clearance…" aria-label="Search models" style="margin-bottom:10px">
- <div class="chips" id="mb" style="margin-bottom:8px"></div>
- <div class="chips" id="mk" style="margin-bottom:10px"></div>
- <div class="sum"><span><b id="mcount">0</b> models</span><span class="hint" style="margin:0">Sorted by brand, current first</span></div>
- <div class="list" id="mlist"></div>
-</section>
+<section class="pane" id="models" hidden><div class="wrap">
+ <h2 class="t">All sticks <span id="mcount" style="color:var(--red)"></span></h2>
+ <input class="fld" id="q" type="search" placeholder="Search a model, tech or kick" aria-label="Search sticks">
+ <div class="fchips" id="mb"></div>
+ <div class="fchips" id="mk"></div>
+ <div id="mlist" style="margin-top:10px"></div>
+</div></section>
 
-<style>
-.steps{counter-reset:s;display:grid;gap:8px;padding:0;margin:0;list-style:none}
-.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:10px 12px;background:var(--ice);border-radius:10px}
-.steps li::before{content:counter(s);font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:700;color:var(--red);line-height:1}
-.steps b{display:block}
-.ladder{display:grid;gap:6px}
-.ladder div{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
-.ladder i{min-height:30px;border-radius:4px}.ladder small{display:block;color:var(--mut);font-size:13px}
-.ladder em{font-style:normal;font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700}
-.pts{display:grid;gap:8px}.pts p{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px}
-</style>
-<section id="ask" hidden>
- <h2 style="margin-top:4px">Questions to ask</h2>
+<section class="pane" id="ask" hidden><div class="wrap">
+ <h2 class="t">Questions to ask</h2>
  <ol class="steps">
-  <li><div><b>Who is it for: size and weight?</b>Youth sticks are about 10-30 flex, Junior 30-50, Intermediate 55-65, Senior 65+. Enter their weight on the Match tab and it suggests a flex.</div></li>
-  <li><div><b>What do they use now, and do they like it?</b>Get the brand, curve and flex. The curve converts to every brand on Match and Curves.</div></li>
-  <li><div><b>How do they score?</b>Quick shots in tight → low kick. Shots from everywhere → hybrid or dual-zone. One-timers and slappers → mid.</div></li>
-  <li><div><b>Will they cut it?</b>Each inch cut makes the stick about 3% stiffer.</div></li>
-  <li><div><b>How often do they play, and what's the budget?</b>The second tier (~$230-300) keeps the flagship's kick with a heavier build. Clearance flagships are often 35-50% off.</div></li>
-  <li><div><b>Hand and stock</b>Check the exact hand, flex and curve in the POS before promising.</div></li>
+  <li><b>Who is it for: size and weight?</b>Youth sticks are about 10-30 flex, Junior 30-50, Intermediate 55-65, Senior 65+. Say their weight and it suggests a flex.</li>
+  <li><b>What do they use now, and do they like it?</b>Get the brand, curve and flex. Say the curve (e.g. “P29”) and it converts to every brand.</li>
+  <li><b>How do they score?</b>Quick shots in tight → low kick. Shots from everywhere → hybrid or dual-zone. One-timers and slappers → mid.</li>
+  <li><b>Will they cut it?</b>Each inch cut makes the stick about 3% stiffer.</li>
+  <li><b>How often do they play, and what's the budget?</b>The second tier (~$230-300) keeps the flagship's kick with a heavier build. Clearance flagships are often 35-50% off.</li>
+  <li><b>Hand and stock</b>Check the exact hand, flex and curve in the POS before promising.</li>
  </ol>
- <h2>Kick ladder, blade end → hands</h2>
+ <h3 class="t">Kick ladder, blade end → hands</h3>
  <div class="ladder" id="askladder"></div>
- <h2>Kick families</h2>
+ <h3 class="t">Kick families</h3>
  <table class="stack" id="ktab"><thead><tr><th>Brand</th><th>Family</th><th>Kick</th><th>Notes</th><th>Suits</th></tr></thead><tbody></tbody></table>
- <h2>Talking points</h2>
+ <h3 class="t">Talking points</h3>
  <div class="pts">
-  <p><b>Spec checks:</b> "✓ Maker-checked" means the kick and key specs match the brand's own site (Bauer.com, CCM, Warrior.com) as of 11 Dec 2026. "✓ Retailer-checked" means they match two or more major retailers. Unmarked sticks use Trio Hockey's listing text only.</p>
-  <p><b>Bauer Pulse 2 "FUSION":</b> it loads like a mid and releases like a low. Let them flex it beside a Vapor and a Supreme.</p>
+  <p><b>Spec checks:</b> “Maker-checked” means the kick and key specs match the brand's own site (Bauer.com, CCM, Warrior.com) as of 11 Dec 2026. “Retailer-checked” means they match two or more major retailers. Unmarked sticks use Trio Hockey's listing text only.</p>
+  <p><b>Bauer Pulse 2 “FUSION”:</b> loads like a mid and releases like a low. Let them flex it beside a Vapor and a Supreme.</p>
   <p><b>CCM Vizion:</b> the 2026 Vizion 26 is a supercharged mid. The older Vizion still on the rack is ultra-low.</p>
   <p><b>Sherwood DuoFire:</b> a low kick plus a second zone higher up for shots with the hands high.</p>
   <p><b>TRUE SmartFlex AI:</b> marketed as adaptive. One big retailer calls it low-kick, so let the customer judge.</p>
   <p><b>S25 vs S26 Vapor FlyLite:</b> same price and same listed specs. Mostly a colourway difference.</p>
   <p><b>HZRDUS 24 Pro Stock:</b> no warranty.</p>
  </div>
-</section>
+ <p class="note" style="margin-top:14px">Store stock is not verified here. Always check the POS.</p>
+</div></section>
 </main>
 
-<style>
-.cbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--blue);color:#fff;padding:8px 16px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;align-items:center}
-.cbar[hidden]{display:none}
-.cbar button{min-height:44px;padding:0 16px;border-radius:10px;border:0;font-weight:600;cursor:pointer}
-.cbar .go{background:#fff;color:var(--blue)}.cbar .clr{background:transparent;color:#fff;border:1.5px solid #fff}
-.ov{position:fixed;inset:0;z-index:9;background:rgba(5,15,30,.55);display:flex;align-items:flex-end;justify-content:center}
-.ov[hidden]{display:none}
-.sheet{background:var(--bg);width:100%;max-width:1000px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 16px 24px}
-.sheet .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.cmp{display:grid;gap:0;overflow-x:auto}
-.cmp table{min-width:520px;font-size:14px}
-.cmp th{position:sticky;top:0;background:var(--bg)}
-.cmp td:first-child{color:var(--mut);width:7em}
-</style>
-<div class="cbar" id="cbar" hidden><span id="ccount"></span><button class="go" id="cgo" type="button">Compare</button><button class="clr" id="cclr" type="button">Clear</button></div>
-<div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="Compare sticks"><div class="top"><h2 style="margin:0">Compare</h2><button class="new" id="cclose" type="button">Close</button></div><div class="cmp" id="cmp"></div></div></div>
+<div class="cbar" id="cbar" hidden><span id="ccount"></span><button class="clr" id="cclr" type="button">Clear</button><button class="go" id="cgo" type="button">Compare</button></div>
+<div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="Compare sticks"><div class="top"><h2>Compare</h2><button class="x" id="cclose" type="button">Close</button></div><div class="cmp" id="cmp"></div></div></div>
+<div class="vo" id="vo" hidden role="dialog" aria-modal="true" aria-label="Listening"><div class="ring"><button class="big" id="vstop" type="button" aria-label="Stop listening"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><div class="st" id="vst">Listening…</div><p id="vtx"></p><div class="hint">Tap the mic when you're done</div></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<nav class="tabs" aria-label="Sections">
+ <button type="button" data-v="find" aria-selected="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Find</button>
+ <button type="button" data-v="curve" aria-selected="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 4v10c0 3 2 6 6 6h10"/></svg>Curves</button>
+ <button type="button" data-v="models" aria-selected="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Sticks</button>
+ <button type="button" data-v="ask" aria-selected="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Guide</button>
+</nav>
 
 <script>
 {
 const M=[{"b": "Bauer", "m": "HO26 ADV One", "g": "Holiday 2026", "st": "Current 2026-27", "sc": "current", "tier": "Elite / innovation", "cats": ["S", "I", "J", "Y"], "pr": "459.99", "pn": 459.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-ho26-adv-one-senior-composite-hockey-stick/978745/978745-3", "k": "low", "kick": "ADV Low kick - focused energy zone near bottom of shaft", "taper": "Not specified / unable to verify", "shaft": "TeXtreme carbon wrap; strategically placed Boron fibre; rounded shaft", "blade": "ADV One blade core (dual carbon bridges)", "other": "Exclusive ADV One tactile-ink grip (Bauer.com)", "v": "maker", "cv": ["P28", "P92"]}, {"b": "Bauer", "m": "S26 Pulse 2 (+ White Edition)", "g": "2026 (S26)", "st": "Current 2026-27", "sc": "current", "tier": "Elite / innovation", "cats": ["S", "I", "J", "Y"], "pr": "459.99", "pn": 459.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-s26-pulse-2-senior-composite-hockey-stick/978654/978654-3", "k": "lowmid", "kick": "FUSION: two energy zones - loads like a mid, releases like a low (see Sec. 3)", "taper": "Not specified / unable to verify", "shaft": "TeXtreme carbon; refined Boron placement; hybrid shaft (square, rounded corners)", "blade": "Pulse 2 blade core (dual carbon bridges + aluminum layer)", "other": "Raised-ink grip (all Bauer.com)", "v": "maker", "cv": ["90T", "P28", "P92"]}, {"b": "Bauer", "m": "S26 Supreme Fuse", "g": "2026 (S26)", "st": "Current 2026-27", "sc": "current", "tier": "Elite (flagship)", "cats": ["S", "I", "J", "Y"], "pr": "439.99", "pn": 439.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-s26-supreme-fuse-senior-composite-hockey-stick/735641/735641-3", "k": "mid", "kick": "Mid - ER Spine + FUSE flex profile", "taper": "Not specified / unable to verify", "shaft": "ACL 2.0 thin carbon layering; enhanced resin system; five-sided shaft", "blade": "ConnecTech blade (scrim layer)", "other": "ConnecTech vibration reduction in handle and blade", "v": "maker", "cv": ["90T", "P28", "P88", "P92"]}, {"b": "Bauer", "m": "S26 Supreme F50 Pro", "g": "2026 (S26)", "st": "Current 2026-27", "sc": "current", "tier": "Elite-value", "cats": ["S", "I", "J"], "pr": "239.99", "pn": 239.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-s26-supreme-f50-pro-senior-composite-hockey-stick/735629/735629-1", "k": "mid", "kick": "Mid", "taper": "Not specified / unable to verify", "shaft": "Elite-level 15K carbon; hybrid shaft shape", "blade": "Dualcell blade", "other": "-", "v": "maker", "cv": ["P28", "P88", "P92"]}, {"b": "Bauer", "m": "S26 Supreme Pro", "g": "2026 (S26)", "st": "Current 2026-27", "sc": "current", "tier": "Mid-range", "cats": ["S", "I"], "pr": "279.99", "pn": 279.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-s26-supreme-pro-senior-composite-hockey-stick/893532/893532-3", "k": "mid", "kick": "Mid (Supreme family; Bauer page does not state it)", "taper": "Not specified / unable to verify", "shaft": "Monocomp; elite carbon fibre elements; hybrid shaft (square, rounded corners)", "blade": "Elite Blade Core - stiff, carbon bridge (Bauer.com; Trio says Dualcell)", "other": "Bauer.com S26 listing", "v": "maker", "cv": ["90T", "P28", "P92"]}, {"b": "Bauer", "m": "S26 Supreme F40", "g": "2026 (S26)", "st": "Current 2026-27", "sc": "current", "tier": "Performance", "cats": ["S", "I"], "pr": "169.99", "pn": 169.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-s26-supreme-f40-senior-composite-hockey-stick/735617/735617-3", "k": "mid", "kick": "Mid", "taper": "Not specified / unable to verify", "shaft": "UD carbon shaft and blade; hybrid shaft shape", "blade": "Cellcore blade", "other": "-", "v": "maker", "cv": ["P28", "P88", "P92"]}, {"b": "Bauer", "m": "S26 Supreme JR", "g": "2026 (S26)", "st": "Current 2026-27", "sc": "current", "tier": "Junior development", "cats": ["J", "Y"], "pr": "Jr 119.99-139.99", "pn": 119.99, "jrprice": true, "url": "https://www.triohockey.ca/en-CA/sticks/hockey-sticks/junior-hockey-sticks", "k": "mid", "kick": "Mid; 'Launch' flex profile for learning shot technique", "taper": "Not specified / unable to verify", "shaft": "Not specified / unable to verify", "blade": "UD carbon blade", "other": "Junior/youth only", "v": "maker", "cv": ["P28", "P92"]}, {"b": "Bauer", "m": "S26 Vapor FlyLite", "g": "2026 (S26) colourway", "st": "Current 2026-27", "sc": "current", "tier": "Elite (flagship)", "cats": ["S", "I", "J"], "pr": "439.99", "pn": 439.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-s26-vapor-flylite-senior-composite-hockey-stick/915544/915544-3", "k": "low", "kick": "Low", "taper": "TWITCH taper (starts closer to bottom hand)", "shaft": "Monocomp; ACL 2.0 carbon layering; round shaft", "blade": "HYP2RCORE with aluminum; ACL 2.0", "other": "360 g. Bauer.com lists the FlyLite under S25; Trio's S26 version has identical specs", "v": "maker", "cv": ["90T", "P28", "P92"]}, {"b": "Bauer", "m": "S25 Vapor FlyLite", "g": "2025 (S25)", "st": "2025 line, still current", "sc": "current", "tier": "Elite (flagship)", "cats": ["S", "I", "J", "Y"], "pr": "439.99", "pn": 439.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-s25-vapor-flylite-senior-composite-hockey-stick/877615/877615-1", "k": "low", "kick": "Low", "taper": "TWITCH taper (starts closer to bottom hand)", "shaft": "Monocomp; ACL 2.0 carbon layering; round shaft", "blade": "HYP2RCORE with aluminum; ACL 2.0", "other": "360 g. Bauer.com lists the FlyLite under S25; Trio's S26 version has identical specs", "v": "maker", "cv": ["90T", "P28", "P88", "P92"]}, {"b": "Bauer", "m": "S25 Vapor FlyPro", "g": "2025 (S25)", "st": "2025 line, still current", "sc": "current", "tier": "Elite-value", "cats": ["S", "I", "J"], "pr": "229.99", "pn": 229.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-s25-vapor-flypro-senior-composite-hockey-stick/877591/877591-1", "k": "low", "kick": "Low", "taper": "XE taper", "shaft": "Spread-tow carbon; HP mould; round shaft", "blade": "Energy Core 3 + 15K carbon", "other": "400 g (Bauer.com)", "v": "maker", "cv": ["P28", "P88", "P92"]}, {"b": "Bauer", "m": "S25 Vapor League", "g": "2025 (S25)", "st": "2025 line, still current", "sc": "current", "tier": "Mid-range", "cats": ["S"], "pr": "229.99", "pn": 229.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-s25-vapor-league-senior-composite-hockey-stick/877395/877395-3", "k": "low", "kick": "Low", "taper": "XE taper", "shaft": "Monocomp", "blade": "Not specified / unable to verify", "other": "Performance level", "v": "", "cv": ["90T", "P28", "P92"]}, {"b": "Bauer", "m": "S25 Vapor Fly40", "g": "2025 (S25)", "st": "2025 line, still current", "sc": "current", "tier": "Performance", "cats": ["S", "I"], "pr": "169.99", "pn": 169.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-s25-vapor-fly40-senior-composite-hockey-stick/877447/877447-1", "k": "low", "kick": "Low", "taper": "XE taper", "shaft": "Spread-tow carbon; HP mould; round shaft", "blade": "Energy Core 3 + 15K carbon", "other": "440 g (Bauer.com)", "v": "maker", "cv": ["P28", "P88", "P92"]}, {"b": "Bauer", "m": "S25 X Series", "g": "2025 (S25)", "st": "2025 line, still current", "sc": "current", "tier": "Recreational", "cats": ["S", "I", "J"], "pr": "119.99", "pn": 119.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-s25-x-series-senior-composite-hockey-stick/877411/877411-1", "k": "mid", "kick": "Mid (Trio only - Bauer.com does not state it)", "taper": "Not specified / unable to verify", "shaft": "UD carbon shaft", "blade": "Not specified / unable to verify", "other": "Beginner stick; Sr 80 / Int 60 / Jr 40 flex, P92 only (Bauer.com). S23 X Series was listed as low kick", "v": "maker", "cv": ["P92"]}, {"b": "Bauer", "m": "S25 Vapor (Jr / Yth)", "g": "2025 (S25)", "st": "2025 line, still current", "sc": "current", "tier": "Youth development", "cats": ["J", "Y"], "pr": "Jr 89.99", "pn": 89.99, "jrprice": true, "url": "https://www.triohockey.ca/en-CA/sticks/hockey-sticks/junior-hockey-sticks", "k": "low", "kick": "Low", "taper": "Not specified / unable to verify", "shaft": "Not specified / unable to verify", "blade": "Carbon basket-weave blade", "other": "-", "v": "", "cv": ["28Y", "8Y", "P92"]}, {"b": "Bauer", "m": "PROTO2 (+ White)", "g": "Previous innovation stick", "st": "Previous gen - clearance", "sc": "clear", "tier": "Elite / innovation", "cats": ["S", "I", "J"], "pr": "321.99 (was 459.99)", "pn": 321.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-proto2-senior-composite-hockey-stick/162838/162838-3", "k": "mid", "kick": "Mid", "taper": "Not specified / unable to verify", "shaft": "Boron fibre; TeXtreme wrap", "blade": "PROTO2 blade core", "other": "Clearance", "v": "maker", "cv": ["90T", "P28", "P92"]}, {"b": "Bauer", "m": "Pulse (1st gen)", "g": "2025", "st": "Previous gen - clearance", "sc": "clear", "tier": "Elite / innovation", "cats": ["S", "I", "J"], "pr": "321.99 (was 459.99)", "pn": 321.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-pulse-senior-composite-hockey-stick/184438/184438-4", "k": "lowmid", "kick": "Fusion (mid feel / low release)", "taper": "Not specified / unable to verify", "shaft": "Monocomp; TeXtreme wrap; Boron; hybrid shaft", "blade": "Pulse blade core", "other": "Raised-ink grip; clearance", "v": "maker", "cv": ["P28", "P88", "P92"]}, {"b": "Bauer", "m": "S24 Nexus Tracer Grip", "g": "2024 (S24)", "st": "Previous gen - clearance", "sc": "clear", "tier": "Elite (flagship)", "cats": ["S", "I", "J"], "pr": "239.99 (was 399.99)", "pn": 239.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-s24-nexus-tracer-gripsenior-composite-hockey-stick/44773/44773-3", "k": "mid", "kick": "Mid - ER Spine", "taper": "Not specified / unable to verify", "shaft": "ACL 2.0", "blade": "TeXtreme blade", "other": "ConnecTech; 60\" length", "v": "maker", "cv": ["90T", "P28", "P88", "P92"]}, {"b": "Bauer", "m": "S24 Nexus E50 Pro Grip", "g": "2024 (S24)", "st": "Previous gen - clearance", "sc": "clear", "tier": "Elite-value", "cats": ["S", "I", "J"], "pr": "131.99 (was 219.99)", "pn": 131.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-s24-nexus-e50-pro-gripsenior-composite-hockey-stick/44751/44751-1", "k": "mid", "kick": "Mid - ER Spine", "taper": "Not specified / unable to verify", "shaft": "UD carbon", "blade": "E50 Pro: Hexcell carbon + Dualcell BridgeCore; E40: Cellcore", "other": "-", "v": "", "cv": ["P28", "P92"]}, {"b": "Bauer", "m": "S24 Nexus E40 Grip", "g": "2024 (S24)", "st": "Previous gen - clearance", "sc": "clear", "tier": "Performance", "cats": ["S", "I"], "pr": "95.99 (was 159.99)", "pn": 95.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-s24-nexus-e40-gripsenior-composite-hockey-stick/43099/43099-1", "k": "mid", "kick": "Mid - ER Spine", "taper": "Not specified / unable to verify", "shaft": "UD carbon", "blade": "E50 Pro: Hexcell carbon + Dualcell BridgeCore; E40: Cellcore", "other": "-", "v": "", "cv": ["P28", "P92"]}, {"b": "Bauer", "m": "S24 Nexus Performance Grip", "g": "2024 (S24)", "st": "Previous gen - clearance", "sc": "clear", "tier": "Junior/youth", "cats": ["J", "Y"], "pr": "Jr 71.99-77.99", "pn": 71.99, "jrprice": true, "url": "https://www.triohockey.ca/en-CA/sticks/hockey-sticks/junior-hockey-sticks", "k": "mid", "kick": "Mid", "taper": "Not specified / unable to verify", "shaft": "Not specified / unable to verify", "blade": "15K carbon fibre blade", "other": "Junior/youth; 52\" length", "v": "", "cv": ["P28", "P92"]}, {"b": "Bauer", "m": "S23 Vapor Hyperlite2 Grip", "g": "2023 (S23)", "st": "Previous gen - clearance", "sc": "clear", "tier": "Elite", "cats": ["J"], "pr": "Jr 174.99-188.99", "pn": 174.99, "jrprice": true, "url": "https://www.triohockey.ca/en-CA/sticks/hockey-sticks/junior-hockey-sticks", "k": "low", "kick": "Low", "taper": "Not specified / unable to verify", "shaft": "Monocomp; ACL 2.0", "blade": "TeXtreme blade, HYP2RCORE", "other": "Junior only", "v": "", "cv": ["P92"]}, {"b": "Bauer", "m": "S23 Vapor X4 / X3 / Vapor Grip", "g": "2023 (S23)", "st": "Previous gen - clearance", "sc": "clear", "tier": "Performance / rec.", "cats": ["J"], "pr": "Jr 67.49-118.99", "pn": 67.49, "jrprice": true, "url": "https://www.triohockey.ca/en-CA/sticks/hockey-sticks/junior-hockey-sticks", "k": "low", "kick": "Low", "taper": "Not specified / unable to verify", "shaft": "UD carbon; HP mould", "blade": "X4: 15K carbon, Energy Core 2; X3: UD, Energy Core 1", "other": "Junior only", "v": "", "cv": ["28Y", "P28", "P92"]}, {"b": "Bauer", "m": "S23 X Series Grip", "g": "2023 (S23)", "st": "Previous gen - clearance", "sc": "clear", "tier": "Recreational", "cats": ["I", "J"], "pr": "Int 89.99 (was 119.99)", "pn": 89.99, "jrprice": true, "url": "https://www.triohockey.ca/en-CA/sticks/hockey-sticks/intermediate-hockey-sticks", "k": "low", "kick": "Low", "taper": "Not specified / unable to verify", "shaft": "Not specified / unable to verify", "blade": "UD carbon blade", "other": "Recreational; note S25 X Series is listed as mid", "v": "", "cv": ["P92"]}, {"b": "CCM", "m": "Jetspeed FT Ghost 2", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Elite / pro-inspired", "cats": ["S", "I", "J", "Y"], "pr": "459.99", "pn": 459.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-jetspeed-ft-ghost-2-senior-composite-hockey-stick/107218/107218-3", "k": "hybrid", "kick": "Revised hybrid - softer top-hand flex for precision on wrist/snap shots (CCM)", "taper": "Not specified / unable to verify", "shaft": "C-shape shaft (rounder)", "blade": "XX-Stiff blade", "other": "Pro P86 curve offered (CCM)", "v": "maker", "cv": ["PP28", "PP29", "PP86"]}, {"b": "CCM", "m": "Jetspeed FT9 Pro", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Elite (flagship)", "cats": ["S", "I", "J", "Y"], "pr": "439.99", "pn": 439.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-jetspeed-ft9-pro-senior-composite-hockey-stick/731130/731130-15", "k": "hybrid", "kick": "Hybrid", "taper": "Not specified / unable to verify", "shaft": "ALUPLI composite; R-Geometry (rounded corners, concave sides)", "blade": "Dual Control blade - X-Soft heel, stiff toe", "other": "NeoSense Fuze hosel; FT Microfeel grip (CCM)", "v": "maker", "cv": ["90TM", "P28", "P28Q", "P29", "P29Q"]}, {"b": "CCM", "m": "Vizion 26 (Vizion 2)", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Elite / innovation", "cats": ["S", "I", "J", "Y"], "pr": "459.99", "pn": 459.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-vizion-26-senior-composite-hockey-stick/249951/249951-13", "k": "mid", "kick": "Supercharged mid (NOT the original Vizion's ultra-low)", "taper": "Not specified / unable to verify", "shaft": "Sigmatex ST2X; ALUPLI; R-Geometry", "blade": "Tri-Force blade (CCM; Trio/HockeyMonkey say EVO 2)", "other": "-", "v": "maker", "cv": ["P28", "P28Q", "P29", "P29Q"]}, {"b": "CCM", "m": "Tacks Recharge Pro (+ White Ed.)", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Elite (flagship)", "cats": ["S", "I", "J", "Y"], "pr": "439.99", "pn": 439.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-tacks-recharge-pro-senior-composite-hockey-stick/107448/107448-21", "k": "mid", "kick": "Supercharged Mid - softer upper and lower shaft, stiff middle (CCM)", "taper": "Not specified / unable to verify", "shaft": "Sigma ST2X; Nanolite Shield; R-Geometry", "blade": "Tri-Force blade (3 stiffness zones)", "other": "Novashock Fuze hosel; Pro grip", "v": "maker", "cv": ["P90TM", "PP28", "PP29"]}, {"b": "CCM", "m": "Tacks Recharge", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Mid-range", "cats": ["S", "I", "J"], "pr": "239.99", "pn": 239.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-tacks-recharge-senior-composite-hockey-stick/107527/107527-13", "k": "mid", "kick": "Supercharged Mid (CCM)", "taper": "Not specified / unable to verify", "shaft": "Nanolite Carbon UD; R-Geometry", "blade": "Tri-Force blade", "other": "CCM lists the same tech for both", "v": "maker", "cv": ["P90TM", "PP28", "PP29"]}, {"b": "CCM", "m": "Tacks Recharge 70", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Performance", "cats": ["S", "I", "J"], "pr": "139.99", "pn": 139.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-tacks-recharge-70-senior-composite-hockey-stick/107534/107534-3", "k": "mid", "kick": "Supercharged Mid (CCM)", "taper": "Not specified / unable to verify", "shaft": "Nanolite Carbon UD; R-Geometry", "blade": "Tri-Force blade", "other": "CCM lists the same tech for both", "v": "maker", "cv": ["P29"]}, {"b": "CCM", "m": "Ribcor Trigger Unleashed Pro (+ Top Shaft)", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Elite (flagship)", "cats": ["S", "I", "J", "Y"], "pr": "439.99", "pn": 439.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-ribcor-trigger-unleashed-pro-senior-composite-hockey-stick/107387/107387-13", "k": "ultra", "kick": "Ultra-low", "taper": "Not specified / unable to verify", "shaft": "Sigma ST2X; Nanolite Shield; EC shaft geometry (Top Shaft version: asymmetric top hand to reduce wrist strain)", "blade": "Stiff blade", "other": "Nitrocoil Fuze hosel; Microfeel grip", "v": "maker", "cv": ["P90TM", "PP28", "PP29"]}, {"b": "CCM", "m": "Ribcor Trigger Unleashed XT", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Elite-value", "cats": ["S", "I", "J"], "pr": "299.99", "pn": 299.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-ribcor-trigger-unleashed-xt-senior-composite-hockey-stick/107292/107292-29", "k": "ultra", "kick": "Ultra-low", "taper": "Not specified / unable to verify", "shaft": "Sigma STP; Nanolite Carbon; EC shaft geometry", "blade": "Stiff blade", "other": "Nitrocoil Fuze hosel; Microfeel grip", "v": "maker", "cv": ["P90TM", "PP28", "PP29"]}, {"b": "CCM", "m": "Ribcor Trigger Unleashed", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Mid-range", "cats": ["S", "I", "J"], "pr": "239.99", "pn": 239.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-ribcor-trigger-unleashed-senior-composite-hockey-stick/107372/107372-19", "k": "ultra", "kick": "Ultra-low", "taper": "Not specified / unable to verify", "shaft": "Nanolite Carbon UD; EC shaft geometry", "blade": "Stiff blade", "other": "-", "v": "maker", "cv": ["P90TM", "PP28", "PP29"]}, {"b": "CCM", "m": "Ribcor Trigger 80 / Trigger 60", "g": "Not verified", "st": "Generation unclear", "sc": "unclear", "tier": "Performance / entry", "cats": ["S", "I", "J"], "pr": "179.99 / 109.99", "pn": 179.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-ribcor-trigger-80-senior-composite-hockey-stick/107531/107531-5", "k": "low", "kick": "Low", "taper": "Not specified / unable to verify", "shaft": "80: Pure Carbon, EC shaft; 60: R shaft", "blade": "80: stiff; 60: carbon/fibreglass stiff", "other": "-", "v": "maker", "cv": ["P28", "P29"]}, {"b": "CCM", "m": "Jetspeed FTW / FTW Pro (women's)", "g": "FT-series women's", "st": "Generation unclear", "sc": "unclear", "tier": "Mid / Elite", "cats": ["S", "I", "J", "Y"], "pr": "239.99 / 439.99", "pn": 239.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-jetspeed-ftw-pro-senior-womens-composite-hockey-stick/731518/731518-5", "k": "hybrid", "kick": "Hybrid", "taper": "Skeleton+ (FTW)", "shaft": "Women's-specific shaft; R-Geometry", "blade": "Pro: X-Soft; FTW: JF-90", "other": "-", "v": "maker", "cv": ["P28", "P28Q", "P29", "P29Q"]}, {"b": "CCM", "m": "Jetspeed FT8 / FT8S", "g": "FT8 generation", "st": "Previous gen (still listed)", "sc": "prev", "tier": "Mid-range", "cats": ["S", "I", "J"], "pr": "229.99 / 299.99", "pn": 229.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-jetspeed-ft8s-senior-composite-hockey-stick/862255/862255-9", "k": "hybrid", "kick": "Hybrid", "taper": "Skeleton+", "shaft": "FT8: Sigmatex, Pure Carbon; FT8S: Sigma STP, Advanced Carbon Matrix; R-Geometry", "blade": "FT8: JF-90; FT8S: RR-95 soft blade (CCM; Trio says stiff)", "other": "FT Microfeel grip (FT8S)", "v": "maker", "cv": ["90TM", "P28", "P29", "P88"]}, {"b": "CCM", "m": "Jetspeed FT880 / FT860", "g": "FT8 generation", "st": "Previous gen (still listed)", "sc": "prev", "tier": "Performance / entry", "cats": ["S", "I", "J"], "pr": "169.99 / 109.99", "pn": 169.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-jetspeed-ft880-senior-composite-hockey-stick/863281/863281-1", "k": "hybrid", "kick": "Hybrid", "taper": "Not specified / unable to verify", "shaft": "880: R-Geometry; 860: T-Geometry (square)", "blade": "880: 18K weave, JS4 stiff; 860: carbon/fibreglass", "other": "-", "v": "maker", "cv": ["P28", "P29"]}, {"b": "CCM", "m": "Jetspeed FT Team 6", "g": "Not verified", "st": "Generation unclear", "sc": "unclear", "tier": "Team", "cats": ["I"], "pr": "Int 199.99", "pn": 199.99, "jrprice": true, "url": "https://www.triohockey.ca/en-CA/p-jetspeed-ft-team-6-intermediate-composite-hockey-stick/637118/637118-3", "k": "hybrid", "kick": "Hybrid", "taper": "Skeleton+", "shaft": "Sigmatex spread-tow shaft; R-Geometry", "blade": "JF-90 lightweight blade with Peel-Ply", "other": "FT Microfeel grip; Intermediate only", "v": "", "cv": ["P28", "P29", "P88", "P90TM"]}, {"b": "CCM", "m": "Jetspeed FT8 Pro", "g": "FT8 generation", "st": "Previous gen - clearance", "sc": "clear", "tier": "Elite", "cats": ["S", "I", "J", "Y"], "pr": "263.99 (was 439.99)", "pn": 263.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-jetspeed-ft8-pro-senior-composite-hockey-stick/863080/863080-54", "k": "hybrid", "kick": "Hybrid", "taper": "Skeleton+", "shaft": "Sigma ST2X; ALUPLI; R-Geometry", "blade": "EVO soft-stiff blade", "other": "Trigger Microfeel grip", "v": "maker", "cv": ["P28", "P28Q", "P29", "P29Q"]}, {"b": "CCM", "m": "Jetspeed FT7 Pro", "g": "FT7 generation", "st": "Previous gen (still listed) (Sr full price; Jr/Yth clearance)", "sc": "clear", "tier": "Elite", "cats": ["S", "J", "Y"], "pr": "419.99", "pn": 419.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-jetspeed-ft7-pro-senior-composite-hockey-stick/93688/93688-5", "k": "hybrid", "kick": "Hybrid", "taper": "Skeleton+", "shaft": "Sigma STP; Nanolite Shield; R-Geometry", "blade": "RR-110 X-Soft with Helicoid", "other": "FT Microfeel grip", "v": "", "cv": ["P28", "P29", "P88"]}, {"b": "CCM", "m": "Jetspeed FT670 / Performance 10-40 / Jetspeed / FT (Yth)", "g": "Mixed", "st": "Generation unclear", "sc": "unclear", "tier": "Junior/youth", "cats": ["J", "Y"], "pr": "Yth 69.99-149.99", "pn": 69.99, "jrprice": true, "url": "https://www.triohockey.ca/en-CA/sticks/hockey-sticks/youth-hockey-sticks", "k": "hybrid", "kick": "FT670: Hybrid; youth models: Not specified / unable to verify", "taper": "Not specified / unable to verify", "shaft": "FT670: R-Geometry; Performance: Sigma STP, youth shaft", "blade": "FT670: 18K weave, JS4 stiff; youth: stiff blade to help lift the puck", "other": "Full grip on youth models", "v": "", "cv": ["P28", "P29"]}, {"b": "CCM", "m": "Barbie x CCM Jetspeed FTW", "g": "2026 collab", "st": "Limited edition", "sc": "le", "tier": "Youth development", "cats": ["J", "Y"], "pr": "Jr 99.99", "pn": 99.99, "jrprice": true, "url": "https://www.triohockey.ca/en-CA/sticks/hockey-sticks/junior-hockey-sticks", "k": "unknown", "kick": "Not specified / unable to verify", "taper": "Not specified / unable to verify", "shaft": "Full grip", "blade": "Stiff composite blade to help lift the puck", "other": "Development stick for young girls", "v": "", "cv": ["P29"]}, {"b": "CCM", "m": "Tacks XF Ghost", "g": "Previous Tacks gen", "st": "Previous gen - clearance", "sc": "clear", "tier": "Elite / pro-inspired", "cats": ["S", "I", "J", "Y"], "pr": "359.99 (was 449.99)", "pn": 359.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-tacks-xf-ghost-senior-composite-hockey-stick/249917/249917-12", "k": "mid", "kick": "Pro (revised) mid", "taper": "Skeleton+", "shaft": "Sigma ST2X; Nanolite Shield; T-shape (square)", "blade": "Pro stiff blade", "other": "Pro grip", "v": "retail", "cv": ["P28", "P28Q", "P29", "P29Q"]}, {"b": "CCM", "m": "Tacks XF Pro", "g": "Previous Tacks gen", "st": "Previous gen - clearance", "sc": "clear", "tier": "Elite", "cats": ["S", "I", "J"], "pr": "272.99 (was 419.99)", "pn": 272.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-tacks-xf-pro-senior-composite-hockey-stick/357761/357761-4", "k": "mid", "kick": "Modern mid (wrist-shot optimized)", "taper": "Skeleton+", "shaft": "Variable V-shape geometry; Pro: Sigma STP + Nanolite Shield; XF: Pure Carbon", "blade": "Pro: soft, Helicoid; XF: Acufeel Peel-Ply", "other": "Superfast Microfeel grip (Pro)", "v": "", "cv": ["P28", "P29", "P90TM"]}, {"b": "CCM", "m": "Tacks XF / XF 70", "g": "Previous Tacks gen", "st": "Previous gen - clearance", "sc": "clear", "tier": "Mid / entry", "cats": ["S", "I", "J"], "pr": "183.99 / 103.99", "pn": 183.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-tacks-xf-senior-composite-hockey-stick/357721/357721-2", "k": "mid", "kick": "Modern mid (wrist-shot optimized)", "taper": "Skeleton+", "shaft": "Variable V-shape geometry; Pro: Sigma STP + Nanolite Shield; XF: Pure Carbon", "blade": "Pro: soft, Helicoid; XF: Acufeel Peel-Ply", "other": "Superfast Microfeel grip (Pro)", "v": "maker", "cv": ["P28", "P29", "P90TM"]}, {"b": "CCM", "m": "Ribcor Trigger 10 Pro (+ Teal, Chrome)", "g": "Previous Ribcor gen", "st": "Previous gen - clearance", "sc": "clear", "tier": "Elite", "cats": ["S", "I", "J", "Y"], "pr": "351.99 (was 439.99)", "pn": 351.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-ribcor-trigger-10-pro-senior-composite-hockey-stick/249826/249826-6", "k": "low", "kick": "Optimized low", "taper": "Skeleton+", "shaft": "Sigma ST2X; Nanolite Shield; E-shape / C-mid", "blade": "UL1 lightweight blade", "other": "Trigger Microfeel grip", "v": "", "cv": ["90TM", "P28", "P28Q", "P29", "P29Q"]}, {"b": "CCM", "m": "Ribcor Trigger 9 Pro / 9K / 9", "g": "Older Ribcor gen", "st": "Previous gen - clearance", "sc": "clear", "tier": "Elite / mid", "cats": ["S", "I", "J", "Y"], "pr": "183.99-239.99", "pn": 183.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-ribcor-trigger-9-pro-senior-composite-hockey-stick/358035/358035-3", "k": "low", "kick": "Optimized low", "taper": "Skeleton+ (Pro, 9K)", "shaft": "E-shape; Pro: Sigma STP", "blade": "Pro: Helicoid w/ Dual-Feel foam; 9K/9: Agility Peel-Ply", "other": "-", "v": "", "cv": ["P28", "P29", "P90TM"]}, {"b": "CCM", "m": "Ribcor 96K / 94K", "g": "Older", "st": "Previous gen - clearance", "sc": "clear", "tier": "Entry", "cats": ["S", "I", "J"], "pr": "127.99 / 79.99", "pn": 127.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-ribcor-96k-senior-composite-hockey-stick/357840/357840-1", "k": "low", "kick": "Low", "taper": "Not specified / unable to verify", "shaft": "96K: E-shape; 94K: R-Geometry", "blade": "96K: Ascent 2 with C6 weave; 94K: stiff composite", "other": "Entry level", "v": "", "cv": ["P28", "P29"]}, {"b": "CCM", "m": "Vizion (original, low kick)", "g": "Previous Vizion gen", "st": "Previous gen - clearance", "sc": "clear", "tier": "Elite / innovation", "cats": ["J"], "pr": "Jr 263.99 (was 329.99)", "pn": 263.99, "jrprice": true, "url": "https://www.triohockey.ca/en-CA/sticks/hockey-sticks/junior-hockey-sticks", "k": "ultra", "kick": "Low (ultra-low)", "taper": "Not specified / unable to verify", "shaft": "AluPli; asymmetric upper handle", "blade": "UL1 blade", "other": "Different kick profile from Vizion 26", "v": "", "cv": ["P28", "P29"]}, {"b": "Warrior", "m": "Covert QR7 Pro", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Elite (flagship)", "cats": ["S", "I", "J", "Y"], "pr": "439.99", "pn": 439.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-covert-qr7-pro-senior-composite-hockey-stick/725254/725254-11", "k": "low", "kick": "Low (Warrior); Covert family often called ultra-low", "taper": "EDGE taper", "shaft": "Minimus Carbon 25; R.L.C./P.L. 188; O.G. shaft (flat walls, rounded corners)", "blade": "Edge blade", "other": "~370 g Sr (IW); Schaef Daddy = QR7 Pro LE graphic", "v": "maker", "cv": ["W03", "W28"]}, {"b": "Warrior", "m": "Schaef Daddy Young Gunz QR7 Pro", "g": "2026 LE (Schaefer)", "st": "Limited edition", "sc": "le", "tier": "Elite", "cats": ["S", "I", "J", "Y"], "pr": "439.99", "pn": 439.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-schaef-daddy-young-gunz-qr7-pro-senior-composite-hockey-stick/340057/340057-3", "k": "low", "kick": "Low (Warrior); Covert family often called ultra-low", "taper": "EDGE taper", "shaft": "Minimus Carbon 25; R.L.C./P.L. 188; O.G. shaft (flat walls, rounded corners)", "blade": "Edge blade", "other": "~370 g Sr (IW); Schaef Daddy = QR7 Pro LE graphic", "v": "maker", "cv": ["W03", "W28"]}, {"b": "Warrior", "m": "Covert QR7", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Elite-value", "cats": ["S", "I"], "pr": "299.99", "pn": 299.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-covert-qr7-senior-composite-hockey-stick/725310/725310-1", "k": "low", "kick": "Low", "taper": "QR Edge taper", "shaft": "Minimus Carbon 15; T 122; O.G. shaft", "blade": "FuelCore polymer core", "other": "-", "v": "retail", "cv": ["W03", "W28"]}, {"b": "Warrior", "m": "Covert QR7 Team / QR7 Rev (Jr)", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Team / junior", "cats": ["S", "J"], "pr": "199.99", "pn": 199.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-covert-qr7-team-senior-composite-hockey-stick/725326/725326-13", "k": "low", "kick": "Low", "taper": "QR Edge taper", "shaft": "Minimus Carbon UD; TL133 (Team) / T 122 (Rev)", "blade": "FuelCore", "other": "-", "v": "", "cv": ["W03", "W28", "W88", "W9T"]}, {"b": "Warrior", "m": "Novium 3 Pro", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Elite (flagship)", "cats": ["S", "I", "J", "Y"], "pr": "439.99", "pn": 439.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-novium-3-pro-senior-composite-hockey-stick/109788/109788-21", "k": "mid", "kick": "Mid (Pure Hockey, Ice Warehouse, HockeyMonkey)", "taper": "Bevel taper (updated, stiffer taper zone)", "shaft": "Minimus Carbon 25; R.L.C. 199; O.G. shaft", "blade": "FuelCore Ultra", "other": "~360 g Sr", "v": "retail", "cv": ["W03", "W28"]}, {"b": "Warrior", "m": "Novium 3 SP", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Performance", "cats": ["S", "I", "J", "Y"], "pr": "159.99", "pn": 159.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-novium-3-spsenior-composite-hockey-stick/109842/109842-7", "k": "mid", "kick": "Mid (Novium family)", "taper": "Bevel taper", "shaft": "Minimus Carbon UD; T 122; O.G. shaft", "blade": "FuelCore", "other": "-", "v": "retail", "cv": ["W03", "W28"]}, {"b": "Warrior", "m": "Alpha LX3 Pro", "g": "2025", "st": "2025 line, still current", "sc": "current", "tier": "Elite (flagship)", "cats": ["S", "I", "J", "Y"], "pr": "419.99", "pn": 419.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-alpha-lx3-pro-senior-composite-hockey-stick/873838/873838-13", "k": "hybrid", "kick": "Hybrid (mid-low) - one source says low", "taper": "Saber taper", "shaft": "Minimus Carbon 25; PL 188; Alloy carbon; ergonomic contour shaft", "blade": "FuelCore Ultra", "other": "Apex grip", "v": "retail", "cv": ["W03", "W28", "W90TM"]}, {"b": "Warrior", "m": "Alpha LX3 Team / LX3 Comp (Jr)", "g": "2025", "st": "2025 line, still current", "sc": "current", "tier": "Team / junior", "cats": ["S", "J"], "pr": "199.99", "pn": 199.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-alpha-lx3-team-senior-composite-hockey-stick/873830/873830-47", "k": "hybrid", "kick": "Hybrid", "taper": "Saber taper", "shaft": "Minimus Carbon UD; TL133 (Team) / T 122 (Comp)", "blade": "FuelCore", "other": "Apex grip", "v": "", "cv": ["W02", "W03", "W05", "W28", "W88", "W90TM"]}, {"b": "Warrior", "m": "Electro", "g": "Not verified", "st": "Generation unclear", "sc": "unclear", "tier": "Mid-range", "cats": ["S", "I", "J"], "pr": "174.99 (was 219.99)", "pn": 174.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-electro-senior-composite-hockey-stick/917418/917418-9", "k": "unknown", "kick": "Not specified / unable to verify (Saber taper suggests Alpha-type hybrid)", "taper": "Saber taper", "shaft": "Minimus Carbon weave; T.L.133; contour shaft", "blade": "FuelCore", "other": "-", "v": "", "cv": ["W03", "W28"]}, {"b": "Warrior", "m": "Alpha Deluxe (+ White)", "g": "20th-anniversary LE", "st": "Limited edition - clearance", "sc": "clear", "tier": "Elite", "cats": ["S", "I", "J", "Y"], "pr": "251.99 (was 419.99)", "pn": 251.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-alpha-deluxe-senior-composite-hockey-stick/235202/235202-2", "k": "hybrid", "kick": "Hybrid (Alpha LX3 Pro build)", "taper": "Saber taper", "shaft": "LX3 Pro / QR Pro-level builds", "blade": "FuelCore Ultra", "other": "20th-anniversary Mac Daddy graphics", "v": "", "cv": ["W03", "W28", "W88", "W9T"]}, {"b": "Warrior", "m": "Covert Deluxe (+ White)", "g": "20th-anniversary LE", "st": "Limited edition - clearance", "sc": "clear", "tier": "Elite", "cats": ["S", "I", "J", "Y"], "pr": "251.99 (was 419.99)", "pn": 251.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-covert-deluxe-senior-composite-hockey-stick/235189/235189-1", "k": "low", "kick": "Low (Covert QR Pro build)", "taper": "QR Edge taper", "shaft": "LX3 Pro / QR Pro-level builds", "blade": "Edge polymer core", "other": "20th-anniversary Mac Daddy graphics", "v": "", "cv": ["W03", "W28"]}, {"b": "Warrior", "m": "Covert QR6 Pro / QR6 T / QR6 Rev", "g": "2024 (QR6)", "st": "Previous gen - clearance", "sc": "clear", "tier": "Elite / team", "cats": ["S", "I", "J"], "pr": "239.99 (was 399.99)", "pn": 239.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-covert-qr6-pro-senior-composite-hockey-stick/994618/994618-22", "k": "ultra", "kick": "Ultra-low", "taper": "QR Edge taper", "shaft": "Minimus Carbon 25; PL 188; O.G. shaft", "blade": "Edge core", "other": "Clearance", "v": "retail", "cv": ["W02", "W03", "W28"]}, {"b": "Warrior", "m": "Novium 2 Pro (+ White)", "g": "2024", "st": "Previous gen - clearance", "sc": "clear", "tier": "Elite", "cats": ["S", "I", "J"], "pr": "199.99 (was 399.99)", "pn": 199.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-novium-2-pro-senior-composite-hockey-stick/351615/351615-22", "k": "mid", "kick": "Mid", "taper": "Bevel taper", "shaft": "Pro: Minimus 25, R.L.C. 188; SP: Minimus UD, T 122", "blade": "Pro: FuelCore Ultra; SP: FuelCore", "other": "Clearance", "v": "retail", "cv": ["W03", "W28"]}, {"b": "Warrior", "m": "Novium 2 SP / Novium SP (Jr)", "g": "2024 / earlier", "st": "Previous gen - clearance", "sc": "clear", "tier": "Performance", "cats": ["S", "I", "J"], "pr": "89.99", "pn": 89.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-novium-2-spsenior-composite-hockey-stick/351498/351498-1", "k": "mid", "kick": "Mid", "taper": "Bevel taper", "shaft": "Pro: Minimus 25, R.L.C. 188; SP: Minimus UD, T 122", "blade": "Pro: FuelCore Ultra; SP: FuelCore", "other": "Clearance", "v": "", "cv": ["W03", "W28", "W88"]}, {"b": "Sherwood", "m": "CODE Photon Pro (+ 64\")", "g": "2026 (2026-27 season)", "st": "Current 2026-27", "sc": "current", "tier": "Elite (flagship)", "cats": ["S", "I", "J", "Y"], "pr": "379.99", "pn": 379.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-code-photon-pro-senior-composite-hockey-stick/722620/722620-23", "k": "hybrid", "kick": "Hybrid ('Hybrid 2' flex profile; Pure Hockey lists Mid)", "taper": "EVT (Energized Velocity Taper)", "shaft": "Blackline NXT carbon; Dual Carbon Frame (DCF); Featherlite XT", "blade": "Peel-ply blade with VR92 vibration reduction", "other": "Tactile grip; 370 g (Pure Hockey)", "v": "retail", "cv": ["P90MX", "PP28", "PP92"]}, {"b": "Sherwood", "m": "CODE Photon 1 (+ 64\")", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Elite-value", "cats": ["S", "I", "J"], "pr": "259.99", "pn": 259.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-code-photon-1-senior-composite-hockey-stick/722914/722914-19", "k": "hybrid", "kick": "Hybrid", "taper": "EVT", "shaft": "1: Blackline NXT; Featherlite XT", "blade": "VR92 peel-ply; Photon 2: Blackline 32 carbon blade", "other": "Tactile grip", "v": "", "cv": ["P90MX", "PP28", "PP92", "PP92M"]}, {"b": "Sherwood", "m": "CODE Photon 2 (+ 64\")", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Mid-range", "cats": ["S", "I"], "pr": "189.99", "pn": 189.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-code-photon-2-senior-composite-hockey-stick/722923/722923-9", "k": "hybrid", "kick": "Hybrid", "taper": "EVT", "shaft": "1: Blackline NXT; Featherlite XT", "blade": "VR92 peel-ply; Photon 2: Blackline 32 carbon blade", "other": "Tactile grip", "v": "", "cv": ["P90MX", "PP28", "PP88", "PP92"]}, {"b": "Sherwood", "m": "CODE Photon 3", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Performance", "cats": ["S", "I"], "pr": "149.99", "pn": 149.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-code-photon-3-senior-composite-hockey-stick/722617/722617-3", "k": "hybrid", "kick": "Hybrid", "taper": "Not specified / unable to verify", "shaft": "Featherlite", "blade": "Blackline 6 carbon, peel-ply", "other": "-", "v": "", "cv": ["PP28", "PP92"]}, {"b": "Sherwood", "m": "Rekker Morph Pro (+ 64\", Canada Ed.)", "g": "2025", "st": "2025 line, still current", "sc": "current", "tier": "Elite (flagship)", "cats": ["S", "I", "J", "Y"], "pr": "349.99", "pn": 349.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-rekker-morph-pro-senior-composite-hockey-stick/727142/727142-3", "k": "duo", "kick": "DuoFire dual-zone LOW (primary low + secondary higher zone)", "taper": "Ergo Taper Shaft (ETS)", "shaft": "Blackline 25K Pyrofil; Featherlite XT; Dual-Carbon Frame (IW)", "blade": "VR92 blade (I-92 reinforcement)", "other": "365 g @ 85 flex (IW); tactile grip", "v": "retail", "cv": ["P90MX", "P92M", "P92MX", "PP28", "PP92", "PP92M"]}, {"b": "Sherwood", "m": "Rekker Morph 1 / 2 / 3", "g": "2025", "st": "2025 line, still current", "sc": "current", "tier": "Elite-value / mid / perf.", "cats": ["S", "I", "J"], "pr": "249.99 / 169.99 / 139.99", "pn": 249.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-rekker-morph-1-senior-composite-hockey-stick/867185/867185-7", "k": "duo", "kick": "1 & 2: DuoFire; 3: not specified", "taper": "ETS (1, 2)", "shaft": "Blackline 25K Pyrofil; Featherlite XT (1) / X (2); 3: Blackline 6", "blade": "VR92 (2: with I-92 inlay)", "other": "-", "v": "", "cv": ["P90MX", "P92M", "PP28", "PP88", "PP92"]}, {"b": "Sherwood", "m": "Rekker R10 / R20 / R30 / R40", "g": "Junior Rekker line", "st": "Generation unclear", "sc": "unclear", "tier": "Junior/youth", "cats": ["J", "Y"], "pr": "Yth 89.99 - Jr 119.99", "pn": 89.99, "jrprice": true, "url": "https://www.triohockey.ca/en-CA/sticks/hockey-sticks/junior-hockey-sticks", "k": "duo", "kick": "DuoFire (Rekker junior = low kick)", "taper": "Junior ETS", "shaft": "Blackline 25K Pyrofil; Featherlite X", "blade": "VR92; youth-profiled blade", "other": "-", "v": "", "cv": ["P92M", "PP28", "PP92"]}, {"b": "Sherwood", "m": "DLX Motion Pro", "g": "New model; year not stated", "st": "Generation unclear", "sc": "unclear", "tier": "Elite", "cats": ["S", "I", "J", "Y"], "pr": "379.99", "pn": 379.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-dlx-motion-pro-senior-composite-hockey-stick/121220/121220-3", "k": "duo", "kick": "DuoFire dual zone", "taper": "ETS", "shaft": "Blackline 25K Pyrofil; Featherlite XT", "blade": "VR92", "other": "Diamond tactile grip; same tech list as Rekker Morph Pro; retailers call it low kick", "v": "retail", "cv": ["PP28", "PP92", "PP92M"]}, {"b": "Sherwood", "m": "T120 Pro / T90 G3 / T60X (+ 64\")", "g": "Not verified", "st": "Generation unclear", "sc": "unclear", "tier": "Mid / perf. / entry", "cats": ["S", "I"], "pr": "199.99 / 159.99 / 89.99", "pn": 199.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-t120-pro-senior-composite-hockey-stick/145070/145070-29", "k": "mid", "kick": "Mid ('True Touch' mid on T90 G3)", "taper": "T120: PTH (Power Taper Hosel)", "shaft": "T-shape shaft; T120: Blackline 25K Pyrofil; T90: 12K carbon", "blade": "T120: peel-ply; T90: Blackline XXV 25K weave", "other": "-", "v": "", "cv": ["P26MX", "P90MX", "P92", "P92MX", "PP05", "PP26", "PP28", "PP77", "PP88", "PP92"]}, {"b": "Sherwood", "m": "P.M.P.X. 9950 / P.M.P. 7000 / 5030", "g": "Heritage line", "st": "Generation unclear (30% off)", "sc": "unclear", "tier": "Elite / mid / entry", "cats": ["S"], "pr": "195.99 / 118.99 / 69.99", "pn": 195.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-pmpx-9950-senior-composite-hockey-stick/977000/977000-5", "k": "duo", "kick": "9950: DuoFire; 7000/5030: Not specified / unable to verify", "taper": "9950: ETS", "shaft": "9950: Blackline XXV; 7000: Pyrofil; T-shape (7000/5030)", "blade": "9950: VR92", "other": "Heritage graphics", "v": "", "cv": ["PP28", "PP77", "PP92"]}, {"b": "Sherwood", "m": "Playrite 0 / 1 / 2 / 3", "g": "Youth line", "st": "Generation unclear", "sc": "unclear", "tier": "Youth development", "cats": ["J", "Y"], "pr": "Yth 43.99-79.99", "pn": 43.99, "jrprice": true, "url": "https://www.triohockey.ca/en-CA/sticks/hockey-sticks/youth-hockey-sticks", "k": "unknown", "kick": "Not specified / unable to verify", "taper": "Not specified / unable to verify", "shaft": "Youth/junior geometry", "blade": "Not specified / unable to verify", "other": "Sized by length/flex (0: 44\"/10 to 3: 52\"/45)", "v": "", "cv": ["PP28", "PP92", "PP92M"]}, {"b": "Sherwood", "m": "CODE Encrypt Pro (+ Miami Ice LE)", "g": "Previous CODE gen", "st": "Previous gen - clearance", "sc": "clear", "tier": "Elite", "cats": ["S", "I", "J", "Y"], "pr": "199.99 (was 339.99)", "pn": 199.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-code-encrypt-pro-senior-composite-hockey-stick/145033/145033-7", "k": "hybrid", "kick": "Hybrid", "taper": "EVT", "shaft": "Blackline 25K Pyrofil; Featherlite XT/X", "blade": "VR92, peel-ply", "other": "Clearance", "v": "", "cv": ["P90MX", "PP28", "PP92"]}, {"b": "Sherwood", "m": "CODE Encrypt 1 / 2 / 3 / 4", "g": "Previous CODE gen", "st": "Previous gen - clearance", "sc": "clear", "tier": "Mid / entry", "cats": ["S", "I", "J"], "pr": "69.99-169.99", "pn": 69.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-code-encrypt-1-60-senior-composite-hockey-stick/145050/145050-9", "k": "hybrid", "kick": "Hybrid", "taper": "EVT", "shaft": "Blackline 25K Pyrofil; Featherlite XT/X", "blade": "VR92, peel-ply", "other": "Clearance", "v": "", "cv": ["P28MX", "P90MX", "P92MX", "PP28", "PP88", "PP92"]}, {"b": "Sherwood", "m": "Code TMP 2", "g": "Older", "st": "Previous gen - clearance", "sc": "clear", "tier": "Mid-range", "cats": ["S", "I", "J"], "pr": "89.99 (was 159.99)", "pn": 89.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-code-tmp2-senior-composite-hockey-stick/926820/926820-19", "k": "hybrid", "kick": "Hybrid", "taper": "TMP 2: EVT", "shaft": "Blackline 6 / Blackline", "blade": "TMP 2: VR92 with I-92", "other": "Clearance", "v": "", "cv": ["PP28", "PP92"]}, {"b": "Sherwood", "m": "Rekker Legend Pro / 1 / 2 / 3 / 4", "g": "Previous Rekker gen", "st": "Previous gen - clearance", "sc": "clear", "tier": "Elite to entry", "cats": ["S", "I", "J"], "pr": "44.99-164.99", "pn": 44.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-rekker-legend-pro-senior-composite-hockey-stick/624475/624475-19", "k": "duo", "kick": "DuoFire dual zone", "taper": "ETS", "shaft": "Blackline 25K Pyrofil; Featherlite XT", "blade": "VR92 with I-92 inlay", "other": "Clearance", "v": "", "cv": ["P90MX", "PP28", "PP92"]}, {"b": "TRUE", "m": "Catalyst Nitro 2026", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Elite (flagship)", "cats": ["S", "I", "J", "Y"], "pr": "399.99", "pn": 399.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-catalyst-nitro-2026-senior-composite-hockey-stick/736565/736565-5", "k": "adaptive", "kick": "ADAPTIVE - SmartFlex AI (TRUE marketing); Pure Hockey calls it a low-kick profile", "taper": "Not specified / unable to verify", "shaft": "Square-corner concave shaft (Pure Hockey: R-shape); bladder mould, PLD, RESFLO", "blade": "SRT-D ribbed, dampened blade", "other": "~365 g Sr; gloss finish with textured grip", "v": "retail", "cv": ["T28", "T90T", "T92"]}, {"b": "TRUE", "m": "Catalyst 5X 2026", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Performance", "cats": ["S"], "pr": "159.99", "pn": 159.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-catalyst-5x-2026-senior-composite-hockey-stick/736608/736608-9", "k": "adaptive", "kick": "Adaptive - SmartFlex AI", "taper": "Not specified / unable to verify", "shaft": "Square shaft", "blade": "SRT ribbed blade", "other": "Gloss finish, textured grip", "v": "retail", "cv": ["T28", "T92"]}, {"b": "TRUE", "m": "Project X Glitch", "g": "2026", "st": "Current 2026-27", "sc": "current", "tier": "Elite / innovation", "cats": ["S", "I", "J", "Y"], "pr": "429.99", "pn": 429.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-project-x-glitch-senior-composite-hockey-stick/106449/106449-9", "k": "lowmid", "kick": "Mid-Kick Dual-Zone: low-kick release + mid-kick control (TRUE wording via retailers)", "taper": "Not specified / unable to verify", "shaft": "Hands-First geometry; Syntax shaft (alternating concave/convex)", "blade": "X-Stiff dual-rib blade", "other": "Tactile grip interface; 2026", "v": "retail", "cv": ["T28", "T86", "T92"]}, {"b": "TRUE", "m": "HZRDUS Smoke", "g": "2025", "st": "2025 line, still current", "sc": "current", "tier": "Elite (flagship)", "cats": ["S", "I", "J", "Y"], "pr": "399.99", "pn": 399.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-hzrdus-smoke-senior-composite-hockey-stick/875500/875500-9", "k": "low", "kick": "Optimized low", "taper": "Not specified / unable to verify", "shaft": "Axenic one-piece; spread-tow weave; RESFLO; PLD; reinforced hosel", "blade": "SRT 4S ribbed blade", "other": "-", "v": "retail", "cv": ["T28", "T92"]}, {"b": "TRUE", "m": "HZRDUS 5X5", "g": "2025", "st": "2025 line, still current", "sc": "current", "tier": "Performance", "cats": ["S", "I"], "pr": "199.99", "pn": 199.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-hzrdus-5x5-senior-composite-hockey-stick/875520/875520-3", "k": "low", "kick": "Optimized low", "taper": "Not specified / unable to verify", "shaft": "Square shaft, Axenic; RESFLO", "blade": "SRT 3; spread-tow blade", "other": "Gloss finish, textured grip", "v": "", "cv": ["T28", "T92"]}, {"b": "TRUE", "m": "Project X Storm 2025", "g": "2025 LE", "st": "Previous gen - clearance", "sc": "clear", "tier": "Elite / innovation", "cats": ["S", "I", "J"], "pr": "257.99 (was 429.99)", "pn": 257.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-project-x-storm-2025-senior-composite-hockey-stick/259740/259740-11", "k": "adaptive", "kick": "Adaptive - SmartFlex AI", "taper": "Not specified / unable to verify", "shaft": "Square shaft, Axenic one-piece; RESFLO; PLD", "blade": "SRT 4S", "other": "Clearance", "v": "", "cv": ["T28", "T92"]}, {"b": "TRUE", "m": "HZRDUS 24 Pro Stock (10 player models)", "g": "2024 pro stock", "st": "Previous gen - clearance - no warranty", "sc": "clear", "tier": "Pro stock", "cats": ["S"], "pr": "199.99 (was 299.99)", "pn": 199.99, "jrprice": false, "url": "https://www.triohockey.ca/en-CA/p-hzrdus-24-pro-stock-blake-coleman-senior-composite-hockey-stick/260918/260918-1", "k": "unknown", "kick": "Not specified / unable to verify", "taper": "Not specified / unable to verify", "shaft": "Carbon construction (player-spec)", "blade": "Not specified / unable to verify", "other": "No warranty; player-specific flex/curve", "v": "", "cv": ["91", "MC2", "P19", "T27", "TC2", "TC4", "TC90T"]}];
 const K=[["Bauer", "Vapor", "Low", "TWITCH taper on FlyLite moves loading point toward bottom hand", "Quick release, in-tight shots"], ["Bauer", "Supreme", "Mid (ER Spine)", "Fuse flex profile on S26 makes the mid easier to load", "Heavier shots, one-timers"], ["Bauer", "Pulse / Pulse 2", "FUSION (proprietary)", "Two energy zones: mid-kick load, low-kick release - not a conventional low or mid", "Players between low and mid"], ["Bauer", "ADV One", "ADV Low", "Focused energy zone near bottom of shaft", "Quick, consistent release"], ["Bauer", "Nexus (S24, clearance)", "Mid (ER Spine)", "Replaced in this catalogue by S26 Supreme", "Power shooters on a budget"], ["CCM", "Ribcor", "Ultra-low / low", "Unleashed: redesigned ultralow with a sharper, lower rib; Trigger 80/60: low", "Fastest release"], ["CCM", "JetSpeed", "Hybrid", "'Power hinge': soft-stiff-soft zones; bottom-hand height decides where it bends", "Versatile shooters"], ["CCM", "Tacks", "Mid", "Recharge: Supercharged Mid (soft-stiff-soft shaft); XF: 'modern' / 'pro revised' mid", "Power, wrist shots"], ["CCM", "Vizion", "Changed by generation", "Original Vizion: ultra-low; Vizion 26 / Vizion 2: supercharged mid", "Check which Vizion you hold"], ["Warrior", "Covert", "Low / ultra-low", "QR Edge taper", "Quick release"], ["Warrior", "Alpha", "Hybrid (mid-low)", "Saber taper for stability", "All-round"], ["Warrior", "Novium", "Mid", "Bevel taper stiffens the taper so it loads higher up", "Power from distance"], ["Sherwood", "Rekker", "DuoFire dual-zone low", "Primary low zone + secondary zone higher up for hands-high shots", "Quick release with deception"], ["Sherwood", "CODE", "Hybrid ('Hybrid 2' on Photon)", "EVT taper", "Playmakers, versatile"], ["Sherwood", "T-series", "Mid", "-", "Value / power"], ["TRUE", "HZRDUS", "Optimized low", "-", "Quick release"], ["TRUE", "Catalyst", "Adaptive (2026 SmartFlex AI)", "Marketed to shift between low/mid/high zones with hand position and force; one retailer calls it low", "Shooters who vary hand position"], ["TRUE", "Project X", "Varies: Glitch mid-kick dual-zone; Storm adaptive", "Innovation line - each release differs", "Check the specific model"]];
+const UPDATED="Dec 11";
 const C=[
  {s:"Mid-toe, open, round toe · lie 5-6",c:"Verified across Bauer, CCM, TRUE and retailer charts",B:"P92",CCM:"P29",W:"W03",T:"T92 (TC2) / T92.5 (TC2.5, lie 5)",S:"PP92"},
  {s:"Toe, open, round toe · lie 5-5.5",c:"Verified",B:"P28",CCM:"P28",W:"W28",T:"T28 (TC4)",S:"PP28"},
@@ -232,38 +283,108 @@ const KC=[
  ["unknown","Not verified","#9aa6b2","Kick not published or confirmed.","Playrite, Electro, Barbie x CCM, pro stocks"],
 ];
 const KN=Object.fromEntries(KC.map(k=>[k[0],k[1]]));
+const KCOL=Object.fromEntries(KC.map(k=>[k[0],k[2]]));
 const POS={ultra:0,low:1,duo:2,lowmid:3,hybrid:4,adaptive:4,mid:6};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const SL={current:["cur","Current"],clear:["clr","Clearance"],le:["le","Limited ed."],prev:["","Previous gen"],unclear:["","Gen. unclear"]};
+const SL={current:["cur","Current"],clear:["clr","Clearance"],le:["","Limited ed."],prev:["","Previous gen"],unclear:["","Gen. unclear"]};
 const CATN={S:"Senior",I:"Intermediate",J:"Junior",Y:"Youth"};
+const CATS={S:"Sr",I:"Int",J:"Jr",Y:"Yth"};
+const SHOTN={quick:"Quick release",all:"All-round shooter",power:"Heavy shot"};
+const LVLN={rec:"Rec / 1-2× a week",comp:"Competitive",elite:"Elite"};
+const AGEN={new:"Latest model",deal:"Best deal"};
+const priceOf=m=>m.pr.replace(/ \(was.*\)/,"").replace(/(\d+\.\d\d)/g,"$$$1").replace(/\s*-\s*/g,"–");
+const pcls=m=>priceOf(m).length>9?" long":"";
+const wasOf=m=>{const w=m.pr.match(/\(was ([^)]*)\)/);return w?w[1].replace(/^\$?/,"$"):null};
 
-/* ---------- questions (all optional) ---------- */
-const Q=[
- {id:"brand",t:"Brand",w:2,multi:true,o:[["Bauer","Bauer"],["CCM","CCM"],["Warrior","Warrior"],["Sherwood","Sherwood"],["TRUE","TRUE"]]},
- {id:"bud",t:"Budget",w:2.5,o:[["0-150","Under $150"],["150-250","$150-250"],["250-350","$250-350"],["350-500","$350+"]]},
- {id:"kick",t:"Kick",w:3,o:KC.filter(k=>k[0]!=="unknown").map(k=>[k[0],k[1]])},
- {id:"cat",t:"Player size",w:4,multi:false,o:[["Y","Youth"],["J","Junior"],["I","Intermediate"],["S","Senior"]]},
- {id:"shot",t:"How they score",w:3,o:[["quick","Quick release in tight"],["all","A bit of everything"],["power","Power from distance"]]},
- {id:"pos",t:"Position",w:1,o:[["F","Forward"],["D","Defence"]]},
- {id:"lvl",t:"How often they play",w:1.5,o:[["rec","1-2× a week / rec"],["comp","3-4× / competitive"],["elite","5+× / elite"]]},
- {id:"age",t:"Newest or best deal",w:1.5,o:[["new","Latest model"],["deal","Best deal / clearance"]]},
-];
-const TOP=["brand","bud","cur","kick"];
-const blank=()=>({strict:true,cat:null,shot:null,kick:null,pos:null,lvl:null,bud:null,brand:[],age:null,wt:"",cut:null,cb:"B",cc:""});
-let P=blank();
-try{const s=JSON.parse(localStorage.getItem("sfg2")||"null");if(s)P=Object.assign(blank(),s)}catch(e){}
-let view="match",shown=12,cmpSel=[];
-const save=()=>{try{localStorage.setItem("sfg2",JSON.stringify(P));localStorage.setItem("sfg2v",view)}catch(e){}};
+/* ---------- state ---------- */
+const blank=()=>({strict:true,cat:null,shot:null,kick:null,kfrom:null,pos:null,lvl:null,bud:null,brand:[],age:null,wt:"",cut:null,cb:"B",cc:"",cn:""});
+let B=blank();
+try{const s=JSON.parse(localStorage.getItem("sfg3")||"null");if(s)B=Object.assign(blank(),s)}catch(e){}
+let P=B,live={},shown=10,cmpSel=[],view="find",vlang="en-CA";
+try{vlang=localStorage.getItem("sfg3l")||"en-CA"}catch(e){}
+const save=()=>{try{localStorage.setItem("sfg3",JSON.stringify(B));localStorage.setItem("sfg3l",vlang)}catch(e){}};
 
+/* ---------- parser: plain words → profile ---------- */
+const NW={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,hundred:100,
+ un:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,vingt:20,trente:30,quarante:40,cinquante:50,soixante:60,cent:100,cents:100};
+const NWR="(?:"+Object.keys(NW).join("|")+")";
+const NRUN=new RegExp("\\b"+NWR+"(?:(?:\\s+|-)(?:(?:and|et)\\s+)?"+NWR+")*\\b","g");
+function words2num(t){
+ return t.replace(NRUN,s=>{const w=s.split(/[\s-]+/).filter(x=>x in NW);let cur=0;for(const x of w){const v=NW[x];if(v===100)cur=(cur||1)*100;else cur+=v}
+  if(cur<20&&!/hundred|cent/.test(s))return s;return " "+cur+" "});
+}
+const CODE2GRP={};CEQ.forEach((g,i)=>g.forEach(c=>CODE2GRP[c]=i));
+const curveBrand=c=>/^PP/.test(c)?"S":/^W/.test(c)?"W":/^(T|TC|HCS|MC)/.test(c)?"T":/^(P29|P46|P40|P28Q|P29Q)/.test(c)?"CCM":"B";
+const FAMS=["vapor","supreme","nexus","pulse","adv","ribcor","jetspeed","tacks","vizion","alpha","covert","novium","catalyst","hzrdus","glitch","storm","rekker","code","dlx","trigger"];
+const famKick=f=>{const ks={};M.filter(m=>(m.m.toLowerCase()).includes(f)&&m.k!=="unknown").forEach(m=>ks[m.k]=(ks[m.k]||0)+1);const e=Object.entries(ks).sort((a,b)=>b[1]-a[1]);const n=e.reduce((s,x)=>s+x[1],0);return e.length&&e[0][1]/n>=.7?e[0][0]:null};
+
+function parse(raw){
+ const o={};
+ let t=" "+words2num(raw.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g,"").replace(/[,;!?]/g," "))+" ";
+ const take=(re,f)=>{t=t.replace(re,(...a)=>{const r=f(...a);return r===false?a[0]:" "})};
+ // weight & cut first so their numbers don't look like a budget
+ take(/(\d{2,3})\s*(?:lbs?|pounds?|livres?)\b/g,(m,n)=>{o.wt=n});
+ take(/(?:cut(?:ting)?(?:\s+off)?|coupe[rz]?)\s+(?:it\s+|about\s+|de\s+)?(\d)\s*(?:"|inch(?:es)?|in\b|pouces?)?/g,(m,n)=>{o.cut=n});
+ take(/(\d)\s*(?:"|inch(?:es)?|pouces?)\s*(?:cut|off|coupe)/g,(m,n)=>{o.cut=n});
+ take(/\b(\d{2,3})\s*flex\b|\bflex\s*(?:of\s+)?(\d{2,3})\b/g,(m,a,b)=>{o.flex=a||b});
+ // curve codes (P28, p 28, W3, T92.5, 90T, HCS…)
+ take(/\b(pp|p|w|t|tc|m|mt)\s?-?(\d{1,2}(?:\.5)?)\s?(q|tm|mx|t|m)?\b|\b(90\s?tm?|hcs|mc)\b/g,(m,a,n,s,alt)=>{
+  let code=alt?alt.replace(/\s/g,"").toUpperCase():(a+(n.length===1&&a==="w"?"0"+n:n)+(s||"")).toUpperCase();
+  let g=CODE2GRP[code];if(g===undefined&&s){code=code.slice(0,-s.length);g=CODE2GRP[code]}
+  if(g===undefined)return false;o.cc=String(g);o.cn=code;o.cb=curveBrand(code)});
+ // budget
+ const R=(lo,hi)=>{o.bud=Math.round(lo)+"-"+Math.round(hi)};
+ take(/(?:between|entre)?\s*\$?\s*(\d{2,4})\s*\$?\s*(?:-|to|a|and|et)\s*\$?\s*(\d{2,4})\s*(?:\$|bucks|dollars)?/g,(m,a,b)=>{a=+a;b=+b;if(a<40||b<=a)return false;R(a,b)});
+ take(/(?:under|below|less than|max(?:imum)?|up to|no more than|at most|moins de|sous|en bas de|en dessous de|pas plus de)\s*(?:of\s+)?\$?\s*(\d{2,4})/g,(m,n)=>{if(+n<30)return false;R(0,+n)});
+ take(/(?:over|above|more than|at least|plus de|au dessus de|minimum)\s*\$?\s*(\d{2,4})/g,(m,n)=>{if(+n<30)return false;R(+n,9999)});
+ take(/(?:around|about|roughly|approx\w*|~|environ|autour de|dans les|aux alentours de)\s*\$?\s*(\d{2,4})\s*(?:\$|bucks|dollars)?/g,(m,n)=>{n=+n;if(n<40)return false;R(n*.85,n*1.1)});
+ take(/budget\s*(?:of|is|de|:)?\s*\$?\s*(\d{2,4})/g,(m,n)=>{R(0,+n)});
+ take(/\$\s*(\d{2,4})|\b(\d{2,4})\s*(?:\$|bucks|dollars|piasses)/g,(m,a,b)=>{R(0,+(a||b))});
+ if(!o.bud)take(/\b([1-9]\d{2,3})\b/,(m,n)=>{if(+n<100||+n>1500)return false;R(0,+n)});
+ // brands
+ take(/\b(bauer|ccm|warrior|sherwood|true)\b/g,(m,b)=>{o.brand=o.brand||[];const v={bauer:"Bauer",ccm:"CCM",warrior:"Warrior",sherwood:"Sherwood",true:"TRUE"}[b];if(!o.brand.includes(v))o.brand.push(v)});
+ // kick
+ take(/\b(?:ultra[\s-]?low|elite[\s-]?low|extreme[\s-]?low|tres bas)\b(?:[\s-]?kick)?/g,()=>{o.kick="ultra"});
+ take(/\b(?:low[\s-]?mid|fusion)\b(?:[\s-]?kick)?/g,()=>{o.kick="lowmid"});
+ take(/\b(?:dual[\s-]?zone|duofire|duo|double zone)\b(?:[\s-]?kick)?/g,()=>{o.kick="duo"});
+ take(/\bhybrid[e]?\b(?:[\s-]?kick)?/g,()=>{o.kick="hybrid"});
+ take(/\b(?:adaptive|adaptif|smartflex)\b(?:[\s-]?kick)?/g,()=>{o.kick="adaptive"});
+ take(/\b(?:mid|medium|middle|milieu|moyen)[\s-]?(?:kick|point|flex)?\b/g,()=>{o.kick="mid"});
+ take(/\b(?:low[\s-]?(?:kick|point)?|kick bas|point bas)\b/g,()=>{o.kick="low"});
+ // shot
+ take(/\b(?:quick[\s-]?release|quick (?:shot|shooter)|in tight|snap ?shots?|wrist ?shots?|wristers?|quick|sniper|lancer (?:rapide|du poignet)|tir rapide)\b/g,()=>{o.shot="quick"});
+ take(/\b(?:heavy shot|hard shot|slap ?shots?|slappers?|one[\s-]?timers?|point shots?|power|bomb|lancer frappe|boulet)\b/g,()=>{o.shot="power"});
+ take(/\b(?:all[\s-]?around|all[\s-]?round|balanced|a bit of everything|polyvalent)\b/g,()=>{o.shot="all"});
+ // size
+ take(/\b(?:senior|sr|adult|adulte)\b/g,()=>{o.cat="S"});
+ take(/\b(?:intermediate|intermediaire|inter|int)\b/g,()=>{o.cat="I"});
+ take(/\b(?:junior|jr)\b/g,()=>{o.cat="J"});
+ take(/\b(?:youth|yth|jeunesse)\b/g,()=>{o.cat="Y"});
+ // position
+ take(/\b(?:d[\s-]?man|d[\s-]?men|defen[cs]e(?:man|men)?|defenseur|defenceur|blue ?liner|\bd\b)\b/g,()=>{o.pos="D"});
+ take(/\b(?:forward|winger|wing|cent(?:er|re)|attaquant|ailier|fwd|\bf\b)\b/g,()=>{o.pos="F"});
+ // level
+ take(/\b(?:beginner|house league|rec(?:reational)?|beer league|debutant|loisir|first (?:real )?stick)\b/g,()=>{o.lvl="rec"});
+ take(/\b(?:competitive|competitif|travel|aa|bb|midget|u1[3-8])\b/g,()=>{o.lvl="comp"});
+ take(/\b(?:elite|aaa|pro level|top level)\b/g,()=>{o.lvl="elite"});
+ // new vs deal
+ take(/\b(?:newest|latest|new(?: one| model)?|nouveau|nouvelle|2026|current)\b/g,()=>{o.age="new"});
+ take(/\b(?:deal|clearance|on sale|sale|cheap(?:est)?|liquidation|solde|rabais|special)\b/g,()=>{o.age="deal"});
+ // family feel ("likes his Vapor")
+ if(!o.kick){for(const f of FAMS){if(new RegExp("\\b"+f+"\\b").test(t)){const k=famKick(f);if(k){o.kick=k;o.kfrom=f[0].toUpperCase()+f.slice(1);break}}}}
+ return o;
+}
+const merge=(a,b)=>{const r=Object.assign({},a);for(const[k,v]of Object.entries(b)){if(k==="brand")r.brand=[...new Set([...(a.brand||[]),...v])];else if(k==="flex")continue;else r[k]=v}
+ if(b.kick&&!b.kfrom)r.kfrom=null;return r};
+
+/* ---------- scoring (same rules as before) ---------- */
 const SHOTV={quick:{ultra:1,low:1,duo:.9,lowmid:.75,hybrid:.5,adaptive:.5,mid:.15},all:{hybrid:1,lowmid:.9,adaptive:.9,duo:.75,low:.55,mid:.55,ultra:.35},power:{mid:1,adaptive:.75,lowmid:.6,hybrid:.6,duo:.35,low:.25,ultra:.1}};
 const SHOTFIT={quick:["ultra","low","duo","lowmid"],all:["lowmid","hybrid","adaptive","duo"],power:["mid","adaptive","lowmid"]};
 const POSV={F:{ultra:1,low:1,duo:1,lowmid:.9,hybrid:.8,adaptive:.8,mid:.6},D:{mid:1,adaptive:.9,hybrid:.85,lowmid:.8,duo:.6,low:.55,ultra:.4}};
 const tierRank=t=>/Pro stock|flagship|innovation|pro-inspired|^Elite$/.test(t)?3:/Elite-value|Elite \/ mid|Elite \/ team|Elite to entry/.test(t)?2.5:/Mid|Team/.test(t)?2:/Performance|perf/.test(t)?1.5:1;
 const LVL={rec:1.25,comp:2.25,elite:3};
-
 const flexSug=()=>{const w=parseFloat(P.wt);if(!(w>20&&w<400))return null;const target=w/2;const cut=+(P.cut||0);const buy=target/(1+.03*cut);
  const cat=buy<=32?"Y":buy<=52?"J":buy<=66?"I":"S";return {target,buy,cat,cut}};
-
 function score(m){
  let tot=0,got=0;const why=[],fail=[];
  const add=(w,s,good,bad)=>{tot+=w;got+=w*s;if(s>=.8&&good)why.push(["y",good]);else if(s<.5&&bad)why.push(["n",bad])};
@@ -272,117 +393,189 @@ function score(m){
  if(cat){const ok=m.cats.includes(cat);add(P.cat?4:2,ok?1:0,`Comes in ${CATN[cat]}`,`Not sold in ${CATN[cat]}`);if(P.cat&&!ok)fail.push("size")}
  const kv=m.k==="unknown"?.3:null;
  if(P.shot&&!SHOTFIT[P.shot].includes(m.k))fail.push("shot");
- if(P.shot)add(3,kv??SHOTV[P.shot][m.k],`${KN[m.k]} suits that shot`,`${KN[m.k]} is a weak fit for that shot`);
+ if(P.shot)add(3,kv??SHOTV[P.shot][m.k],`${KN[m.k]} kick suits that shot`,`${KN[m.k]} kick is a weak fit for that shot`);
  if(P.kick&&m.k!==P.kick)fail.push("kick");
- if(P.kick)add(3,kv??Math.max(0,1-Math.abs(POS[m.k]-POS[P.kick])/4),m.k===P.kick?`Same kick they like`:`Kick close to what they like`,`Kick feels different (${KN[m.k]})`);
+ if(P.kick)add(3,kv??Math.max(0,1-Math.abs(POS[m.k]-POS[P.kick])/4),m.k===P.kick?`${KN[m.k]} kick, as asked`:`Kick close to what they like`,`Kick feels different (${KN[m.k]})`);
  if(P.pos)add(1,kv??POSV[P.pos][m.k],"",``);
  if(P.lvl){const d=Math.abs(tierRank(m.tier)-LVL[P.lvl]);if(d>1)fail.push("level");add(1.5,Math.max(0,1-d/1.75),"Right level for how often they play",tierRank(m.tier)>LVL[P.lvl]?"More stick than they need":"Entry level for their play")}
  if(P.bud){const [lo,hi]=P.bud.split("-").map(Number);const p=m.pn;let s=.5;if(p!=null){s=p>=lo&&p<=hi?1:p>hi?Math.max(0,1-(p-hi)/150):Math.max(.6,1-(lo-p)/300)}add(2.5,s,"In budget",p>hi?`$${Math.round(p-hi)} over budget`:"");if(s<1)fail.push("budget")}
- if(P.brand.length){add(2,P.brand.includes(m.b)?1:.25,"Preferred brand","");if(!P.brand.includes(m.b))fail.push("brand")}
- if(P.cc!==""){const eq=CEQ[+P.cc];const has=m.cv&&m.cv.length?m.cv.some(c=>eq.includes(c)):null;const nm=C[+P.cc][P.cb].split(" ")[0];add(3,has===null?.4:has?1:0,`Comes in ${has?m.cv.filter(c=>eq.includes(c)).join("/"):nm}`,has===null?"Curve list not available":`Not sold in ${nm} or equivalent`);if(!has)fail.push(has===null?"curve n/a":"curve")}
+ if(P.brand.length){add(2,P.brand.includes(m.b)?1:.25,"Brand they want","");if(!P.brand.includes(m.b))fail.push("brand")}
+ if(P.cc!==""){const eq=CEQ[+P.cc];const has=m.cv&&m.cv.length?m.cv.some(c=>eq.includes(c)):null;const nm=P.cn||C[+P.cc][P.cb].split(" ")[0];add(3,has===null?.4:has?1:0,`Comes in ${has?m.cv.filter(c=>eq.includes(c)).join("/"):nm}`,has===null?"Curve list not available":`Not sold in ${nm} or equivalent`);if(!has)fail.push(has===null?"curve n/a":"curve")}
  if(P.age){const s=P.age==="new"?(m.sc==="current"?1:m.sc==="le"?.7:.3):(m.sc==="clear"?1:m.sc==="le"?.7:.45);add(1.5,s,P.age==="new"?"Current model":"Clearance price","");if(s<1)fail.push("age")}
  return {pct:tot?Math.round(100*got/tot):null,why,fail};
 }
 const rank=m=>({current:0,le:1,clear:2,prev:3,unclear:4}[m.sc]);
-function card(m,sc){const s=SL[m.sc];const inC=cmpSel.includes(m.id);
- const pct=sc&&sc.pct!=null?`<div class="pct">${sc.pct}%<small>match</small><i><u style="width:${sc.pct}%"></u></i></div>`:`<div class="pct" style="font-size:16px;color:var(--mut)">—</div>`;
- const why=sc&&sc.why.length?`<div class="why">${sc.why.slice(0,4).map(([c,t])=>`<span class="${c}">${c==="y"?"✓":"✗"} ${esc(t)}</span>`).join(" · ")}</div>`:"";
- return `<details class="card k-${m.k}"><summary>${pct}<div class="nm">${esc(m.b)} ${esc(m.m)}<small>${esc(m.tier)} · ${esc(m.g)}</small></div><div class="pr">${esc(m.pr.replace(/ \(was.*\)/,""))}</div><div class="tags"><span class="tag ${s[0]}">${s[1]}</span><span class="tag">${esc(KN[m.k])}</span><span class="tag">${m.cats.map(c=>({S:"Sr",I:"Int",J:"Jr",Y:"Yth"})[c]).join(" · ")}</span>${m.v==="maker"?`<span class="tag cur">✓ Maker-checked</span>`:m.v==="retail"?`<span class="tag">✓ Retailer-checked</span>`:""}${/was/.test(m.pr)?`<span class="tag clr">${esc(m.pr.match(/\((was[^)]*)\)/)[1])}</span>`:""}</div>${why}</summary><div class="spec"><dl><dt>Kick</dt><dd>${esc(m.kick)}</dd><dt>Taper</dt><dd>${esc(m.taper)}</dd><dt>Shaft</dt><dd>${esc(m.shaft)}</dd><dt>Blade</dt><dd>${esc(m.blade)}</dd><dt>Notes</dt><dd>${esc(m.other)}</dd><dt>Status</dt><dd>${esc(m.st)}</dd><dt>Curves</dt><dd>${m.cv&&m.cv.length?esc(m.cv.join(", ")):"Not listed"}</dd></dl><div class="acts"><a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">Listing · store stock</a><button type="button" class="btn ghost" data-cmp="${m.id}" aria-pressed="${inC}">${inC?"In compare":"Add to compare"}</button></div></div></details>`}
+const anySet=()=>!!(P.cat||P.shot||P.kick||P.pos||P.lvl||P.bud||P.brand.length||P.age||flexSug()||P.cc!=="");
+function results(){const all=M.map(m=>({m,s:score(m)}));
+ const sorted=a=>a.sort((a,b)=>(b.s.pct??0)-(a.s.pct??0)||rank(a.m)-rank(b.m)||(b.m.pn||0)-(a.m.pn||0));
+ const exact=sorted(all.filter(x=>!x.s.fail.length));return {all:sorted(all.slice()),exact}}
 
-function qLabel(q){const v=P[q.id];if(q.multi)return v.length?v.join(", "):"";const o=q.o.find(o=>o[0]===v);return o?o[1]:""}
-function renderQs(){
- const open=new Set([...document.querySelectorAll("#qs details[open]")].map(d=>d.dataset.q));
+/* ---------- chips ---------- */
+const budLabel=b=>{const[lo,hi]=b.split("-").map(Number);return hi>=9999?`$${lo}+`:lo<=0?`Under $${hi}`:`$${lo}-${hi}`};
+function chipList(p){const c=[];
+ if(p.brand.length)c.push(["brand",p.brand.join(" · ")]);
+ if(p.bud)c.push(["bud",budLabel(p.bud)]);
+ if(p.cc!=="")c.push(["cc",`${p.cn||C[+p.cc][p.cb]} + equivalents`]);
+ if(p.kick)c.push(["kick",p.kfrom?`Feels like ${p.kfrom}: ${KN[p.kick]}`:`${KN[p.kick]} kick`]);
+ if(p.cat)c.push(["cat",CATN[p.cat]]);
+ if(p.wt)c.push(["wt",`${p.wt} lb${p.cut&&p.cut!=="0"?`, cut ${p.cut}"`:""}`]);else if(p.cut&&p.cut!=="0")c.push(["cut",`Cut ${p.cut}"`]);
+ if(p.shot)c.push(["shot",SHOTN[p.shot]]);
+ if(p.pos)c.push(["pos",p.pos==="D"?"Defence":"Forward"]);
+ if(p.lvl)c.push(["lvl",LVLN[p.lvl]]);
+ if(p.age)c.push(["age",AGEN[p.age]]);
+ return c}
+const X=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
+function renderChips(){
+ const base=chipList(B).map(([k,l])=>`<button class="chip" type="button" data-rm="${k}" aria-label="Remove ${esc(l)}">${esc(l)}${X}</button>`);
+ const lc=chipList(merge(blank(),live)).filter(([k,l])=>!chipList(B).some(x=>x[0]===k&&x[1]===l)).map(([k,l])=>`<span class="chip live">${esc(l)}</span>`);
+ const h=base.concat(lc);
+ document.getElementById("chips").innerHTML=h.length?`<div class="uh">Understood</div><div class="chips">${h.join("")}</div>`:"";
+}
+
+/* ---------- output ---------- */
+const kdesc=m=>`${KN[m.k]}${m.k==="unknown"?"":" kick"}`;
+function reasons(m,s){const out=[];const seen=new Set();
+ s.why.forEach(([c,t])=>{if(!seen.has(t)){seen.add(t);out.push([c,t])}});
+ if(!P.kick&&!P.shot)out.push(["y",`${kdesc(m)}: ${KC.find(k=>k[0]===m.k)[3]}`]);
+ if(m.cv&&m.cv.length&&P.cc==="")out.push(["i",`Curves: ${m.cv.join(", ")}`]);
+ if(m.v==="maker")out.push(["i","Specs checked on the maker's site"]);else if(m.v==="retail")out.push(["i","Specs checked with 2+ retailers"]);
+ return out.slice(0,5)}
+function specDl(m){return `<dl><dt>Kick</dt><dd>${esc(m.kick)}</dd><dt>Taper</dt><dd>${esc(m.taper)}</dd><dt>Shaft</dt><dd>${esc(m.shaft)}</dd><dt>Blade</dt><dd>${esc(m.blade)}</dd><dt>Notes</dt><dd>${esc(m.other)}</dd><dt>Status</dt><dd>${esc(m.st)}</dd><dt>Sizes</dt><dd>${m.cats.map(c=>CATN[c]).join(", ")}</dd><dt>Curves</dt><dd>${m.cv&&m.cv.length?esc(m.cv.join(", ")):"Not listed"}</dd></dl>`}
+const cmpBtn=(m,cls)=>{const on=cmpSel.includes(m.id);return `<button type="button" class="btn ghost ${cls||""}" data-cmp="${m.id}" aria-pressed="${on}">${on?"In compare":"Compare"}</button>`};
+function bestCard(x,exact){const m=x.m,s=x.s,st=SL[m.sc],was=wasOf(m);
+ return `<article class="best" data-id="${m.id}"><span class="lbl">${exact?"Best pick":"Closest pick"}</span>
+ <div class="top"><h2>${esc(m.b)} ${esc(m.m)}</h2><div class="pr${pcls(m)}">${esc(priceOf(m))}${was?`<small>was ${esc(was)}</small>`:""}</div></div>
+ <div class="tags"><span class="tag ${st[0]}">${st[1]}</span><span class="tag">${esc(kdesc(m))}</span><span class="tag">${m.cats.map(c=>CATS[c]).join(" · ")}</span></div>
+ <ul>${reasons(m,s).map(([c,t])=>`<li class="${c==="n"?"n":""}">${c==="y"?"✓":c==="n"?"✗":"·"} ${esc(t)}</li>`).join("")}</ul>
+ <div class="acts"><a class="btn red" href="${esc(m.url)}" target="_blank" rel="noopener">Listing · stock</a>${cmpBtn(m)}</div>
+ <details class="spec"><summary>Specs</summary>${specDl(m)}</details></article>`}
+function diffLine(m,top,s){const d=[];
+ if(m.pn!=null&&top.pn!=null){const v=Math.round(m.pn-top.pn);if(v>=5)d.push(`$${v} more`);else if(v<=-5)d.push(`$${-v} less`);else d.push("Same price")}
+ if(m.k!==top.k)d.push(`${kdesc(m)} instead of ${KN[top.k].toLowerCase()}`);
+ if(m.b!==top.b)d.push(m.b);
+ if(m.sc!==top.sc)d.push(SL[m.sc][1].toLowerCase());
+ const miss=s.why.filter(w=>w[0]==="n").map(w=>w[1]);
+ return d.join(" · ")+(miss.length?` · <span class="x">${esc(miss.join(", "))}</span>`:"")}
+function rowCard(x,showWhy){const m=x.m,s=x.s,st=SL[m.sc];
+ const why=showWhy&&s&&s.why.length?`<div class="why">${s.why.slice(0,4).map(([c,t])=>`<span class="${c}">${c==="y"?"✓":"✗"} ${esc(t)}</span>`).join(" · ")}</div>`:"";
+ return `<details class="row" style="--kc:${KCOL[m.k]}"><summary><span class="nm">${esc(m.b)} ${esc(m.m)}</span><span class="pr${pcls(m)}">${esc(priceOf(m))}</span><span class="meta">${esc(kdesc(m))} · ${m.cats.map(c=>CATS[c]).join(" · ")}${m.cv&&m.cv.length?" · "+esc(m.cv.slice(0,4).join(", ")):""}</span><span class="st ${st[0]}">${st[1]}</span></summary><div class="inner">${why}${specDl(m)}<div class="acts"><a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">Listing · stock</a>${cmpBtn(m)}</div></div></details>`}
+const EX=["Junior, 90 lb, uses a P92, under 200","D-man, heavy shot, likes TRUE, around 400","CCM or Bauer, quick release, P28, under 300","Senior mid kick, best deal"];
+function renderOut(){
+ const o=document.getElementById("out");
+ if(!anySet()){o.innerHTML=`<div class="uh" style="margin:2px 0 8px">Try one of these</div><div class="ex">${EX.map(e=>`<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join("")}</div><p class="note" style="margin-top:14px">Or browse <a href="#models" data-go="models">all ${M.length} sticks</a>. Store stock is not verified here, check the POS.</p>`;return}
+ const r=results();const strict=P.strict;
+ const list=strict?r.exact:r.all;
+ let h="";
  const fs=flexSug();
- const flexLbl=P.wt?`${esc(P.wt)} lb${P.cut?`, cut ${P.cut}"`:""}`:"";
- const curLbl=P.cc!==""?`${BR.find(b=>b[0]===P.cb)[1]} ${esc(C[+P.cc][P.cb])}`:"";
- const blk={};
- Q.forEach(q=>{const l=qLabel(q);blk[q.id]=`<details class="q" data-q="${q.id}" ${open.has(q.id)?"open":""}><summary><b>${q.t}</b><span class="${l?"set":""}">${l?esc(l):"Any"}</span></summary><div class="in"><div class="chips" data-q="${q.id}">${q.o.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${q.multi?P[q.id].includes(v):P[q.id]===v}">${esc(t)}</button>`).join("")}</div>${q.id==="cat"&&!P.cat&&fs?`<p class="hint">From their weight: ${CATN[fs.cat]} is likely (used softly).</p>`:""}</div></details>`});
- blk.wt=`<details class="q" data-q="wt" ${open.has("wt")?"open":""}><summary><b>Weight & cut</b><span class="${flexLbl?"set":""}">${flexLbl||"Any"}</span></summary><div class="in"><input class="fld" id="wt" inputmode="decimal" type="number" min="30" max="350" placeholder="Body weight in lb" value="${esc(P.wt)}" aria-label="Body weight in pounds"><p class="hint">Inches they'll cut off:</p><div class="chips" data-q="cut">${["0","1","2","3","4"].map(v=>`<button type="button" data-v="${v}" aria-pressed="${P.cut===v}">${v==="0"?"No cut":v+'"'}</button>`).join("")}</div></div></details>`;
- blk.cur=`<details class="q" data-q="cur" ${open.has("cur")?"open":""}><summary><b>Curve</b><span class="${curLbl?"set":""}">${curLbl||"Any"}</span></summary><div class="in"><div class="row2"><select class="fld" id="pcb" aria-label="Brand of their curve">${BR.map(([k,l])=>`<option value="${k}" ${k===P.cb?"selected":""}>${l}</option>`).join("")}</select><select class="fld" id="pcc" aria-label="Their curve"><option value="">Any curve</option>${C.map((r,i)=>`<option value="${i}" ${String(i)===P.cc?"selected":""}>${esc(r[P.cb])}</option>`).join("")}</select></div><p class="hint">Keeps sticks Trio lists in this curve or its cross-brand equivalent, including max-height versions (e.g. P92M, PP92MX). Trio writes CCM pro curves as PP28/PP29 or P28Q/P29Q.</p></div></details>`;
- const rest=["cat","shot","wt","pos","lvl","age"];
- document.getElementById("qs").innerHTML=TOP.map(k=>blk[k]).join("")+`<h3 class="more-h">More details</h3>`+rest.map(k=>blk[k]).join("");
- renderHelper();
+ const hb=[];
+ if(fs){const r5=Math.round(fs.buy/5)*5;hb.push(`<div class="hb"><h3>Suggested flex</h3><span class="big">~${r5}</span> <span>flex${fs.cut?` before cutting ${fs.cut}" (plays like ~${Math.round(fs.target/5)*5})`:""}</span><p>About half their body weight; each inch cut adds ~3% stiffness. Likely size: ${CATN[fs.cat]}.</p></div>`)}
+ if(P.cc!==""){const c=C[+P.cc];hb.push(`<div class="hb"><h3>${esc(P.cn||c[P.cb])} in every brand</h3><div class="cmini">${BR.map(([k,l])=>`<div><strong>${esc(c[k].split(" (")[0])}</strong>${l}</div>`).join("")}</div><p>${esc(c.s)}</p></div>`)}
+ const n=r.exact.length;
+ h+=`<div class="rhead"><h2>${strict?`${n} match${n===1?"":"es"}`:"Closest sticks"}</h2><button class="tog" id="tog" type="button">${strict?"Show close matches":"Exact matches only"}</button></div>`;
+ if(strict&&!n){
+  const FN={curve:"curve","curve n/a":"curve list",size:"size",shot:"shot style",kick:"kick",budget:"budget",brand:"brand",age:"new/deal",level:"level"};
+  const top={};r.all.forEach(x=>x.s.fail.forEach(f=>top[f]=(top[f]||0)+1));
+  const blk=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([f])=>FN[f]);
+  h+=`<div class="empty"><p><b>No stick matches everything.</b> The ${blk.join(" and ")} rule out the most. Remove a tag above, or:</p><button class="btn red" id="tog2" type="button" style="width:100%">Show closest sticks</button></div>`;
+  o.innerHTML=hb.length?`<div class="helpers">${hb.join("")}</div>`+h:h;return}
+ h=(hb.length?`<div class="helpers">${hb.join("")}</div>`:"")+h;
+ const best=list[0];
+ h+=bestCard(best,strict||!best.s.fail.length);
+ const alts=list.slice(1,3);
+ if(alts.length){h+=`<h3 class="alts-h">Also worth showing</h3>`+alts.map(x=>`<article class="alt" style="--kc:${KCOL[x.m.k]}"><div class="top"><b class="nm">${esc(x.m.b)} ${esc(x.m.m)}</b><span class="pr${pcls(x.m)}">${esc(priceOf(x.m))}</span></div><div class="diff">${diffLine(x.m,best.m,x.s)}</div><div class="acts" style="margin-top:8px"><a class="btn ghost" href="${esc(x.m.url)}" target="_blank" rel="noopener">Listing</a>${cmpBtn(x.m)}</div></article>`).join("")}
+ const rest=list.slice(3);
+ if(rest.length){h+=`<h3 class="alts-h">${strict?`Other matches (${rest.length})`:"Other sticks"}</h3>`+rest.slice(0,shown).map(x=>rowCard(x,!strict)).join("");if(rest.length>shown)h+=`<button class="more" id="more" type="button">Show ${Math.min(10,rest.length-shown)} more</button>`}
+ o.innerHTML=h;
 }
-function renderHelper(){
- const fs=flexSug();let h="";
- if(fs){const r5=Math.round(fs.buy/5)*5;h+=`<div class="hb"><h3>Suggested flex</h3><span class="big">~${r5}</span> <span>flex${fs.cut?` before cutting ${fs.cut}" (plays like ~${Math.round(fs.target/5)*5})`:""}</span><p class="hint">Rule of thumb: about half their body weight, and each inch cut adds ~3% stiffness. Adjust for strength and level. Likely size: ${CATN[fs.cat]}.</p></div>`}
- if(P.cc!==""){const r=C[+P.cc];h+=`<div class="hb"><h3>Their curve in every brand</h3><div class="cmini">${BR.map(([k,l])=>`<div><strong>${esc(r[k])}</strong>${l}</div>`).join("")}</div><p class="hint">${esc(r.s)}. ${esc(r.c)}</p></div>`}
- document.getElementById("helper").innerHTML=h;
-}
-function renderMatch(){
- const any=Q.some(q=>q.multi?P[q.id].length:P[q.id])||flexSug()||P.cc!=="";
- const all=M.map(m=>({m,s:score(m)}));const r=(any&&P.strict?all.filter(x=>!x.s.fail.length):all).sort((a,b)=>(b.s.pct??0)-(a.s.pct??0)||rank(a.m)-rank(b.m)||(b.m.pn||0)-(a.m.pn||0));
- const n=Q.filter(q=>q.multi?P[q.id].length:P[q.id]).length+(flexSug()?1:0)+(P.cc!==""?1:0);
- const hid=all.length-r.length;
- const FN={curve:"curve","curve n/a":"no curve list",size:"size",shot:"shot style",kick:"kick",budget:"budget",brand:"brand",age:"new/deal",level:"level"};
- const top={};all.forEach(x=>x.s.fail.forEach(f=>top[f]=(top[f]||0)+1));
- document.getElementById("msum").innerHTML=!any?`<b>${M.length}</b> sticks · answer any question`:P.strict?`<b>${r.length}</b> exact match${r.length===1?"":"es"} · ${hid} hidden${hid?` (${Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([f,c])=>`${FN[f]} ${c}`).join(", ")})`:""}`:`<b>${r.filter(x=>x.s.pct>=80).length}</b> strong matches · ${n} answer${n>1?"s":""} used`;
- document.getElementById("mode").innerHTML=[["1","Exact matches only"],["0","Close matches too"]].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${String(+P.strict)===v}">${l}</button>`).join("");
- if(any&&P.strict&&!r.length){document.getElementById("mres").innerHTML=`<p class="hint" style="padding:16px;text-align:center">No stick matches every answer. Clear one answer, or switch to <b>Close matches too</b>.</p>`;document.getElementById("more").hidden=true;return}
- document.getElementById("mres").innerHTML=r.slice(0,shown).map(x=>card(x.m,any?x.s:null)).join("");
- document.getElementById("more").hidden=shown>=r.length;
-}
-function renderAll(){renderQs();renderMatch();save()}
+function renderAll(){P=merge(B,live);renderChips();renderOut();renderCmpBar()}
 
-/* events: questions */
-const prof=document.getElementById("prof");
-prof.addEventListener("click",e=>{const b=e.target.closest(".chips[data-q] button");if(!b)return;const id=b.parentElement.dataset.q,v=b.dataset.v;const q=Q.find(q=>q.id===id);
- if(q&&q.multi){P[id]=P[id].includes(v)?P[id].filter(x=>x!==v):P[id].concat(v)}else{P[id]=P[id]===v?null:v}
- shown=12;renderAll()});
-prof.addEventListener("change",e=>{if(e.target.id==="pcb"){P.cb=e.target.value;renderAll()}else if(e.target.id==="pcc"){P.cc=e.target.value;renderAll()}});
-prof.addEventListener("input",e=>{if(e.target.id==="wt"){P.wt=e.target.value;renderHelper();renderMatch();save();const s=document.querySelector('[data-q=wt] summary span');if(s){s.textContent=P.wt?`${P.wt} lb${P.cut?`, cut ${P.cut}"`:""}`:"Any";s.className=P.wt?"set":""}}});
-document.getElementById("newc").addEventListener("click",()=>{P=blank();shown=12;cmpSel=[];renderCmpBar();document.querySelectorAll("#qs details").forEach(d=>d.open=false);renderAll();scrollTo(0,0)});
-document.getElementById("mode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;P.strict=b.dataset.v==="1";shown=12;renderMatch();save()});
-document.getElementById("more").addEventListener("click",()=>{shown+=12;renderMatch()});
+/* ---------- input ---------- */
+const ai=document.getElementById("ai");
+const commit=()=>{if(!ai.value.trim())return;const p=parse(ai.value);B=merge(B,p);live={};ai.value="";shown=10;save();renderAll()};
+ai.addEventListener("input",()=>{live=parse(ai.value);shown=10;renderAll()});
+document.getElementById("af").addEventListener("submit",e=>{e.preventDefault();commit();ai.blur()});
+ai.addEventListener("blur",()=>{if(ai.value.trim())commit()});
+const RM={brand:p=>p.brand=[],bud:p=>p.bud=null,cc:p=>{p.cc="";p.cn=""},kick:p=>{p.kick=null;p.kfrom=null},cat:p=>p.cat=null,wt:p=>{p.wt="";p.cut=null},cut:p=>p.cut=null,shot:p=>p.shot=null,pos:p=>p.pos=null,lvl:p=>p.lvl=null,age:p=>p.age=null};
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;commit();RM[b.dataset.rm](B);shown=10;save();renderAll()});
+document.getElementById("out").addEventListener("click",e=>{
+ const ex=e.target.closest("[data-ex]");if(ex){ai.value=ex.dataset.ex;commit();return}
+ if(e.target.closest("#tog,#tog2")){B.strict=!B.strict;shown=10;save();renderAll();return}
+ if(e.target.closest("#more")){shown+=10;renderOut();return}
+ const g=e.target.closest("[data-go]");if(g){e.preventDefault();show(g.dataset.go)}});
+document.getElementById("newc").addEventListener("click",()=>{B=blank();live={};ai.value="";shown=10;cmpSel=[];save();show("find");renderAll();scrollTo(0,0)});
 
-/* compare */
+/* ---------- voice ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const vo=document.getElementById("vo"),vtx=document.getElementById("vtx"),vst=document.getElementById("vst");
+let rec=null,heard="";
+const toast=t=>{const el=document.getElementById("toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,4500)};
+const stopV=()=>{try{rec&&rec.stop()}catch(e){}};
+document.getElementById("mic").addEventListener("click",()=>{
+ if(!SR){toast("Voice isn't available in this browser. Open the phone site in Chrome or Safari, or type instead.");ai.focus();return}
+ heard="";vtx.textContent="";vst.textContent=vlang==="fr-CA"?"J'écoute…":"Listening…";vo.hidden=false;
+ rec=new SR();rec.lang=vlang;rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+ rec.onresult=ev=>{let s="";for(const r of ev.results)s+=r[0].transcript;heard=s;vtx.textContent="“"+s+"”";live=parse(s);renderAll()};
+ rec.onerror=ev=>{vo.hidden=true;live={};renderAll();toast(ev.error==="not-allowed"||ev.error==="service-not-allowed"?"Microphone blocked. Allow it for this site, or type instead.":ev.error==="no-speech"?"Didn't hear anything. Tap the mic and try again.":"Voice didn't work here. Type instead.")};
+ rec.onend=()=>{vo.hidden=true;if(heard.trim()){ai.value=heard;commit()}else{live={};renderAll()}};
+ try{rec.start()}catch(e){vo.hidden=true;toast("Voice didn't start. Type instead.")}
+});
+document.getElementById("vstop").addEventListener("click",stopV);
+vo.addEventListener("click",e=>{if(e.target===vo)stopV()});
+const langEl=document.querySelector(".lang");
+const drawLang=()=>langEl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===vlang));
+langEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;vlang=b.dataset.l;drawLang();save()});
+drawLang();
+
+/* ---------- compare ---------- */
 M.forEach((m,i)=>m.id="m"+i);
 const byId=Object.fromEntries(M.map(m=>[m.id,m]));
-function renderCmpBar(){const b=document.getElementById("cbar");b.hidden=!cmpSel.length;document.getElementById("ccount").textContent=`${cmpSel.length} of 3 picked`}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-cmp]");if(!b)return;const id=b.dataset.cmp;
+function renderCmpBar(){const b=document.getElementById("cbar");b.hidden=!cmpSel.length;document.getElementById("ccount").textContent=`${cmpSel.length} of 3 to compare`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cmp]");if(!b)return;e.preventDefault();const id=b.dataset.cmp;
  if(cmpSel.includes(id))cmpSel=cmpSel.filter(x=>x!==id);else{if(cmpSel.length>=3)cmpSel.shift();cmpSel.push(id)}
- document.querySelectorAll("[data-cmp]").forEach(x=>{const on=cmpSel.includes(x.dataset.cmp);x.setAttribute("aria-pressed",on);x.textContent=on?"In compare":"Add to compare"});renderCmpBar()});
-document.getElementById("cclr").addEventListener("click",()=>{cmpSel=[];document.querySelectorAll("[data-cmp]").forEach(x=>{x.setAttribute("aria-pressed",false);x.textContent="Add to compare"});renderCmpBar()});
+ document.querySelectorAll("[data-cmp]").forEach(x=>{const on=cmpSel.includes(x.dataset.cmp);x.setAttribute("aria-pressed",on);x.textContent=on?"In compare":"Compare"});renderCmpBar()});
+document.getElementById("cclr").addEventListener("click",()=>{cmpSel=[];document.querySelectorAll("[data-cmp]").forEach(x=>{x.setAttribute("aria-pressed",false);x.textContent="Compare"});renderCmpBar()});
 const ov=document.getElementById("ov");
-document.getElementById("cgo").addEventListener("click",()=>{const ms=cmpSel.map(i=>byId[i]);const rows=[["Price",m=>m.pr],["Match",m=>{const s=score(m).pct;return s==null?"—":s+"%"}],["Kick class",m=>KN[m.k]],["Kick detail",m=>m.kick],["Status",m=>m.st],["Tier",m=>m.tier],["Sizes",m=>m.cats.map(c=>CATN[c]).join(", ")],["Curves",m=>m.cv&&m.cv.length?m.cv.join(", "):"Not listed"],["Taper",m=>m.taper],["Shaft",m=>m.shaft],["Blade",m=>m.blade],["Notes",m=>m.other]];
+document.getElementById("cgo").addEventListener("click",()=>{const ms=cmpSel.map(i=>byId[i]);const rows=[["Price",m=>priceOf(m)+(wasOf(m)?` (was ${wasOf(m)})`:"")],["Match",m=>{if(!anySet())return "—";const s=score(m);return s.fail.length?"Close":"Exact"}],["Kick",m=>KN[m.k]],["Kick detail",m=>m.kick],["Status",m=>m.st],["Tier",m=>m.tier],["Sizes",m=>m.cats.map(c=>CATN[c]).join(", ")],["Curves",m=>m.cv&&m.cv.length?m.cv.join(", "):"Not listed"],["Taper",m=>m.taper],["Shaft",m=>m.shaft],["Blade",m=>m.blade],["Notes",m=>m.other]];
  document.getElementById("cmp").innerHTML=`<table><thead><tr><th></th>${ms.map(m=>`<th>${esc(m.b)} ${esc(m.m)}</th>`).join("")}</tr></thead><tbody>${rows.map(([l,f])=>`<tr><td>${l}</td>${ms.map(m=>`<td>${esc(f(m))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;ov.hidden=false;document.getElementById("cclose").focus()});
 const closeOv=()=>{ov.hidden=true};
 document.getElementById("cclose").addEventListener("click",closeOv);
 ov.addEventListener("click",e=>{if(e.target===ov)closeOv()});
-addEventListener("keydown",e=>{if(e.key==="Escape")closeOv()});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeOv();stopV()}});
 
-/* curves tab */
+/* ---------- curves ---------- */
 const cb=document.getElementById("cb"),cc=document.getElementById("cc");
 cb.innerHTML=BR.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
 const fillC=()=>{const i=cc.value;cc.innerHTML=C.map((r,i)=>`<option value="${i}">${esc(r[cb.value])}</option>`).join("");cc.value=i||"0"};
 function renderCurve(){const r=C[+cc.value||0];document.getElementById("cres").innerHTML=BR.map(([k,l])=>`<div class="${k===cb.value?"me":""}"><span>${l}</span><strong>${esc(r[k])}</strong></div>`).join("")+`<div><span>Shape</span>${esc(r.s)}</div>`;document.getElementById("cconf").innerHTML=`<b>Confidence:</b> ${esc(r.c)}`}
 cb.addEventListener("change",()=>{fillC();renderCurve()});cc.addEventListener("change",renderCurve);
-document.querySelector("#ctab tbody").innerHTML=C.map(r=>`<tr>${BR.map(([k])=>`<td>${esc(r[k])}</td>`).join("")}<td>${esc(r.s)}</td></tr>`).join("");
+const lab=(tbl)=>tbl.querySelectorAll("tbody tr").forEach(tr=>[...tr.cells].forEach((td,i)=>td.dataset.l=tbl.tHead.rows[0].cells[i].textContent));
+const ctab=document.getElementById("ctab");ctab.tBodies[0].innerHTML=C.map(r=>`<tr>${BR.map(([k])=>`<td>${esc(r[k])}</td>`).join("")}<td>${esc(r.s)}</td></tr>`).join("");lab(ctab);
 
-/* models tab */
+/* ---------- all sticks ---------- */
 let mb="any",mk="any";
 const mbEl=document.getElementById("mb"),mkEl=document.getElementById("mk");
 const drawMChips=()=>{mbEl.innerHTML=[["any","All brands"],...["Bauer","CCM","Warrior","Sherwood","TRUE"].map(b=>[b,b])].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===mb}">${l}</button>`).join("");mkEl.innerHTML=[["any","Any kick"],...KC.map(k=>[k[0],k[1]])].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===mk}">${l}</button>`).join("")};
 function renderModels(){const q=document.getElementById("q").value.trim().toLowerCase();
  const r=M.filter(m=>(mb==="any"||m.b===mb)&&(mk==="any"||m.k===mk)&&(!q||[m.b,m.m,m.g,m.st,m.tier,m.kick,m.shaft,m.blade,m.other,KN[m.k]].join(" ").toLowerCase().includes(q))).sort((a,b)=>a.b.localeCompare(b.b)||rank(a)-rank(b));
- document.getElementById("mcount").textContent=r.length;document.getElementById("mlist").innerHTML=r.length?r.map(m=>card(m,null)).join(""):'<p class="note">Nothing found.</p>'}
+ document.getElementById("mcount").textContent=r.length;document.getElementById("mlist").innerHTML=r.length?r.map(m=>rowCard({m,s:null},false)).join(""):'<p class="note">Nothing found.</p>'}
 mbEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b){mb=b.dataset.v;drawMChips();renderModels()}});
 mkEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b){mk=b.dataset.v;drawMChips();renderModels()}});
 document.getElementById("q").addEventListener("input",renderModels);
 
-/* ask tab */
+/* ---------- guide ---------- */
 document.getElementById("askladder").innerHTML=KC.map(k=>`<div><i style="background:${k[2]}"></i><span><b>${k[1]}</b><small>${k[3]} ${k[4]}.</small></span><em>${M.filter(m=>m.k===k[0]).length}</em></div>`).join("");
-document.querySelector("#ktab tbody").innerHTML=K.map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join("");
+const ktab=document.getElementById("ktab");ktab.tBodies[0].innerHTML=K.map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join("");lab(ktab);
 
-/* views */
-const VIEWS=["match","curve","models","ask"];
-const show=v=>{view=v;document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==v);document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));save()};
-document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){show(b.dataset.v);history.replaceState(null,"","#"+b.dataset.v);scrollTo(0,0)}});
+/* ---------- views ---------- */
+const VIEWS=["find","curve","models","ask"];
+function show(v){view=v;VIEWS.forEach(id=>document.getElementById(id).hidden=id!==v);document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);scrollTo(0,0)}
+document.querySelector("nav.tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)});
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(VIEWS.includes(h))show(h)});
 
-drawMChips();fillC();renderCurve();renderModels();renderAll();renderCmpBar();
-let sv="match";try{sv=localStorage.getItem("sfg2v")||"match"}catch(e){}
-const h=location.hash.slice(1);show(VIEWS.includes(h)?h:(VIEWS.includes(sv)?sv:"match"));
+document.getElementById("hsub").textContent=`${M.length} sticks · updated ${UPDATED} · stock: check POS`;
+drawMChips();fillC();renderCurve();renderModels();renderAll();
+const h0=location.hash.slice(1);show(VIEWS.includes(h0)?h0:"find");
+window.__sf={parse,merge,blank,score,M,get P(){return P},set B(v){B=v;renderAll()},results};
 }
 </script>
 </body>
