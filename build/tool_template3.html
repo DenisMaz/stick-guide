@@ -182,7 +182,7 @@ ol.steps b{display:block;font-size:16px}
 
 /* menu */
 header .wrap{position:relative}
-.dots{width:40px;height:40px;border:0;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;margin-right:-8px}
+.dots{width:40px;height:40px;border:0;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;margin-left:-10px;flex:none}
 .dots:hover,.dots[aria-expanded=true]{background:#222}
 .menu{position:absolute;left:0;right:0;top:100%;background:#000;border-top:1px solid #333;padding:0 0 8px;box-shadow:0 12px 24px rgba(0,0,0,.35)}
 .mlist{display:flex;flex-direction:column}
@@ -242,7 +242,7 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>Stick <span>Finder</span><small id="hsub"></small></h1><button class="newc" id="newc" type="button" aria-label="New customer: clear everything"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>New</button><button class="dots" id="menub" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button></div>
+<header><div class="wrap"><button class="dots" id="menub" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button><h1>Stick <span>Finder</span><small id="hsub"></small></h1><button class="newc" id="newc" type="button" aria-label="New customer: clear everything"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>New</button></div>
 <div class="menu" id="menu" hidden><div class="wrap"><nav class="mlist" aria-label="Sections">
  <button type="button" data-v="find"><b>Find a stick</b><small>Type or say what you know</small></button>
  <button type="button" data-v="kick"><b>Kick</b><small>Which kick fits which player</small></button>
