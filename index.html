@@ -210,6 +210,13 @@ header .wrap{position:relative}
 .kc ul.c li::before{content:"✗ ";color:var(--red);font-weight:700}
 .kc .ex{font-size:13px;color:var(--soft);margin-top:10px}
 .kc .acts{margin-top:10px}
+.nhl{margin-top:10px;background:var(--bg2);padding:10px 12px;border-left:3px solid #000}
+.nhl h4{margin:0 0 4px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#000}
+.nhl ul{list-style:none;margin:0;padding:0;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.nhl p{margin:4px 0 0;font-size:13px;color:var(--soft)}
+.nsrc{margin:6px 0 4px;font-size:13px;color:var(--soft)}
+.nsrc summary{cursor:pointer;font-weight:700;color:#000;padding:6px 0}
+.nsrc ul{margin:6px 0 0;padding-left:18px}.nsrc p{margin:4px 0}
 /* bottom nav (removed) */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#000;display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs button{height:60px;border:0;background:none;color:#B3B3B3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;border-top:3px solid transparent}
@@ -296,6 +303,7 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
  <div id="kcards"></div>
  <h3 class="t">By player</h3>
  <div class="pick" id="kpick"></div>
+ <div class="nsrc" id="nsrc"></div>
  <h3 class="t">Kick ladder, blade end → hands</h3>
  <div class="ladder" id="askladder"></div>
  <h3 class="t">Kick families</h3>
@@ -666,6 +674,17 @@ const KP={
  adaptive:{bend:"TRUE Catalyst SmartFlex / Project X Storm: marketed as adjusting to where the hands are.",pro:["All-round players who shoot every way","Players who like TRUE's feel","One stick for wristers, snaps and one-timers"],con:["Mostly a marketing claim; one big retailer calls Catalyst low-kick","Have them flex it before they buy","Fewer models and price points than low or mid"]},
  mid:{bend:"Bends in the middle of the shaft. It loads the most and hits the hardest.",pro:["D-men and point shooters","Slapshots and one-timers","Strong or heavier players who load the stick fully","Stable, accurate feel on hard passes"],con:["Slowest release in tight","Hard to load for light or young players; it plays stiff","Snipers who shoot in stride lose quickness","Players who choke down a lot"]},
 };
+const NHL={
+ ultra:[["Sidney Crosby","CCM Ribcor Trigger Unleashed Pro"],["Nico Hischier","CCM Ribcor Trigger Pro"]],
+ low:[["Brayden Point","Warrior Covert"],["Jake Guentzel","Warrior Covert"],["Nick Suzuki","Bauer Twitch"]],
+ duo:[["Connor Bedard","Sherwood Rekker Morph Pro"],["Artturi Lehkonen","Sherwood Rekker Morph Pro"]],
+ lowmid:[],
+ hybrid:[["Connor McDavid","CCM Jetspeed FT9 Pro"],["Leon Draisaitl","Warrior Alpha"],["Sam Bennett","Warrior Alpha"]],
+ adaptive:[["Mitch Marner","TRUE Catalyst Nitro Pro"],["Brady Tkachuk","TRUE Catalyst Nitro Pro"],["Timo Meier","TRUE Catalyst Nitro Pro"]],
+ mid:[["Nathan MacKinnon","Bauer Nexus Sync"],["Cale Makar","Bauer Nexus Tracer"],["Macklin Celebrini","CCM Vizion 2026"]],
+};
+const NHLNOTE={lowmid:"No NHL regulars confirmed yet. Leafs prospect Ben Danford was the first player seen with the Pulse, at 2025 development camp.",adaptive:"Shown at the 2026 Olympics. TRUE's retailers list the Nitro as low-kick, so these could fit Low too."};
+const NHLSRC=[["GearGeek: Catalyst Nitro Pro at the 2026 Olympics","https://www.geargeek.com/blog/true-catalyst-nitro-pro-establishes-its-presence-at-winter-olympics"],["GearGeek: Bauer Pulse first sighting","https://www.geargeek.com/equipment/bauer-pulse-stick"],["GearGeek: Artturi Lehkonen gear","https://www.geargeek.com/team/colorado-avalanche/artturi-lehkonen"],["Ice Warehouse: Rekker Morph Pro (Bedard)","https://www.icewarehouse.com/Sherwood_Rekker_Sticks_-_Low_Kick_/catpage-SHREKKER.html"],["Ice Warehouse: Warrior Covert vs Alpha vs Novium","https://www.icewarehouse.com/lc/brands/warrior-alpha-covert-novium-stick-comparison.html"],["Ice Warehouse: Macklin Celebrini gear","https://www.icewarehouse.com/catpage-CELEBRINI.html"],["The Hockey Shop: Jetspeed FT9 Pro review (McDavid)","https://www.thehockeyshop.com/blogs/the-hockey-blog/a-close-up-look-and-review-of-ccms-jetspeed-ft9-pro-hockey-stick"],["The Hockey Shop: Ribcor Trigger Unleashed Pro review (Crosby)","https://www.thehockeyshop.com/blogs/the-hockey-blog/ccm-ribcor-trigger-unleashed-pro-hockey-stick-review"],["MyHockeyRankings / HockeyStickFittings: kick points in the NHL, 2025-26","https://myhockeyrankings.com/news?b=4278"]];
 const PICK=[
  ["Sniper in tight / quick release","ultra, low","duo, lowmid","mid"],
  ["Shoots in stride, off the rush","low, ultra","duo, lowmid, hybrid","mid"],
@@ -678,8 +697,10 @@ const PICK=[
 ];
 const kn=list=>list.split(", ").map(k=>KN[k]).join(", ");
 document.getElementById("kpick").innerHTML=PICK.map(([who,g,o,a])=>`<div><b>${esc(who)}</b><span><span class="g">Best:</span> ${esc(kn(g))} · <span class="o">OK:</span> ${esc(kn(o))} · <span class="a">Avoid:</span> ${esc(kn(a))}</span></div>`).join("");
+const nhlBlock=k=>{const l=NHL[k]||[];const n=NHLNOTE[k];if(!l.length&&!n)return"";return `<div class="nhl"><h4>In the NHL</h4>${l.length?`<ul>${l.map(([p,st])=>`<li><b>${esc(p)}</b> · ${esc(st)}</li>`).join("")}</ul>`:""}${n?`<p>${esc(n)}</p>`:""}</div>`};
 document.getElementById("kcards").innerHTML=KC.filter(k=>KP[k[0]]).map(k=>{const d=KP[k[0]];const ms=M.filter(m=>m.k===k[0]);
- return `<article class="kc" style="--kc:${k[2]}"><h3>${esc(k[1])}</h3><p class="bend">${esc(d.bend)}</p><div class="pc"><div><h4 class="p">Fits</h4><ul class="p">${d.pro.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><h4 class="c">Doesn't fit</h4><ul class="c">${d.con.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div><p class="ex">${ms.length} sticks · e.g. ${esc(k[4])}</p><div class="acts"><button type="button" class="btn" data-kfind="${k[0]}">Find ${esc(k[1].toLowerCase())} sticks</button></div></article>`}).join("");
+ return `<article class="kc" style="--kc:${k[2]}"><h3>${esc(k[1])}</h3><p class="bend">${esc(d.bend)}</p><div class="pc"><div><h4 class="p">Fits</h4><ul class="p">${d.pro.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><h4 class="c">Doesn't fit</h4><ul class="c">${d.con.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div><p class="ex">${ms.length} sticks · e.g. ${esc(k[4])}</p>${nhlBlock(k[0])}<div class="acts"><button type="button" class="btn" data-kfind="${k[0]}">Find ${esc(k[1].toLowerCase())} sticks</button></div></article>`}).join("");
+document.getElementById("nsrc").innerHTML=`<details><summary>NHL examples: sources and notes</summary><p>Reported for the 2025-26 season or later. NHL players often use custom pro stocks, sometimes painted as a different model than the one they're built on. Treat these as examples, not guarantees.</p><ul>${NHLSRC.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></details>`;
 document.getElementById("kcards").addEventListener("click",e=>{const b=e.target.closest("[data-kfind]");if(!b)return;B.kick=b.dataset.kfind;B.kfrom=null;shown=10;save();logH("");show("find");renderAll()});
 
 /* ---------- views ---------- */
