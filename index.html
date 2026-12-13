@@ -311,8 +311,6 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
  <div id="kcards"></div>
  <h3 class="t">By player</h3>
  <div class="pick" id="kpick"></div>
- <h3 class="t">Canadiens this season</h3>
- <div class="habs" id="habs"></div>
  <div class="nsrc" id="nsrc"></div>
  <h3 class="t">Kick ladder, blade end → hands</h3>
  <div class="ladder" id="askladder"></div>
@@ -685,16 +683,16 @@ const KP={
  mid:{bend:"Bends in the middle of the shaft. It loads the most and hits the hardest.",pro:["D-men and point shooters","Slapshots and one-timers","Strong or heavier players who load the stick fully","Stable, accurate feel on hard passes"],con:["Slowest release in tight","Hard to load for light or young players; it plays stiff","Snipers who shoot in stride lose quickness","Players who choke down a lot"]},
 };
 const NHL={
- ultra:[["Adam Engstrom","CCM Ribcor Trigger 10 Pro",1],["Sidney Crosby","CCM Ribcor Trigger Unleashed Pro"],["Nico Hischier","CCM Ribcor Trigger Pro"]],
- low:[["Nick Suzuki","Bauer ADV One",1],["Noah Dobson","Bauer Vapor FlyLite",1],["Phillip Danault","Warrior Covert QR7 Pro",1]],
+ ultra:[["Sidney Crosby","CCM Ribcor Trigger Unleashed Pro"],["Nico Hischier","CCM Ribcor Trigger Pro"],["Adam Engstrom","CCM Ribcor Trigger 10 Pro",1]],
+ low:[["Nick Suzuki","Bauer ADV One",1],["Brayden Point","Warrior Covert"],["Jake Guentzel","Warrior Covert"]],
  duo:[["Connor Bedard","Sherwood Rekker Morph Pro"],["Artturi Lehkonen","Sherwood Rekker Morph Pro"],["Alex DeBrincat","Sherwood Rekker Morph Pro"]],
- lowmid:[["Cole Caufield","Bauer Pulse 2",1],["Kaiden Guhle","Bauer Pulse 2",1],["Juraj Slafkovský","Bauer Pulse 2",1]],
- hybrid:[["Ivan Demidov","CCM FT Ghost 2",1],["Florian Xhekaj","CCM Jetspeed FT9 Pro",1],["Connor McDavid","CCM Jetspeed FT9 Pro"]],
+ lowmid:[["Cole Caufield","Bauer Pulse 2",1]],
+ hybrid:[["Connor McDavid","CCM Jetspeed FT9 Pro"],["Ivan Demidov","CCM FT Ghost 2",1],["Leon Draisaitl","Warrior Alpha"]],
  adaptive:[["Mitch Marner","TRUE Catalyst Nitro Pro"],["Brady Tkachuk","TRUE Catalyst Nitro Pro"],["Timo Meier","TRUE Catalyst Nitro Pro"]],
- mid:[["Lane Hutson","Bauer Supreme Fuse",1],["Josh Anderson","Bauer Supreme Fuse",1],["Mike Matheson","CCM Tacks XF Ghost",1]],
+ mid:[["Nathan MacKinnon","Bauer Nexus Sync"],["Cale Makar","Bauer Nexus Tracer"],["Lane Hutson","Bauer Supreme Fuse",1]],
 };
 const HABS=[["Josh Anderson","Bauer Supreme Fuse","mid"],["Owen Beck","Bauer Supreme Fuse","mid"],["Zachary Bolduc","CCM Tacks XF Ghost","mid"],["Alexandre Carrier","Warrior Covert QR7 Pro","low"],["Cole Caufield","Bauer Pulse 2","lowmid"],["Phillip Danault","Warrior Covert QR7 Pro","low"],["Ivan Demidov","CCM FT Ghost 2","hybrid"],["Noah Dobson","Bauer Vapor FlyLite","low"],["Adam Engstrom","CCM Ribcor Trigger 10 Pro","ultra"],["Jake Evans","Warrior Covert QR7 Pro","low"],["Kaiden Guhle","Bauer Pulse 2","lowmid"],["Lane Hutson","Bauer Supreme Fuse","mid"],["Oliver Kapanen","Bauer Vapor FlyLite","low"],["Chris Kreider","Bauer Vapor FlyLite","low"],["Dylan Larkin","CCM Tacks Recharge Pro","mid"],["Mike Matheson","CCM Tacks XF Ghost","mid"],["Alex Newhook","Bauer Supreme Fuse","mid"],["David Reinbacher","Bauer Vapor FlyLite","low"],["Juraj Slafkovský","Bauer Pulse 2","lowmid"],["Nick Suzuki","Bauer ADV One","low"],["Alexandre Texier","CCM Tacks XF Ghost","mid"],["Arber Xhekaj","CCM Tacks XF Ghost","mid"],["Florian Xhekaj","CCM Jetspeed FT9 Pro","hybrid"]];
-const NHLNOTE={adaptive:"Shown at the 2026 Olympics. TRUE's retailers list the Nitro as low-kick, so these could fit Low too."};
+const NHLNOTE={lowmid:"Bauer's Pulse line is new, and no other big-name NHL regulars have been confirmed on it yet.",adaptive:"Shown at the 2026 Olympics. TRUE's retailers list the Nitro as low-kick, so these could fit Low too."};
 const NHLSRC=[["GearGeek: Montreal Canadiens sticks (current roster)","https://www.geargeek.com/team/montreal-canadiens"],["Ice Warehouse: Rekker sticks (DeBrincat pro stock)","https://www.icewarehouse.com/Sherwood_Rekker_Sticks_-_Low_Kick_/catpage-SHREKKER.html"],["GearGeek: Catalyst Nitro Pro at the 2026 Olympics","https://www.geargeek.com/blog/true-catalyst-nitro-pro-establishes-its-presence-at-winter-olympics"],["GearGeek: Artturi Lehkonen gear","https://www.geargeek.com/team/colorado-avalanche/artturi-lehkonen"],["Ice Warehouse: Rekker Morph Pro (Bedard)","https://www.icewarehouse.com/Sherwood_Rekker_Sticks_-_Low_Kick_/catpage-SHREKKER.html"],["Ice Warehouse: Warrior Covert vs Alpha vs Novium","https://www.icewarehouse.com/lc/brands/warrior-alpha-covert-novium-stick-comparison.html"],["Ice Warehouse: Macklin Celebrini gear","https://www.icewarehouse.com/catpage-CELEBRINI.html"],["The Hockey Shop: Jetspeed FT9 Pro review (McDavid)","https://www.thehockeyshop.com/blogs/the-hockey-blog/a-close-up-look-and-review-of-ccms-jetspeed-ft9-pro-hockey-stick"],["The Hockey Shop: Ribcor Trigger Unleashed Pro review (Crosby)","https://www.thehockeyshop.com/blogs/the-hockey-blog/ccm-ribcor-trigger-unleashed-pro-hockey-stick-review"],["MyHockeyRankings / HockeyStickFittings: kick points in the NHL, 2025-26","https://myhockeyrankings.com/news?b=4278"]];
 const PICK=[
  ["Sniper in tight / quick release","ultra, low","duo, lowmid","mid"],
@@ -711,8 +709,7 @@ document.getElementById("kpick").innerHTML=PICK.map(([who,g,o,a])=>`<div><b>${es
 const nhlBlock=k=>{const l=NHL[k]||[];const n=NHLNOTE[k];if(!l.length&&!n)return"";return `<div class="nhl"><h4>In the NHL</h4>${l.length?`<ul>${l.map(([p,st,ch])=>`<li>${ch?`<span class="ch">CH</span>`:""}<b>${esc(p)}</b> · ${esc(st)}</li>`).join("")}</ul>`:""}${n?`<p>${esc(n)}</p>`:""}</div>`};
 document.getElementById("kcards").innerHTML=KC.filter(k=>KP[k[0]]).map(k=>{const d=KP[k[0]];const ms=M.filter(m=>m.k===k[0]);
  return `<article class="kc" style="--kc:${k[2]}"><h3>${esc(k[1])}</h3><p class="bend">${esc(d.bend)}</p><div class="pc"><div><h4 class="p">Fits</h4><ul class="p">${d.pro.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><h4 class="c">Doesn't fit</h4><ul class="c">${d.con.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div><p class="ex">${ms.length} sticks · e.g. ${esc(k[4])}</p>${nhlBlock(k[0])}<div class="acts"><button type="button" class="btn" data-kfind="${k[0]}">Find ${esc(k[1].toLowerCase())} sticks</button></div></article>`}).join("");
-document.getElementById("habs").innerHTML=KC.filter(k=>HABS.some(h=>h[2]===k[0])).map(k=>{const hs=HABS.filter(h=>h[2]===k[0]);return `<div style="--kc:${k[2]}"><b>${esc(k[1])} <span>${hs.length}</span></b><ul>${hs.map(([p,st])=>`<li>${esc(p)} <small>${esc(st)}</small></li>`).join("")}</ul></div>`}).join("");
-document.getElementById("nsrc").innerHTML=`<details><summary>NHL examples: sources and notes</summary><p>NHL examples reported for the 2025-26 season or later; the Canadiens list is GearGeek's current-season tracking. NHL players often use custom pro stocks, sometimes painted as a different model than the one they're built on. Treat these as examples, not guarantees.</p><ul>${NHLSRC.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></details>`;
+document.getElementById("nsrc").innerHTML=`<details><summary>NHL examples: sources and notes</summary><p>Reported for the 2025-26 season or later; Canadiens sticks are from GearGeek's current-season tracking. NHL players often use custom pro stocks, sometimes painted as a different model than the one they're built on. Treat these as examples, not guarantees.</p><ul>${NHLSRC.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></details>`;
 document.getElementById("kcards").addEventListener("click",e=>{const b=e.target.closest("[data-kfind]");if(!b)return;B.kick=b.dataset.kfind;B.kfrom=null;shown=10;save();logH("");show("find");renderAll()});
 
 /* ---------- views ---------- */
