@@ -14,6 +14,7 @@ It is generated from the files in this folder. Never hand-edit `index.html`.
   - `MAKER` / `RETAIL`: which models have verified specs.
   - `CX`: INV model → Trio product titles, used to look up curves.
   - Reads `tool_template3.html`, writes `/home/claude/out/stick-tool/index.html`.
+- `flex.json`: Trio flex lists per size, keyed `"BRAND|base title"` → `{"S":[65,70,…],"I":[…],"J":[…],"Y":[…]}`. Built from `flex_raw.json` (Kvas Flex codes such as `77P28` = flex 77, curve P28; one Trio product page per flex).
 - `curves.json`: Trio curve lists, keyed `"BRAND|Trio product title"` → `["P28","P92",…]`.
 - `apptest.py`, `apptest3.py`: Playwright tests. `apptest3.py` runs 14 parser cases, 400 random profiles against an independent `expected()`, and a UI flow. It must print `FAILS 0` and `JS errors []`.
 - `build.py`: the PDF report (optional).

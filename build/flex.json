@@ -1,0 +1,1732 @@
+{
+"BAUER|HO26 ADV One": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+65,
+70,
+77,
+87
+],
+"Y": [
+20
+]
+},
+"BAUER|PROTO2": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+65,
+70,
+77,
+87
+]
+},
+"BAUER|PROTO2 White": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+70
+]
+},
+"BAUER|Pulse": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+65,
+70,
+87
+]
+},
+"BAUER|S23 Vapor Grip": {
+"J": [
+30
+]
+},
+"BAUER|S23 Vapor Hyperlite2 Grip": {
+"J": [
+40,
+50
+]
+},
+"BAUER|S23 Vapor X3 Grip": {
+"J": [
+50
+]
+},
+"BAUER|S23 Vapor X4 Grip": {
+"J": [
+40,
+50
+]
+},
+"BAUER|S23 X Series Grip": {
+"I": [
+60
+],
+"J": [
+40
+]
+},
+"BAUER|S24 Nexus E40 Grip": {
+"I": [
+55,
+65
+],
+"S": [
+77,
+87
+]
+},
+"BAUER|S24 Nexus E50 Pro Grip": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+70,
+77,
+87
+]
+},
+"BAUER|S24 Nexus Performance Grip": {
+"J": [
+40,
+50
+],
+"Y": [
+20,
+30
+]
+},
+"BAUER|S24 Nexus Tracer Grip": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+65,
+70,
+77,
+87
+]
+},
+"BAUER|S25 Vapor": {
+"J": [
+30
+],
+"Y": [
+10,
+20,
+102
+]
+},
+"BAUER|S25 Vapor Fly40": {
+"I": [
+55,
+65
+],
+"S": [
+70,
+77,
+87
+]
+},
+"BAUER|S25 Vapor Flylite": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+65,
+70,
+77,
+87
+],
+"Y": [
+20
+]
+},
+"BAUER|S25 Vapor Flypro": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+70,
+77,
+87
+]
+},
+"BAUER|S25 Vapor League": {
+"S": [
+70,
+77,
+87,
+95
+]
+},
+"BAUER|S25 X Series": {
+"I": [
+60
+],
+"J": [
+40
+],
+"S": [
+80
+]
+},
+"BAUER|S26 Pulse 2": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+65,
+70,
+77,
+87
+],
+"Y": [
+20
+]
+},
+"BAUER|S26 Pulse 2 White Edition": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+65,
+70,
+77
+],
+"Y": [
+20
+]
+},
+"BAUER|S26 Supreme F40": {
+"I": [
+55,
+65
+],
+"S": [
+70,
+77,
+87
+]
+},
+"BAUER|S26 Supreme F50 Pro": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+70,
+77,
+87
+]
+},
+"BAUER|S26 Supreme Fuse": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+65,
+70,
+77,
+87
+],
+"Y": [
+20
+]
+},
+"BAUER|S26 Supreme JR": {
+"J": [
+30,
+40,
+50
+],
+"Y": [
+10,
+20
+]
+},
+"BAUER|S26 Supreme Pro": {
+"I": [
+65
+],
+"S": [
+70,
+77,
+87,
+95
+]
+},
+"BAUER|S26 Vapor Flylite": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+65,
+70,
+77,
+87
+]
+},
+"CCM|Barbie x CCM Jetspeed FTW": {
+"J": [
+40,
+50
+],
+"Y": [
+30
+]
+},
+"CCM|Jetspeed": {
+"Y": [
+40
+]
+},
+"CCM|Jetspeed FT": {
+"Y": [
+10,
+20,
+30
+]
+},
+"CCM|Jetspeed FT Ghost 2": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+65,
+70,
+75,
+80,
+85
+],
+"Y": [
+20,
+30
+]
+},
+"CCM|Jetspeed FT Team 6": {
+"I": [
+55,
+65
+]
+},
+"CCM|Jetspeed FT670": {
+"J": [
+50
+]
+},
+"CCM|Jetspeed FT7 Pro": {
+"J": [
+40
+],
+"S": [
+70,
+75,
+85
+],
+"Y": [
+30
+]
+},
+"CCM|Jetspeed FT8": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+70,
+75,
+85,
+95
+]
+},
+"CCM|Jetspeed FT8 Pro": {
+"I": [
+55
+],
+"J": [
+40,
+50
+],
+"S": [
+65,
+70,
+75,
+85
+],
+"Y": [
+20,
+30
+]
+},
+"CCM|Jetspeed FT860": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+75,
+85
+]
+},
+"CCM|Jetspeed FT880": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+75,
+85
+]
+},
+"CCM|Jetspeed FT8S": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+70,
+75,
+80,
+85
+]
+},
+"CCM|Jetspeed FT9 Pro": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+65,
+70,
+75,
+80,
+85
+],
+"Y": [
+20,
+30
+]
+},
+"CCM|Jetspeed FTW": {
+"I": [
+55,
+60,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+70
+],
+"Y": [
+30
+]
+},
+"CCM|Jetspeed FTW Pro": {
+"I": [
+50,
+55,
+60,
+65
+],
+"J": [
+40
+],
+"S": [
+65,
+70
+]
+},
+"CCM|Jetspeed Performance 10": {
+"Y": [
+10
+]
+},
+"CCM|Jetspeed Performance 20": {
+"Y": [
+20
+]
+},
+"CCM|Jetspeed Performance 30": {
+"Y": [
+30
+]
+},
+"CCM|Jetspeed Performance 40": {
+"Y": [
+40
+]
+},
+"CCM|Ribcor 94K": {
+"I": [
+55
+],
+"J": [
+40,
+50
+]
+},
+"CCM|Ribcor 96K": {
+"I": [
+55,
+65
+],
+"S": [
+75,
+85
+]
+},
+"CCM|Ribcor Trigger 10 Pro": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+65,
+70,
+75,
+85
+],
+"Y": [
+20,
+30
+]
+},
+"CCM|Ribcor Trigger 10 Pro Chrome": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+75,
+85
+],
+"Y": [
+20,
+30
+]
+},
+"CCM|Ribcor Trigger 10 Pro Teal": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+65,
+70,
+75,
+85
+]
+},
+"CCM|Ribcor Trigger 60": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+75,
+85
+]
+},
+"CCM|Ribcor Trigger 80": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+75,
+85
+]
+},
+"CCM|Ribcor Trigger 9": {
+"I": [
+55
+],
+"J": [
+40,
+50
+],
+"S": [
+70,
+85
+]
+},
+"CCM|Ribcor Trigger 9 Pro": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+70,
+75,
+85
+],
+"Y": [
+30
+]
+},
+"CCM|Ribcor Trigger 9K": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+70,
+75,
+80,
+85,
+95
+]
+},
+"CCM|Ribcor Trigger Unleashed": {
+"I": [
+55,
+65
+],
+"S": [
+70,
+75,
+80,
+85
+]
+},
+"CCM|Ribcor Trigger Unleashed Pro": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+65,
+70,
+75,
+85
+],
+"Y": [
+20,
+30
+]
+},
+"CCM|Ribcor Trigger Unleashed Pro Top Shaft": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+65,
+70,
+75
+]
+},
+"CCM|Ribcor Trigger Unleashed XT": {
+"I": [
+55,
+65
+],
+"S": [
+70,
+75,
+80,
+85
+]
+},
+"CCM|Tacks Recharge": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+70,
+75,
+80,
+85
+]
+},
+"CCM|Tacks Recharge 70": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+75,
+85
+]
+},
+"CCM|Tacks Recharge Pro": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+65,
+70,
+75,
+80,
+85,
+95
+],
+"Y": [
+20,
+30
+]
+},
+"CCM|Tacks Recharge Pro White Edition": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+65,
+70,
+75,
+80,
+85
+],
+"Y": [
+20,
+30
+]
+},
+"CCM|Tacks XF": {
+"I": [
+55
+],
+"J": [
+40,
+50
+],
+"S": [
+70,
+85
+]
+},
+"CCM|Tacks XF 70": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+75,
+85
+]
+},
+"CCM|Tacks XF Ghost": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+65,
+70,
+75,
+80,
+85
+],
+"Y": [
+20,
+30
+]
+},
+"CCM|Tacks XF Pro": {
+"I": [
+55
+],
+"J": [
+40,
+50
+],
+"S": [
+70,
+75,
+80,
+85
+]
+},
+"CCM|Vizion": {
+"J": [
+40,
+50
+]
+},
+"CCM|Vizion 26": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+65,
+70,
+75,
+85
+],
+"Y": [
+20,
+30
+]
+},
+"SHERWOOD|CODE Encrypt 1": {
+"I": [
+55,
+65
+],
+"S": [
+68,
+75,
+85
+]
+},
+"SHERWOOD|CODE Encrypt 2": {
+"I": [
+55,
+65
+],
+"J": [
+40
+],
+"S": [
+68,
+75,
+85
+]
+},
+"SHERWOOD|CODE Encrypt 3": {
+"I": [
+65
+],
+"J": [
+30
+],
+"S": [
+75,
+85
+]
+},
+"SHERWOOD|CODE Encrypt 4": {
+"I": [
+55
+],
+"S": [
+75
+]
+},
+"SHERWOOD|CODE Encrypt Pro": {
+"I": [
+55,
+65
+],
+"S": [
+68,
+75,
+85,
+95
+],
+"Y": [
+20
+]
+},
+"SHERWOOD|CODE Encrypt Pro Miami Ice LE": {
+"I": [
+65
+],
+"J": [
+50
+],
+"S": [
+68,
+75
+]
+},
+"SHERWOOD|CODE Photon 1": {
+"I": [
+45,
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+68,
+75,
+85,
+95
+]
+},
+"SHERWOOD|CODE Photon 2": {
+"I": [
+45,
+55,
+65
+],
+"S": [
+68,
+75,
+85,
+95
+]
+},
+"SHERWOOD|CODE Photon 3": {
+"I": [
+55
+],
+"S": [
+75,
+85
+]
+},
+"SHERWOOD|CODE Photon Pro": {
+"I": [
+45,
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+68,
+75,
+85,
+95
+],
+"Y": [
+20
+]
+},
+"SHERWOOD|Code Encrypt Pro": {
+"J": [
+30,
+40,
+50
+]
+},
+"SHERWOOD|Code TMP 2": {
+"I": [
+60
+],
+"J": [
+45
+],
+"S": [
+75,
+85
+]
+},
+"SHERWOOD|DLX Motion Pro": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+68,
+75
+],
+"Y": [
+20
+]
+},
+"SHERWOOD|P.M.P. 5030": {
+"S": [
+75
+]
+},
+"SHERWOOD|P.M.P. 7000": {
+"S": [
+68,
+75,
+85
+]
+},
+"SHERWOOD|P.M.P.X. 9950": {
+"S": [
+68,
+75,
+85
+]
+},
+"SHERWOOD|Playrite 0": {
+"Y": [
+10
+]
+},
+"SHERWOOD|Playrite 1": {
+"Y": [
+20,
+25
+]
+},
+"SHERWOOD|Playrite 2": {
+"J": [
+30,
+35
+]
+},
+"SHERWOOD|Playrite 3": {
+"J": [
+40,
+45
+]
+},
+"SHERWOOD|Rekker Legend 1": {
+"I": [
+50,
+60
+]
+},
+"SHERWOOD|Rekker Legend 2": {
+"I": [
+50,
+60
+],
+"J": [
+45
+]
+},
+"SHERWOOD|Rekker Legend 3": {
+"I": [
+60
+],
+"J": [
+35
+]
+},
+"SHERWOOD|Rekker Legend Pro": {
+"I": [
+50,
+60
+],
+"J": [
+35,
+45
+],
+"S": [
+85
+]
+},
+"SHERWOOD|Rekker Morph 1": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+68,
+75,
+85,
+95
+]
+},
+"SHERWOOD|Rekker Morph 2": {
+"I": [
+55,
+65
+],
+"S": [
+68,
+75,
+85,
+95
+]
+},
+"SHERWOOD|Rekker Morph 3": {
+"I": [
+55
+],
+"S": [
+75,
+85
+]
+},
+"SHERWOOD|Rekker Morph Pro": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+68,
+75,
+85,
+95
+],
+"Y": [
+20
+]
+},
+"SHERWOOD|Rekker Morph Pro Canada Edition": {
+"I": [
+55,
+65
+],
+"J": [
+50
+],
+"S": [
+68,
+75,
+85
+]
+},
+"SHERWOOD|Rekker R10": {
+"Y": [
+10
+]
+},
+"SHERWOOD|Rekker R20": {
+"Y": [
+20
+]
+},
+"SHERWOOD|Rekker R30": {
+"J": [
+30
+]
+},
+"SHERWOOD|Rekker R40": {
+"J": [
+40
+]
+},
+"SHERWOOD|T120 Pro": {
+"S": [
+75,
+85,
+95,
+105
+]
+},
+"SHERWOOD|T60X": {
+"I": [
+55
+],
+"S": [
+75
+]
+},
+"SHERWOOD|T90 G3": {
+"S": [
+75,
+85,
+95,
+105
+]
+},
+"TRIO HOCKEY|Blackline LK": {
+"S": [
+65,
+75,
+85
+]
+},
+"TRUE|Catalyst 5X 2026": {
+"S": [
+70,
+75,
+85
+]
+},
+"TRUE|Catalyst Nitro 2026": {
+"I": [
+55,
+65
+],
+"J": [
+20,
+30,
+40,
+50
+],
+"S": [
+70,
+75
+],
+"Y": [
+15
+]
+},
+"TRUE|HZRDUS 24 Pro Stock Blake Coleman": {
+"S": [
+90
+]
+},
+"TRUE|HZRDUS 24 Pro Stock Drake Batherson": {
+"S": [
+85
+]
+},
+"TRUE|HZRDUS 24 Pro Stock Elias Lindholm": {
+"S": [
+70
+]
+},
+"TRUE|HZRDUS 24 Pro Stock J.T. Miller": {
+"S": [
+85
+]
+},
+"TRUE|HZRDUS 24 Pro Stock Josh Anderson": {
+"S": [
+90
+]
+},
+"TRUE|HZRDUS 24 Pro Stock Josh Morrissey": {
+"S": [
+85
+]
+},
+"TRUE|HZRDUS 24 Pro Stock Marco Rossi": {
+"S": [
+85
+]
+},
+"TRUE|HZRDUS 24 Pro Stock Mathieu Joseph": {
+"S": [
+90
+]
+},
+"TRUE|HZRDUS 24 Pro Stock Thomas Chabot": {
+"S": [
+85
+]
+},
+"TRUE|HZRDUS 24 Pro Stock Viktor Arvidsson": {
+"S": [
+75
+]
+},
+"TRUE|HZRDUS 5X5": {
+"I": [
+50,
+60
+],
+"S": [
+65,
+75,
+85,
+95
+]
+},
+"TRUE|HZRDUS Smoke": {
+"I": [
+50,
+60
+],
+"J": [
+40,
+50
+],
+"S": [
+65,
+75,
+85
+],
+"Y": [
+15,
+20,
+30
+]
+},
+"TRUE|Project X Glitch": {
+"I": [
+45,
+55
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+70,
+75
+],
+"Y": [
+10,
+20
+]
+},
+"TRUE|Project X Storm 2025": {
+"I": [
+50,
+60
+],
+"J": [
+20,
+30,
+40,
+50
+],
+"S": [
+65
+]
+},
+"WARRIOR|Alpha Deluxe": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+70,
+75,
+85
+],
+"Y": [
+20
+]
+},
+"WARRIOR|Alpha Deluxe White": {
+"I": [
+55
+],
+"J": [
+30,
+40
+],
+"Y": [
+20
+]
+},
+"WARRIOR|Alpha LX3 Comp": {
+"J": [
+40,
+50
+]
+},
+"WARRIOR|Alpha LX3 Pro": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+70,
+75,
+85
+],
+"Y": [
+20
+]
+},
+"WARRIOR|Alpha LX3 Team": {
+"S": [
+70,
+75,
+85,
+95
+]
+},
+"WARRIOR|Covert Deluxe": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+70,
+75,
+85
+],
+"Y": [
+20
+]
+},
+"WARRIOR|Covert Deluxe White": {
+"I": [
+55
+],
+"J": [
+30,
+40
+],
+"Y": [
+20
+]
+},
+"WARRIOR|Covert QR6 Pro": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+75,
+85
+]
+},
+"WARRIOR|Covert QR6 REV": {
+"J": [
+30,
+40,
+50
+]
+},
+"WARRIOR|Covert QR6 T": {
+"S": [
+70,
+95
+]
+},
+"WARRIOR|Covert QR7": {
+"I": [
+55,
+65
+],
+"S": [
+65,
+70,
+75,
+85
+]
+},
+"WARRIOR|Covert QR7 Pro": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+65,
+70,
+75,
+85
+],
+"Y": [
+20
+]
+},
+"WARRIOR|Covert QR7 Rev": {
+"J": [
+30,
+40,
+50
+]
+},
+"WARRIOR|Covert QR7 Team": {
+"S": [
+70,
+75,
+85,
+95
+]
+},
+"WARRIOR|Electro": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+70,
+75,
+85
+]
+},
+"WARRIOR|Novium 2 Pro": {
+"J": [
+30,
+40,
+50
+]
+},
+"WARRIOR|Novium 2 Pro White": {
+"I": [
+55,
+65
+],
+"J": [
+40,
+50
+],
+"S": [
+70,
+75,
+85
+]
+},
+"WARRIOR|Novium 2 SP": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+75,
+85
+]
+},
+"WARRIOR|Novium 3 Pro": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+65,
+70,
+75,
+85
+],
+"Y": [
+20
+]
+},
+"WARRIOR|Novium 3 SP": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+75,
+85
+],
+"Y": [
+20
+]
+},
+"WARRIOR|Novium SP": {
+"J": [
+50
+]
+},
+"WARRIOR|Schaef Daddy Young Gunz QR7 Pro": {
+"I": [
+55,
+65
+],
+"J": [
+30,
+40,
+50
+],
+"S": [
+70,
+75
+],
+"Y": [
+20
+]
+}
+}

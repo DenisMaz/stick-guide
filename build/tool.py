@@ -111,6 +111,11 @@ RETAIL = {"Novium 3 Pro","Novium 3 SP","Alpha LX3 Pro","Covert QR7","Catalyst Ni
 for x in models:
     x["v"] = "maker" if x["m"] in MAKER else "retail" if x["m"] in RETAIL else ""
 CRAW = json.load(open("/home/claude/build/curves.json"))
+FRAW = json.load(open("/home/claude/build/flex.json"))
+FBY = {}
+for k, v in FRAW.items():
+    b, t = k.split("|", 1)
+    FBY.setdefault(b.upper(), {})[t] = v
 CBY = {}
 for k, v in CRAW.items():
     b, t = k.split("|", 1)
@@ -143,12 +148,17 @@ for x in models:
         keys = [k for k in pool if k.startswith("HZRDUS 24 Pro Stock")]
     else:
         keys = CX.get(x["m"], [x["m"]])
-    cv = set()
+    cv = set(); fx = {}
+    fpool = FBY.get(x["b"].upper(), {})
     for k in keys:
         if k in pool: cv |= set(pool[k])
         else: miss.append((x["m"], k))
+        for sz, fl in fpool.get(k, {}).items():
+            fx.setdefault(sz, set()).update(fl)
     x["cv"] = sorted(cv)
+    x["fx"] = {sz: sorted(v) for sz, v in fx.items()}
 print("curve misses:", miss)
+print("no flex data:", [x["m"] for x in models if not x["fx"]])
 data = json.dumps(models, ensure_ascii=False)
 kick = json.dumps([list(r) for r in KICK], ensure_ascii=False)
 tpl = open("/home/claude/build/tool_template3.html", encoding="utf-8").read()

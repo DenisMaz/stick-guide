@@ -17,6 +17,10 @@ PARSE=[
  ("forward newest bauer adv one",{"pos":"F","age":"new","brand":["Bauer"]}),
  ("$250 to $350 TRUE T92.5",{"bud":"250-350","brand":["TRUE"],"cc":"0"}),
  ("90TM elite",{"cc":"3","lvl":"elite"}),
+ ("senior, flex 85, mid kick",{"cat":"S","flex":"85-85","kick":"mid"}),
+ ("flex 70 to 80 bauer",{"flex":"70-80","brand":["Bauer"]}),
+ ("65-75 flex low kick",{"flex":"65-75","kick":"low"}),
+ ("junior 50 flex p92",{"cat":"J","flex":"50-50","cc":"0"}),
 ]
 bad=0
 with sync_playwright() as p:
@@ -27,6 +31,22 @@ with sync_playwright() as p:
         got=pg.evaluate("t=>window.__sf.parse(t)",txt)
         miss={k:(v,got.get(k)) for k,v in exp.items() if got.get(k)!=v}
         if miss: bad+=1; print("PARSE FAIL",txt,miss,got)
+    for txt,want in [("comparable to ft9 pro","Jetspeed FT9 Pro"),("comme un qr7 pro moins de 250$","Covert QR7 Pro"),("like a vapor","S26 Vapor FlyLite"),("catalyst nitro","Catalyst Nitro 2026"),("lx3 pro 85 flex","Alpha LX3 Pro"),("similar to a glitch","Project X Glitch")]:
+        got=pg.evaluate("t=>{const o=window.__sf.parse(t);return o.ref!=null?window.__sf.M[+o.ref].m:null}",txt)
+        if got!=want: bad+=1; print("REF FAIL",txt,got)
+    if pg.evaluate("window.__sf.parse('likes his vapor').ref")is not None: bad+=1; print("REF FAIL family should be kick only")
+    # flex filter: every exact result must come in the flex (+-3) for the size
+    for prof in [{"cat":"S","flex":"85-85"},{"cat":"J","flex":"40-50"},{"cat":"I","flex":"60-60"},{"flex":"102-102"}]:
+        r=pg.evaluate("""P=>{const s=window.__sf;s.B=Object.assign(s.blank(),P);return s.results().exact.map(x=>x.m.fx)}""",prof)
+        lo,hi=map(int,prof["flex"].split("-"));tol=3 if lo==hi else 0
+        for fx in r:
+            av=fx.get(prof.get("cat"),[]) if prof.get("cat") else sum(fx.values(),[])
+            if not any(lo-tol<=f<=hi+tol for f in av): bad+=1; print("FLEX FAIL",prof,fx); break
+        print("flex",prof,len(r))
+    # comparable: no result is the reference itself and all exact share its kick
+    for i in range(0,84,7):
+        r=pg.evaluate("""i=>{const s=window.__sf;s.B=Object.assign(s.blank(),{ref:String(i)});const m=s.M[i];return {k:m.k,ids:s.results().exact.map(x=>[x.m===m,x.m.k])}}""",i)
+        if any(same for same,_ in r["ids"]) or any(k!=r["k"] for _,k in r["ids"]): bad+=1; print("CMP FAIL",i,r)
     # exact-match engine vs independent expected()
     random.seed(7); keys={"cat":[None,"Y","J","I","S"],"shot":[None,"quick","all","power"],"kick":[None,"ultra","low","duo","lowmid","hybrid","adaptive","mid"],"lvl":[None,"rec","comp","elite"],"bud":[None,"0-150","150-250","250-350","350-500","0-300"],"age":[None,"new","deal"],"cc":["","","0","1","2","3","4","5"]}
     n=0

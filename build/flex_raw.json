@@ -1,0 +1,2321 @@
+{
+"BAUER|HO26 ADV One - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P92",
+"65P28",
+"65P92"
+],
+"BAUER|HO26 ADV One - Junior Composite Hockey Stick": [
+"30P28",
+"30P92",
+"40P28",
+"40P92",
+"50P28",
+"50P92"
+],
+"BAUER|HO26 ADV One - Senior Composite Hockey Stick": [
+"65P28",
+"65P92",
+"70P28",
+"70P92",
+"77P28",
+"77P92",
+"87P28",
+"87P92"
+],
+"BAUER|HO26 ADV One - Youth Composite Hockey Stick": [
+"20P28",
+"20P92"
+],
+"BAUER|PROTO2 - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P92",
+"65P28",
+"65P92"
+],
+"BAUER|PROTO2 - Junior Composite Hockey Stick": [
+"30P28",
+"30P92",
+"40P28",
+"40P92",
+"50P28",
+"50P92"
+],
+"BAUER|PROTO2 - Senior Composite Hockey Stick": [
+"65P28",
+"65P92",
+"70P28",
+"70P92",
+"77P28",
+"77P92",
+"87P28",
+"87P92"
+],
+"BAUER|PROTO2 White - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P92",
+"65P28",
+"65P92"
+],
+"BAUER|PROTO2 White - Junior Composite Hockey Stick": [
+"30P28",
+"40P28",
+"40P92",
+"50P28",
+"50P92"
+],
+"BAUER|PROTO2 White - Senior Composite Hockey Stick": [
+"70P28"
+],
+"BAUER|Pulse - Intermediate Composite Hockey Stick": [
+"55P88",
+"65P92"
+],
+"BAUER|Pulse - Junior Composite Hockey Stick": [
+"30P92",
+"40P28",
+"40P92",
+"50P92"
+],
+"BAUER|Pulse - Senior Composite Hockey Stick": [
+"65P28",
+"65P92",
+"70P28",
+"87P28"
+],
+"BAUER|S23 Vapor Grip - Junior Composite Hockey Stick": [
+"3028Y",
+"30P92"
+],
+"BAUER|S23 Vapor Hyperlite2 Grip - Junior Composite Hockey Stick": [
+"40P92",
+"50P92"
+],
+"BAUER|S23 Vapor X3 Grip - Junior Composite Hockey Stick": [
+"50P28",
+"50P92"
+],
+"BAUER|S23 Vapor X4 Grip - Junior Composite Hockey Stick": [
+"40P28",
+"50P92"
+],
+"BAUER|S23 X Series Grip - Intermediate Composite Hockey Stick": [
+"60P92"
+],
+"BAUER|S23 X Series Grip - Junior Composite Hockey Stick": [
+"40P92"
+],
+"BAUER|S24 Nexus E40 Grip - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P92",
+"65P28",
+"65P92"
+],
+"BAUER|S24 Nexus E40 Grip - Senior Composite Hockey Stick": [
+"77P28",
+"87P28",
+"87P92"
+],
+"BAUER|S24 Nexus E50 Pro Grip - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P92",
+"65P28",
+"65P92"
+],
+"BAUER|S24 Nexus E50 Pro Grip - Junior Composite Hockey Stick": [
+"40P28",
+"40P92",
+"50P28",
+"50P92"
+],
+"BAUER|S24 Nexus E50 Pro Grip - Senior Composite Hockey Stick": [
+"70P28",
+"70P92",
+"77P28",
+"87P28"
+],
+"BAUER|S24 Nexus Performance Grip - Junior Composite Hockey Stick": [
+"40P28",
+"40P92",
+"50P28",
+"50P92"
+],
+"BAUER|S24 Nexus Performance Grip - Youth Composite Hockey Stick": [
+"20P92",
+"30P28",
+"30P92"
+],
+"BAUER|S24 Nexus Tracer Grip - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P92",
+"65P28",
+"65P92"
+],
+"BAUER|S24 Nexus Tracer Grip - Junior Composite Hockey Stick": [
+"40P28",
+"40P92",
+"50P28",
+"50P92"
+],
+"BAUER|S24 Nexus Tracer Grip - Senior Composite Hockey Stick": [
+"65P28",
+"65P92",
+"70P28",
+"70P92",
+"77P28",
+"77P88",
+"77P92",
+"87P28",
+"87P92"
+],
+"BAUER|S25 Vapor - Junior Composite Hockey Stick": [
+"3028Y",
+"30P92"
+],
+"BAUER|S25 Vapor - Youth Composite Hockey Stick": [
+"1028Y",
+"10P92",
+"2028Y",
+"20P92"
+],
+"BAUER|S25 Vapor Fly40 - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P88",
+"55P92",
+"65P28",
+"65P92"
+],
+"BAUER|S25 Vapor Fly40 - Senior Composite Hockey Stick": [
+"70P28",
+"70P88",
+"70P92",
+"77P28",
+"77P88",
+"77P92",
+"87P28",
+"87P88",
+"87P92"
+],
+"BAUER|S25 Vapor Flylite - Intermediate Composite Hockey Stick": [
+"5590T",
+"55P28",
+"55P88",
+"55P92",
+"6590T",
+"65P28",
+"65P92"
+],
+"BAUER|S25 Vapor Flylite - Junior Composite Hockey Stick": [
+"3090T",
+"30P28",
+"30P92",
+"4090T",
+"40P28",
+"40P92",
+"5090T",
+"50P28",
+"50P92"
+],
+"BAUER|S25 Vapor Flylite - Senior Composite Hockey Stick": [
+"6590T",
+"65P28",
+"65P88",
+"65P92",
+"70P28",
+"70P88",
+"70P92",
+"7790T",
+"77P28",
+"77P92",
+"8790T",
+"87P28",
+"87P92"
+],
+"BAUER|S25 Vapor Flylite - Youth Composite Hockey Stick": [
+"20P28",
+"20P92"
+],
+"BAUER|S25 Vapor Flypro - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P88",
+"55P92",
+"65P28",
+"65P88",
+"65P92"
+],
+"BAUER|S25 Vapor Flypro - Junior Composite Hockey Stick": [
+"40P28",
+"40P88",
+"40P92",
+"50P28",
+"50P88",
+"50P92"
+],
+"BAUER|S25 Vapor Flypro - Senior Composite Hockey Stick": [
+"70P28",
+"70P88",
+"70P92",
+"77P28",
+"77P88",
+"77P92",
+"87P28",
+"87P92"
+],
+"BAUER|S25 Vapor League - Senior Composite Hockey Stick": [
+"7090T",
+"70P28",
+"70P92",
+"7790T",
+"77P28",
+"77P92",
+"8790T",
+"87P28",
+"87P92",
+"9590T",
+"95P28",
+"95P92"
+],
+"BAUER|S25 X Series - Intermediate Composite Hockey Stick": [
+"60P92"
+],
+"BAUER|S25 X Series - Junior Composite Hockey Stick": [
+"40P92"
+],
+"BAUER|S25 X Series - Senior Composite Hockey Stick": [
+"80P92"
+],
+"BAUER|S26 Pulse 2 - Intermediate Composite Hockey Stick": [
+"5590T",
+"55P28",
+"55P92",
+"6590T",
+"65P28",
+"65P92"
+],
+"BAUER|S26 Pulse 2 - Junior Composite Hockey Stick": [
+"30P28",
+"30P92",
+"40P28",
+"40P92",
+"50P28",
+"50P92"
+],
+"BAUER|S26 Pulse 2 - Senior Composite Hockey Stick": [
+"6590T",
+"65P28",
+"65P92",
+"7090T",
+"70P28",
+"70P92",
+"7790T",
+"77P28",
+"77P92",
+"87P28",
+"87P92"
+],
+"BAUER|S26 Pulse 2 - Youth Composite Hockey Stick": [
+"20P28",
+"20P92"
+],
+"BAUER|S26 Pulse 2 White Edition - Intermediate Composite Hockey Stick": [
+"5590T",
+"55P28",
+"55P92",
+"6590T",
+"65P28",
+"65P92"
+],
+"BAUER|S26 Pulse 2 White Edition - Junior Composite Hockey Stick": [
+"30P28",
+"30P92",
+"40P28",
+"40P92",
+"50P28",
+"50P92"
+],
+"BAUER|S26 Pulse 2 White Edition - Senior Composite Hockey Stick": [
+"65P28",
+"65P92",
+"70P28",
+"70P92",
+"77P28",
+"77P92"
+],
+"BAUER|S26 Pulse 2 White Edition - Youth Composite Hockey Stick": [
+"20P28",
+"20P92"
+],
+"BAUER|S26 Supreme F40 - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P92",
+"65P28",
+"65P92"
+],
+"BAUER|S26 Supreme F40 - Senior Composite Hockey Stick": [
+"70P28",
+"70P88",
+"70P92",
+"77P28",
+"77P88",
+"77P92",
+"87P28",
+"87P88",
+"87P92"
+],
+"BAUER|S26 Supreme F50 Pro - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P92",
+"65P28",
+"65P92"
+],
+"BAUER|S26 Supreme F50 Pro - Junior Composite Hockey Stick": [
+"40P28",
+"40P92",
+"50P28",
+"50P92"
+],
+"BAUER|S26 Supreme F50 Pro - Senior Composite Hockey Stick": [
+"70P28",
+"70P88",
+"70P92",
+"77P28",
+"77P88",
+"77P92",
+"87P28",
+"87P88",
+"87P92"
+],
+"BAUER|S26 Supreme Fuse - Intermediate Composite Hockey Stick": [
+"5590T",
+"55P28",
+"55P92",
+"6590T",
+"65P28",
+"65P92"
+],
+"BAUER|S26 Supreme Fuse - Junior Composite Hockey Stick": [
+"3090T",
+"30P28",
+"30P92",
+"4090T",
+"40P28",
+"40P92",
+"5090T",
+"50P28",
+"50P92"
+],
+"BAUER|S26 Supreme Fuse - Senior Composite Hockey Stick": [
+"6590T",
+"65P28",
+"65P92",
+"7090T",
+"70P28",
+"70P88",
+"70P92",
+"7790T",
+"77P28",
+"77P88",
+"77P92",
+"8790T",
+"87P28",
+"87P88",
+"87P92"
+],
+"BAUER|S26 Supreme Fuse - Youth Composite Hockey Stick": [
+"20P28",
+"20P92"
+],
+"BAUER|S26 Supreme JR - Junior Composite Hockey Stick": [
+"30P28",
+"30P92",
+"40P28",
+"40P92",
+"50P28",
+"50P92"
+],
+"BAUER|S26 Supreme JR - Youth Composite Hockey Stick": [
+"10P28",
+"10P92",
+"20P28",
+"20P92"
+],
+"BAUER|S26 Supreme Pro - Intermediate Composite Hockey Stick": [
+"6590T",
+"65P28",
+"65P92"
+],
+"BAUER|S26 Supreme Pro - Senior Composite Hockey Stick": [
+"7090T",
+"70P28",
+"70P92",
+"7790T",
+"77P28",
+"77P92",
+"8790T",
+"87P28",
+"87P92",
+"9590T",
+"95P28",
+"95P92"
+],
+"BAUER|S26 Vapor Flylite - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P92",
+"65P28",
+"65P92"
+],
+"BAUER|S26 Vapor Flylite - Junior Composite Hockey Stick": [
+"3090T",
+"30P28",
+"30P92",
+"40P28",
+"40P92",
+"50P28",
+"50P92"
+],
+"BAUER|S26 Vapor Flylite - Senior Composite Hockey Stick": [
+"65P28",
+"70P28",
+"70P92",
+"77P28",
+"77P92",
+"8790T",
+"87P28",
+"87P92"
+],
+"CCM|Barbie x CCM Jetspeed FTW - Junior Composite Hockey Stick": [
+"40P29",
+"50P29"
+],
+"CCM|Barbie x CCM Jetspeed FTW - Youth Composite Hockey Stick": [
+"30P29"
+],
+"CCM|Jetspeed - Youth Composite Hockey Stick": [
+"40P28",
+"40P29"
+],
+"CCM|Jetspeed FT - Youth Composite Hockey Stick": [
+"10P29",
+"20P29",
+"30P29"
+],
+"CCM|Jetspeed FT Ghost 2 - Intermediate Composite Hockey Stick": [
+"55PP28",
+"55PP29",
+"55PP86",
+"65PP28",
+"65PP29",
+"65PP86"
+],
+"CCM|Jetspeed FT Ghost 2 - Junior Composite Hockey Stick": [
+"40PP28",
+"40PP29",
+"50PP28",
+"50PP29"
+],
+"CCM|Jetspeed FT Ghost 2 - Senior Composite Hockey Stick": [
+"65PP28",
+"65PP29",
+"65PP86",
+"70PP28",
+"70PP29",
+"70PP86",
+"75PP28",
+"75PP29",
+"75PP86",
+"80PP28",
+"85PP28",
+"85PP29"
+],
+"CCM|Jetspeed FT Ghost 2 - Youth Composite Hockey Stick": [
+"20PP28",
+"20PP29",
+"30PP28",
+"30PP29"
+],
+"CCM|Jetspeed FT Team 6 - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P29",
+"55P88",
+"55P90TM",
+"65P28",
+"65P90TM"
+],
+"CCM|Jetspeed FT670 - Junior Composite Hockey Stick": [
+"50P28",
+"50P29"
+],
+"CCM|Jetspeed FT7 Pro - Junior Composite Hockey Stick": [
+"40P29",
+"40P88"
+],
+"CCM|Jetspeed FT7 Pro - Senior Composite Hockey Stick": [
+"70P28",
+"70P29",
+"75P28",
+"75P29",
+"85P28",
+"85P29"
+],
+"CCM|Jetspeed FT7 Pro - Youth Composite Hockey Stick": [
+"30P28"
+],
+"CCM|Jetspeed FT8 - 60\" - Intermediate Composite Hockey Stick": [
+"65P28",
+"65P29"
+],
+"CCM|Jetspeed FT8 - 63\" - Senior Composite Hockey Stick": [
+"75P28",
+"75P29",
+"85P28",
+"85P29",
+"95P28",
+"95P29"
+],
+"CCM|Jetspeed FT8 - Intermediate Composite Hockey Stick": [
+"5590TM",
+"55P28",
+"55P29",
+"6590TM",
+"65P28",
+"65P29",
+"65P88"
+],
+"CCM|Jetspeed FT8 - Junior Composite Hockey Stick": [
+"40P28",
+"40P29",
+"5090TM",
+"50P28",
+"50P29"
+],
+"CCM|Jetspeed FT8 - Senior Composite Hockey Stick": [
+"7090TM",
+"70P28",
+"70P29",
+"70P88",
+"7590TM",
+"75P28",
+"75P29",
+"85P28",
+"85P29",
+"85P88"
+],
+"CCM|Jetspeed FT8 Pro - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P29",
+"55P29Q"
+],
+"CCM|Jetspeed FT8 Pro - Junior Composite Hockey Stick": [
+"40P28",
+"40P28Q",
+"40P29",
+"40P29Q",
+"50P29"
+],
+"CCM|Jetspeed FT8 Pro - Senior Composite Hockey Stick": [
+"65P29",
+"70P29",
+"75P28",
+"75P29",
+"85P28",
+"85P29"
+],
+"CCM|Jetspeed FT8 Pro - Youth Composite Hockey Stick": [
+"20P28",
+"20P29",
+"30P28",
+"30P29"
+],
+"CCM|Jetspeed FT860 - Intermediate Composite Hockey Stick": [
+"55P28",
+"65P28"
+],
+"CCM|Jetspeed FT860 - Junior Composite Hockey Stick": [
+"40P28",
+"50P28"
+],
+"CCM|Jetspeed FT860 - Senior Composite Hockey Stick": [
+"75P28",
+"85P28"
+],
+"CCM|Jetspeed FT880 - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P29",
+"65P28",
+"65P29"
+],
+"CCM|Jetspeed FT880 - Junior Composite Hockey Stick": [
+"40P28",
+"40P29",
+"50P28",
+"50P29"
+],
+"CCM|Jetspeed FT880 - Senior Composite Hockey Stick": [
+"75P28",
+"75P29",
+"85P28",
+"85P29"
+],
+"CCM|Jetspeed FT8S - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P29",
+"65P28",
+"65P29"
+],
+"CCM|Jetspeed FT8S - Junior Composite Hockey Stick": [
+"40P28",
+"40P29",
+"5090TM",
+"50P28",
+"50P29"
+],
+"CCM|Jetspeed FT8S - Senior Composite Hockey Stick": [
+"70P28",
+"70P29",
+"75P28",
+"75P29",
+"80P28",
+"80P29",
+"85P28",
+"85P29"
+],
+"CCM|Jetspeed FT9 Pro - Intermediate Composite Hockey Stick": [
+"5590TM",
+"55P28Q",
+"55P29Q",
+"6590TM",
+"65P28Q",
+"65P29Q"
+],
+"CCM|Jetspeed FT9 Pro - Junior Composite Hockey Stick": [
+"4090TM",
+"40P28Q",
+"40P29Q",
+"5090TM",
+"50P28Q",
+"50P29Q"
+],
+"CCM|Jetspeed FT9 Pro - Senior Composite Hockey Stick": [
+"65P28Q",
+"65P29Q",
+"70P28Q",
+"70P29Q",
+"75P28Q",
+"75P29Q",
+"80P28Q",
+"80P29Q",
+"85P28Q",
+"85P29Q"
+],
+"CCM|Jetspeed FT9 Pro - Youth Composite Hockey Stick": [
+"20P28",
+"20P29",
+"30P28",
+"30P29"
+],
+"CCM|Jetspeed FTW - Girl's Composite Hockey Stick": [
+"30P29"
+],
+"CCM|Jetspeed FTW - Intermediate Women's Composite Hockey Stick": [
+"55P28",
+"55P29",
+"60P28",
+"60P29",
+"65P28",
+"65P29"
+],
+"CCM|Jetspeed FTW - Junior Girls' Composite Hockey Stick": [
+"40P28",
+"40P29",
+"50P28",
+"50P29"
+],
+"CCM|Jetspeed FTW - Senior Women's Composite Hockey Stick": [
+"70P28",
+"70P29"
+],
+"CCM|Jetspeed FTW Pro - Intermediate Women's Composite Hockey Stick": [
+"50P28Q",
+"50P29Q",
+"55P28Q",
+"55P29Q",
+"60P28Q",
+"60P29Q",
+"65P28Q",
+"65P29Q"
+],
+"CCM|Jetspeed FTW Pro - Junior Girl's Composite Hockey Stick": [
+"40P28Q"
+],
+"CCM|Jetspeed FTW Pro - Senior Women's Composite Hockey Stick": [
+"65P28Q",
+"65P29Q",
+"70P28Q",
+"70P29Q"
+],
+"CCM|Jetspeed Performance 10 - Youth Composite Hockey Stick": [
+"10P28"
+],
+"CCM|Jetspeed Performance 20 - Youth Composite Hockey Stick": [
+"20P28",
+"20P29"
+],
+"CCM|Jetspeed Performance 30 - Youth Composite Hockey Stick": [
+"30P28",
+"30P29"
+],
+"CCM|Jetspeed Performance 40 - Youth Composite Hockey Stick": [
+"40P28",
+"40P29"
+],
+"CCM|Ribcor 94K - Intermediate Composite Hockey Stick": [
+"55P29"
+],
+"CCM|Ribcor 94K - Junior Composite Hockey Stick": [
+"40P29",
+"50P29"
+],
+"CCM|Ribcor 96K - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P29",
+"65P28",
+"65P29"
+],
+"CCM|Ribcor 96K - Senior Composite Hockey Stick": [
+"75P28",
+"75P29",
+"85P28",
+"85P29"
+],
+"CCM|Ribcor Trigger 10 Pro - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P28Q",
+"55P29",
+"55P29Q",
+"65P28",
+"65P28Q",
+"65P29",
+"65P29Q"
+],
+"CCM|Ribcor Trigger 10 Pro - Junior Composite Hockey Stick": [
+"4090TM",
+"40P28Q",
+"40P29Q",
+"5090TM",
+"50P28Q",
+"50P29Q"
+],
+"CCM|Ribcor Trigger 10 Pro - Senior Composite Hockey Stick": [
+"65P28Q",
+"65P29",
+"65P29Q",
+"7090TM",
+"70P28",
+"70P29",
+"70P29Q",
+"75P28",
+"75P28Q",
+"75P29",
+"75P29Q",
+"85P28",
+"85P29"
+],
+"CCM|Ribcor Trigger 10 Pro - Youth Composite Hockey Stick": [
+"20P28",
+"20P29",
+"30P28",
+"30P29"
+],
+"CCM|Ribcor Trigger 10 Pro Chrome - Intermediate Composite Hockey Stick": [
+"55P28Q",
+"55P29Q",
+"65P29Q"
+],
+"CCM|Ribcor Trigger 10 Pro Chrome - Junior Composite Hockey Stick": [
+"40P28Q",
+"40P29Q",
+"50P28Q",
+"50P29Q"
+],
+"CCM|Ribcor Trigger 10 Pro Chrome - Senior Composite Hockey Stick": [
+"75P28Q",
+"85P28Q"
+],
+"CCM|Ribcor Trigger 10 Pro Chrome - Youth Composite Hockey Stick": [
+"20P28",
+"20P29",
+"30P28",
+"30P29"
+],
+"CCM|Ribcor Trigger 10 Pro Teal - Intermediate Composite Hockey Stick": [
+"55P28Q",
+"55P29Q",
+"65P29Q"
+],
+"CCM|Ribcor Trigger 10 Pro Teal - Junior Composite Hockey Stick": [
+"40P28Q",
+"40P29Q",
+"50P28Q",
+"50P29Q"
+],
+"CCM|Ribcor Trigger 10 Pro Teal - Senior Composite Hockey Stick": [
+"65P29Q",
+"70P28Q",
+"75P28Q",
+"75P29Q",
+"85P28Q",
+"85P29Q"
+],
+"CCM|Ribcor Trigger 60 - Intermediate Composite Hockey Stick": [
+"55P29",
+"65P29"
+],
+"CCM|Ribcor Trigger 60 - Junior Composite Hockey Stick": [
+"40P29",
+"50P29"
+],
+"CCM|Ribcor Trigger 60 - Senior Composite Hockey Stick": [
+"75P29",
+"85P29"
+],
+"CCM|Ribcor Trigger 80 - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P29",
+"65P28",
+"65P29"
+],
+"CCM|Ribcor Trigger 80 - Junior Composite Hockey Stick": [
+"40P28",
+"40P29",
+"50P28",
+"50P29"
+],
+"CCM|Ribcor Trigger 80 - Senior Composite Hockey Stick": [
+"75P28",
+"75P29",
+"85P28",
+"85P29"
+],
+"CCM|Ribcor Trigger 9 - Intermediate Composite Hockey Stick": [
+"55P29"
+],
+"CCM|Ribcor Trigger 9 - Junior Composite Hockey Stick": [
+"40P29",
+"50P28"
+],
+"CCM|Ribcor Trigger 9 - Senior Composite Hockey Stick": [
+"70P29",
+"70P90TM",
+"85P90TM"
+],
+"CCM|Ribcor Trigger 9 Pro - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P29",
+"55P90TM",
+"65P28",
+"65P29"
+],
+"CCM|Ribcor Trigger 9 Pro - Junior Composite Hockey Stick": [
+"40P28",
+"40P29",
+"40P90TM",
+"50P28",
+"50P29"
+],
+"CCM|Ribcor Trigger 9 Pro - Senior Composite Hockey Stick": [
+"70P28",
+"70P29",
+"75P28",
+"75P29",
+"85P28",
+"85P29"
+],
+"CCM|Ribcor Trigger 9 Pro - Youth Composite Hockey Stick": [
+"30P28",
+"30P29"
+],
+"CCM|Ribcor Trigger 9K - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P29",
+"65P28",
+"65P29"
+],
+"CCM|Ribcor Trigger 9K - Junior Composite Hockey Stick": [
+"40P28",
+"40P29",
+"50P28",
+"50P29",
+"50P90TM"
+],
+"CCM|Ribcor Trigger 9K - Senior Composite Hockey Stick": [
+"70P28",
+"70P29",
+"70P90TM",
+"75P28",
+"75P29",
+"80P28",
+"80P29",
+"85P28",
+"85P29",
+"95P28",
+"95P29"
+],
+"CCM|Ribcor Trigger Unleashed - Intermediate Composite Hockey Stick": [
+"55P90TM",
+"55PP28",
+"55PP29",
+"65P90TM",
+"65PP28",
+"65PP29"
+],
+"CCM|Ribcor Trigger Unleashed - Senior Composite Hockey Stick": [
+"70P90TM",
+"70PP28",
+"70PP29",
+"75P90TM",
+"75PP28",
+"75PP29",
+"80PP28",
+"80PP29",
+"85PP28",
+"85PP29"
+],
+"CCM|Ribcor Trigger Unleashed Pro - Intermediate Composite Hockey Stick": [
+"55P90TM",
+"55PP28",
+"55PP29",
+"65P90TM",
+"65PP28",
+"65PP29"
+],
+"CCM|Ribcor Trigger Unleashed Pro - Junior Composite Hockey Stick": [
+"40P90TM",
+"40PP28",
+"40PP29",
+"50P90TM",
+"50PP28",
+"50PP29"
+],
+"CCM|Ribcor Trigger Unleashed Pro - Senior Composite Hockey Stick": [
+"65P90TM",
+"65PP28",
+"65PP29",
+"70P90TM",
+"70PP28",
+"70PP29",
+"75P90TM",
+"75PP28",
+"75PP29",
+"85PP28",
+"85PP29"
+],
+"CCM|Ribcor Trigger Unleashed Pro - Youth Composite Hockey Stick": [
+"20PP28",
+"20PP29",
+"30PP28",
+"30PP29"
+],
+"CCM|Ribcor Trigger Unleashed Pro Top Shaft - Intermediate Composite Hockey Stick": [
+"55PP28",
+"55PP29",
+"65PP28",
+"65PP29"
+],
+"CCM|Ribcor Trigger Unleashed Pro Top Shaft - Junior Composite Hockey Stick": [
+"40P90TM",
+"40PP28",
+"40PP29",
+"50PP28",
+"50PP29"
+],
+"CCM|Ribcor Trigger Unleashed Pro Top Shaft - Senior Composite Hockey Stick": [
+"65PP28",
+"65PP29",
+"70PP28",
+"70PP29",
+"75PP28",
+"75PP29"
+],
+"CCM|Ribcor Trigger Unleashed XT - Intermediate Composite Hockey Stick": [
+"55P90TM",
+"55PP28",
+"55PP29",
+"65P90TM",
+"65PP28",
+"65PP29"
+],
+"CCM|Ribcor Trigger Unleashed XT - Senior Composite Hockey Stick": [
+"70P90TM",
+"70PP28",
+"70PP29",
+"75P90TM",
+"75PP28",
+"75PP29",
+"80PP28",
+"80PP29",
+"85PP28",
+"85PP29"
+],
+"CCM|Tacks Recharge - Intermediate Composite Hockey Stick": [
+"55P90TM",
+"55PP28",
+"55PP29",
+"65PP28",
+"65PP29"
+],
+"CCM|Tacks Recharge - Junior Composite Hockey Stick": [
+"40P90TM",
+"40PP28",
+"40PP29",
+"50P90TM",
+"50PP28",
+"50PP29"
+],
+"CCM|Tacks Recharge - Senior Composite Hockey Stick": [
+"70P90TM",
+"70PP28",
+"70PP29",
+"75PP28",
+"75PP29",
+"80PP28",
+"80PP29",
+"85PP28",
+"85PP29"
+],
+"CCM|Tacks Recharge 70 - Intermediate Composite Hockey Stick": [
+"55P29",
+"65P29"
+],
+"CCM|Tacks Recharge 70 - Junior Composite Hockey Stick": [
+"40P29",
+"50P29"
+],
+"CCM|Tacks Recharge 70 - Senior Composite Hockey Stick": [
+"75P29",
+"85P29"
+],
+"CCM|Tacks Recharge Pro - Intermediate Composite Hockey Stick": [
+"55P90TM",
+"55PP28",
+"55PP29",
+"65P90TM",
+"65PP28",
+"65PP29"
+],
+"CCM|Tacks Recharge Pro - Junior Composite Hockey Stick": [
+"40P90TM",
+"40PP28",
+"40PP29",
+"50P90TM",
+"50PP28",
+"50PP29"
+],
+"CCM|Tacks Recharge Pro - Senior Composite Hockey Stick": [
+"65PP28",
+"65PP29",
+"70P90TM",
+"70PP28",
+"70PP29",
+"75P90TM",
+"75PP28",
+"75PP29",
+"80PP29",
+"85PP28",
+"85PP29",
+"95PP28",
+"95PP29"
+],
+"CCM|Tacks Recharge Pro - Youth Composite Hockey Stick": [
+"20PP28",
+"30PP28"
+],
+"CCM|Tacks Recharge Pro White Edition - Intermediate Composite Hockey Stick": [
+"55PP28",
+"55PP29",
+"65PP28",
+"65PP29"
+],
+"CCM|Tacks Recharge Pro White Edition - Junior Composite Hockey Stick": [
+"40PP28",
+"40PP29",
+"50PP28",
+"50PP29"
+],
+"CCM|Tacks Recharge Pro White Edition - Senior Composite Hockey Stick": [
+"65PP28",
+"65PP29",
+"70PP28",
+"70PP29",
+"75PP28",
+"75PP29",
+"80PP28",
+"85PP28",
+"85PP29"
+],
+"CCM|Tacks Recharge Pro White Edition - Youth Composite Hockey Stick": [
+"20PP28",
+"30PP28"
+],
+"CCM|Tacks XF - Intermediate Composite Hockey Stick": [
+"55P29",
+"55P90TM"
+],
+"CCM|Tacks XF - Junior Composite Hockey Stick": [
+"40P28",
+"40P29",
+"40P90TM",
+"50P28",
+"50P90TM"
+],
+"CCM|Tacks XF - Senior Composite Hockey Stick": [
+"70P28",
+"85P28"
+],
+"CCM|Tacks XF 70 - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P29",
+"65P28",
+"65P29"
+],
+"CCM|Tacks XF 70 - Junior Composite Hockey Stick": [
+"40P28",
+"40P29",
+"50P28",
+"50P29"
+],
+"CCM|Tacks XF 70 - Senior Composite Hockey Stick": [
+"75P28",
+"75P29",
+"85P29"
+],
+"CCM|Tacks XF Ghost - Intermediate Composite Hockey Stick": [
+"55P28Q",
+"55P29Q",
+"65P28Q",
+"65P29Q"
+],
+"CCM|Tacks XF Ghost - Junior Composite Hockey Stick": [
+"40P28Q",
+"40P29Q",
+"50P28Q",
+"50P29Q"
+],
+"CCM|Tacks XF Ghost - Senior Composite Hockey Stick": [
+"65P28Q",
+"65P29Q",
+"70P28Q",
+"70P29Q",
+"75P28Q",
+"75P29Q",
+"80P28Q",
+"85P28Q",
+"85P29Q"
+],
+"CCM|Tacks XF Ghost - Youth Composite Hockey Stick": [
+"20P28",
+"20P29",
+"30P28",
+"30P29"
+],
+"CCM|Tacks XF Pro - Intermediate Composite Hockey Stick": [
+"55P28",
+"55P29"
+],
+"CCM|Tacks XF Pro - Junior Composite Hockey Stick": [
+"40P28",
+"40P29",
+"40P90TM",
+"50P29",
+"50P90TM"
+],
+"CCM|Tacks XF Pro - Senior Composite Hockey Stick": [
+"70P28",
+"75P28",
+"75P29",
+"75P90TM",
+"80P28",
+"80P29",
+"85P28",
+"85P29"
+],
+"CCM|Vizion - Junior Composite Hockey Stick": [
+"40P29",
+"50P28",
+"50P29"
+],
+"CCM|Vizion 26 - Intermediate Composite Hockey Stick": [
+"55P28Q",
+"55P29Q",
+"65P28Q",
+"65P29Q"
+],
+"CCM|Vizion 26 - Junior Composite Hockey Stick": [
+"40P28Q",
+"40P29Q",
+"50P28Q",
+"50P29Q"
+],
+"CCM|Vizion 26 - Senior Composite Hockey Stick": [
+"65P28Q",
+"65P29Q",
+"70P28Q",
+"70P29Q",
+"75P28Q",
+"75P29Q",
+"85P28Q",
+"85P29Q"
+],
+"CCM|Vizion 26 - Youth Composite Hockey Stick": [
+"20P28",
+"20P29",
+"30P28",
+"30P29"
+],
+"SHERWOOD|CODE Encrypt 1 - 60\" - Senior Composite Hockey Stick": [
+"68P90MX",
+"68PP28",
+"68PP92",
+"75P90MX",
+"75PP28",
+"75PP92",
+"85PP28",
+"85PP92"
+],
+"SHERWOOD|CODE Encrypt 1 - 64\" - Senior Composite Hockey Stick": [
+"75PP28"
+],
+"SHERWOOD|CODE Encrypt 1 - Intermediate Composite Hockey Stick": [
+"55PP28",
+"55PP92",
+"65PP28",
+"65PP92"
+],
+"SHERWOOD|CODE Encrypt 2 - 60\" - Senior Composite Hockey Stick": [
+"68P90MX",
+"68PP28",
+"68PP88",
+"68PP92",
+"75P90MX",
+"75PP28",
+"75PP88",
+"75PP92",
+"85P90MX",
+"85PP28",
+"85PP92"
+],
+"SHERWOOD|CODE Encrypt 2 - Intermediate Composite Hockey Stick": [
+"55P28MX",
+"55P90MX",
+"55P92MX",
+"55PP28",
+"55PP92",
+"65P90MX",
+"65P92MX",
+"65PP28",
+"65PP92"
+],
+"SHERWOOD|CODE Encrypt 2 - Junior Composite Hockey Stick": [
+"40PP28",
+"40PP92"
+],
+"SHERWOOD|CODE Encrypt 3 - Intermediate Composite Hockey Stick": [
+"65PP28",
+"65PP92"
+],
+"SHERWOOD|CODE Encrypt 3 - Junior Composite Hockey Stick": [
+"30PP92"
+],
+"SHERWOOD|CODE Encrypt 3 - Senior Composite Hockey Stick": [
+"75PP28",
+"75PP92",
+"85PP28",
+"85PP92"
+],
+"SHERWOOD|CODE Encrypt 4 - Intermediate Composite Hockey Stick": [
+"55PP92"
+],
+"SHERWOOD|CODE Encrypt 4 - Senior Composite Hockey Stick": [
+"75PP92"
+],
+"SHERWOOD|CODE Encrypt Pro - Intermediate Composite Hockey Stick": [
+"55P90MX",
+"55PP28",
+"55PP92",
+"65P90MX",
+"65PP28",
+"65PP92"
+],
+"SHERWOOD|CODE Encrypt Pro - Senior Composite Hockey Stick": [
+"68P90MX",
+"68PP28",
+"68PP92",
+"75P90MX",
+"75PP28",
+"75PP92",
+"85P90MX",
+"85PP28",
+"85PP92"
+],
+"SHERWOOD|CODE Encrypt Pro - Youth Composite Hockey Stick": [
+"20PP28"
+],
+"SHERWOOD|CODE Encrypt Pro 64\" - Senior Composite Hockey Stick": [
+"85PP92",
+"95PP28"
+],
+"SHERWOOD|CODE Encrypt Pro Miami Ice LE - Intermediate Composite Hockey Stick": [
+"65PP92"
+],
+"SHERWOOD|CODE Encrypt Pro Miami Ice LE - Junior Composite Hockey Stick": [
+"50PP92"
+],
+"SHERWOOD|CODE Encrypt Pro Miami Ice LE - Senior Composite Hockey Stick": [
+"68PP92",
+"75PP92"
+],
+"SHERWOOD|CODE Photon 1 - 64\" - Senior Composite Hockey Stick": [
+"75P90MX",
+"75PP28",
+"75PP92",
+"85P90MX",
+"85PP28",
+"85PP92",
+"95PP28",
+"95PP92"
+],
+"SHERWOOD|CODE Photon 1 - Intermediate Composite Hockey Stick": [
+"45PP28",
+"55PP28",
+"65PP28"
+],
+"SHERWOOD|CODE Photon 1 - Junior Composite Hockey Stick": [
+"40PP28",
+"40PP92M",
+"50PP28",
+"50PP92M"
+],
+"SHERWOOD|CODE Photon 1 - Senior Composite Hockey Stick": [
+"68P90MX",
+"68PP28",
+"68PP92",
+"75P90MX",
+"75PP28",
+"75PP92",
+"85P90MX",
+"85PP28",
+"85PP92"
+],
+"SHERWOOD|CODE Photon 2 - 64\" - Senior Composite Hockey Stick": [
+"75P90MX",
+"75PP28",
+"75PP92",
+"85P90MX",
+"85PP28",
+"85PP92",
+"95PP28",
+"95PP92"
+],
+"SHERWOOD|CODE Photon 2 - Intermediate Composite Hockey Stick": [
+"45PP28",
+"45PP92",
+"55PP28",
+"55PP92",
+"65PP28",
+"65PP92"
+],
+"SHERWOOD|CODE Photon 2 - Senior Composite Hockey Stick": [
+"68P90MX",
+"68PP28",
+"68PP92",
+"75P90MX",
+"75PP28",
+"75PP92",
+"85P90MX",
+"85PP28",
+"85PP88",
+"85PP92"
+],
+"SHERWOOD|CODE Photon 3 - Intermediate Composite Hockey Stick": [
+"55PP28",
+"55PP92"
+],
+"SHERWOOD|CODE Photon 3 - Senior Composite Hockey Stick": [
+"75PP28",
+"75PP92",
+"85PP28",
+"85PP92"
+],
+"SHERWOOD|CODE Photon Pro - Intermediate Composite Hockey Stick": [
+"45PP28",
+"55P90MX",
+"55PP28",
+"65PP28",
+"65PP92"
+],
+"SHERWOOD|CODE Photon Pro - Junior Composite Hockey Stick": [
+"30PP28",
+"40PP28",
+"50PP28"
+],
+"SHERWOOD|CODE Photon Pro - Senior Composite Hockey Stick": [
+"68P90MX",
+"68PP28",
+"68PP92",
+"75P90MX",
+"75PP28",
+"75PP92",
+"85PP28",
+"85PP92"
+],
+"SHERWOOD|CODE Photon Pro - Youth Composite Hockey Stick": [
+"20PP28"
+],
+"SHERWOOD|CODE Photon Pro 64\" - Senior Composite Hockey Stick": [
+"75PP28",
+"75PP92",
+"85PP28",
+"85PP92",
+"95PP28",
+"95PP92"
+],
+"SHERWOOD|Code Encrypt Pro - Junior Composite Hockey Stick": [
+"30PP28",
+"30PP92",
+"40PP28",
+"40PP92",
+"50PP28",
+"50PP92"
+],
+"SHERWOOD|Code TMP 2 - Intermediate Composite Hockey Stick": [
+"60PP92"
+],
+"SHERWOOD|Code TMP 2 - Junior Composite Hockey Stick": [
+"45PP28"
+],
+"SHERWOOD|Code TMP 2 - Senior Composite Hockey Stick": [
+"75PP92",
+"85PP28",
+"85PP92"
+],
+"SHERWOOD|DLX Motion Pro - Intermediate Composite Hockey Stick": [
+"55PP28",
+"55PP92",
+"65PP28",
+"65PP92"
+],
+"SHERWOOD|DLX Motion Pro - Junior Composite Hockey Stick": [
+"30PP28",
+"30PP92M",
+"40PP28",
+"40PP92M",
+"50PP28",
+"50PP92M"
+],
+"SHERWOOD|DLX Motion Pro - Senior Composite Hockey Stick": [
+"68PP28",
+"68PP92",
+"75PP28",
+"75PP92"
+],
+"SHERWOOD|DLX Motion Pro - Youth Composite Hockey Stick": [
+"20PP28",
+"20PP92"
+],
+"SHERWOOD|P.M.P. 5030 - Senior Composite Hockey Stick": [
+"75PP77",
+"75PP92"
+],
+"SHERWOOD|P.M.P. 7000 - Senior Composite Hockey Stick": [
+"68PP28",
+"68PP92",
+"75PP28",
+"75PP92",
+"85PP28",
+"85PP92"
+],
+"SHERWOOD|P.M.P.X. 9950 - Senior Composite Hockey Stick": [
+"68PP28",
+"68PP92",
+"75PP28",
+"75PP92",
+"85PP28",
+"85PP92"
+],
+"SHERWOOD|Playrite 0 - Youth Composite Hockey Stick": [
+"10PP92"
+],
+"SHERWOOD|Playrite 1 - Youth Composite Hockey Stick": [
+"20PP92",
+"25PP28"
+],
+"SHERWOOD|Playrite 2 - Junior Composite Hockey Stick": [
+"30PP92M",
+"35PP28"
+],
+"SHERWOOD|Playrite 3 - Junior Composite Hockey Stick": [
+"40PP92M",
+"45PP28"
+],
+"SHERWOOD|Rekker Legend 1 - Intermediate Composite Hockey Stick": [
+"50PP28",
+"60P90MX"
+],
+"SHERWOOD|Rekker Legend 2 - Intermediate Composite Hockey Stick": [
+"50PP28",
+"60PP28",
+"60PP92"
+],
+"SHERWOOD|Rekker Legend 2 - Junior Composite Hockey Stick": [
+"45P90MX",
+"45PP28",
+"45PP92"
+],
+"SHERWOOD|Rekker Legend 3 - Intermediate Composite Hockey Stick": [
+"60PP92"
+],
+"SHERWOOD|Rekker Legend 3 - Junior Composite Hockey Stick": [
+"35PP28",
+"35PP92"
+],
+"SHERWOOD|Rekker Legend Pro - Intermediate Composite Hockey Stick": [
+"50PP28",
+"60PP28"
+],
+"SHERWOOD|Rekker Legend Pro - Junior Composite Hockey Stick": [
+"35PP28",
+"35PP92",
+"45PP28",
+"45PP92"
+],
+"SHERWOOD|Rekker Legend Pro - Senior Composite Hockey Stick": [
+"85PP28"
+],
+"SHERWOOD|Rekker Morph 1 - 64\" - Senior Composite Hockey Stick": [
+"75P90MX",
+"75PP28",
+"75PP88",
+"75PP92",
+"85P90MX",
+"85PP28",
+"85PP88",
+"85PP92",
+"95PP28",
+"95PP88",
+"95PP92"
+],
+"SHERWOOD|Rekker Morph 1 - Intermediate Composite Hockey Stick": [
+"55PP28",
+"55PP92",
+"65PP28",
+"65PP92"
+],
+"SHERWOOD|Rekker Morph 1 - Junior Composite Hockey Stick": [
+"40P92M",
+"40PP28",
+"50P92M",
+"50PP28"
+],
+"SHERWOOD|Rekker Morph 1 - Senior Composite Hockey Stick": [
+"68P90MX",
+"68PP28",
+"68PP92",
+"75P90MX",
+"75PP28",
+"75PP92",
+"85P90MX",
+"85PP28",
+"85PP88",
+"85PP92"
+],
+"SHERWOOD|Rekker Morph 2 - 64\" - Senior Composite Hockey Stick": [
+"75PP28",
+"75PP92",
+"85PP28",
+"85PP92",
+"95PP28",
+"95PP92"
+],
+"SHERWOOD|Rekker Morph 2 - Intermediate Composite Hockey Stick": [
+"55PP28",
+"55PP92",
+"65PP28",
+"65PP92"
+],
+"SHERWOOD|Rekker Morph 2 - Senior Composite Hockey Stick": [
+"68PP28",
+"68PP92",
+"75P90MX",
+"75PP28",
+"75PP88",
+"75PP92",
+"85PP28",
+"85PP88",
+"85PP92"
+],
+"SHERWOOD|Rekker Morph 3 - Intermediate Composite Hockey Stick": [
+"55PP28",
+"55PP92"
+],
+"SHERWOOD|Rekker Morph 3 - Senior Composite Hockey Stick": [
+"75PP28",
+"75PP92",
+"85PP28",
+"85PP92"
+],
+"SHERWOOD|Rekker Morph Pro - Intermediate Composite Hockey Stick": [
+"55PP28",
+"55PP92",
+"65P90MX",
+"65PP28",
+"65PP92"
+],
+"SHERWOOD|Rekker Morph Pro - Junior Composite Hockey Stick": [
+"30P92M",
+"30PP28",
+"30PP92M",
+"40P90MX",
+"40P92M",
+"40PP28",
+"40PP92M",
+"50P90MX",
+"50P92M",
+"50PP28",
+"50PP92M"
+],
+"SHERWOOD|Rekker Morph Pro - Senior Composite Hockey Stick": [
+"68PP28",
+"68PP92",
+"75PP28",
+"75PP92",
+"85PP28",
+"85PP92"
+],
+"SHERWOOD|Rekker Morph Pro - Youth Composite Hockey Stick": [
+"20PP28",
+"20PP92"
+],
+"SHERWOOD|Rekker Morph Pro 64\" - Senior Composite Hockey Stick": [
+"85P92MX",
+"85PP28",
+"85PP92",
+"95PP28",
+"95PP92"
+],
+"SHERWOOD|Rekker Morph Pro Canada Edition - Intermediate Composite Hockey Stick": [
+"55PP28",
+"65PP28",
+"65PP92"
+],
+"SHERWOOD|Rekker Morph Pro Canada Edition - Junior Composite Hockey Stick": [
+"50PP28"
+],
+"SHERWOOD|Rekker Morph Pro Canada Edition - Senior Composite Hockey Stick": [
+"68PP28",
+"75PP28",
+"75PP92",
+"85PP28",
+"85PP92"
+],
+"SHERWOOD|Rekker R10 - Youth Composite Hockey Stick": [
+"10PP28",
+"10PP92"
+],
+"SHERWOOD|Rekker R20 - Youth Composite Hockey Stick": [
+"20PP28",
+"20PP92"
+],
+"SHERWOOD|Rekker R30 - Junior Composite Hockey Stick": [
+"30P92M",
+"30PP28"
+],
+"SHERWOOD|Rekker R40 - Junior Composite Hockey Stick": [
+"40P92M",
+"40PP28"
+],
+"SHERWOOD|T120 Pro - Senior Composite Hockey Stick": [
+"105PP28",
+"105PP92",
+"75P90MX",
+"75P92MX",
+"75PP28",
+"75PP92",
+"85P90MX",
+"85P92MX",
+"85PP28",
+"85PP92",
+"95P90MX",
+"95P92MX",
+"95PP28",
+"95PP92"
+],
+"SHERWOOD|T120 Pro 64\" - Senior Composite Hockey Stick": [
+"85PP28",
+"85PP92",
+"95PP28",
+"95PP92"
+],
+"SHERWOOD|T60X - Intermediate Composite Hockey Stick": [
+"55PP92"
+],
+"SHERWOOD|T60X - Senior Composite Hockey Stick": [
+"75P92",
+"75P92MX"
+],
+"SHERWOOD|T90 G3 - 64\" - Senior Composite Hockey Stick": [
+"105P26MX",
+"105P90MX",
+"105PP05",
+"105PP26",
+"105PP28",
+"105PP77",
+"105PP88",
+"105PP92",
+"95P26MX",
+"95P90MX",
+"95PP05",
+"95PP26",
+"95PP28",
+"95PP77",
+"95PP88",
+"95PP92"
+],
+"SHERWOOD|T90 G3 - Senior Composite Hockey Stick": [
+"105P26MX",
+"105P90MX",
+"105PP05",
+"105PP26",
+"105PP28",
+"105PP77",
+"105PP88",
+"105PP92",
+"75P26MX",
+"75P90MX",
+"75PP05",
+"75PP26",
+"75PP28",
+"75PP77",
+"75PP88",
+"75PP92",
+"85P26MX",
+"85P90MX",
+"85PP05",
+"85PP26",
+"85PP28",
+"85PP77",
+"85PP88",
+"85PP92",
+"95P26MX",
+"95P90MX",
+"95PP05",
+"95PP26",
+"95PP28",
+"95PP77",
+"95PP88",
+"95PP92"
+],
+"TRIO HOCKEY|Blackline LK - Senior Composite Hockey Stick": [
+"65P90MX",
+"65PP28",
+"65PP86",
+"65PP92"
+],
+"TRIO HOCKEY|Blackline LK 64\" - Senior Composite Hockey Stick": [
+"75P90MX",
+"75PP28",
+"75PP86",
+"75PP92",
+"85P90MX",
+"85PP28",
+"85PP86",
+"85PP92"
+],
+"TRUE|Catalyst 5X 2026 - Senior Composite Hockey Stick": [
+"70T28",
+"70T92",
+"75T28",
+"75T92",
+"85T28",
+"85T92"
+],
+"TRUE|Catalyst Nitro 2026 - Intermediate Composite Hockey Stick": [
+"55T28",
+"55T92",
+"65T28",
+"65T92"
+],
+"TRUE|Catalyst Nitro 2026 - Junior Composite Hockey Stick": [
+"20T92",
+"30T28",
+"40T28",
+"50T28"
+],
+"TRUE|Catalyst Nitro 2026 - Senior Composite Hockey Stick": [
+"70T28",
+"70T92",
+"75T28",
+"75T90T",
+"75T92"
+],
+"TRUE|Catalyst Nitro 2026 - Youth Composite Hockey Stick": [
+"15T92"
+],
+"TRUE|HZRDUS 24 Pro Stock Blake Coleman - Senior Composite Hockey Stick": [
+"90TC4"
+],
+"TRUE|HZRDUS 24 Pro Stock Drake Batherson - Senior Composite Hockey Stick": [
+"85TC90T"
+],
+"TRUE|HZRDUS 24 Pro Stock Elias Lindholm - Senior Composite Hockey Stick": [
+"70TC2"
+],
+"TRUE|HZRDUS 24 Pro Stock J.T. Miller - Senior Composite Hockey Stick": [
+"85MC2"
+],
+"TRUE|HZRDUS 24 Pro Stock Josh Anderson - Senior Composite Hockey Stick": [
+"90TC2"
+],
+"TRUE|HZRDUS 24 Pro Stock Josh Morrissey - Senior Composite Hockey Stick": [
+"85TC2"
+],
+"TRUE|HZRDUS 24 Pro Stock Marco Rossi - Senior Composite Hockey Stick": [
+"85P19"
+],
+"TRUE|HZRDUS 24 Pro Stock Mathieu Joseph - Senior Composite Hockey Stick": [
+"9091"
+],
+"TRUE|HZRDUS 24 Pro Stock Thomas Chabot - Senior Composite Hockey Stick": [
+"85TC4"
+],
+"TRUE|HZRDUS 24 Pro Stock Viktor Arvidsson - Senior Composite Hockey Stick": [
+"75T27"
+],
+"TRUE|HZRDUS 5X5 - Intermediate Composite Hockey Stick": [
+"50T28",
+"50T92",
+"60T28",
+"60T92"
+],
+"TRUE|HZRDUS 5X5 - Senior Composite Hockey Stick": [
+"65T28",
+"65T92",
+"75T28",
+"75T92",
+"85T28",
+"85T92",
+"95T92"
+],
+"TRUE|HZRDUS Smoke - Intermediate Composite Hockey Stick": [
+"50T28",
+"50T92",
+"60T28",
+"60T92"
+],
+"TRUE|HZRDUS Smoke - Junior Composite Hockey Stick": [
+"40T28",
+"40T92",
+"50T28",
+"50T92"
+],
+"TRUE|HZRDUS Smoke - Senior Composite Hockey Stick": [
+"65T28",
+"65T92",
+"75T28",
+"75T92",
+"85T28"
+],
+"TRUE|HZRDUS Smoke - Youth Composite Hockey Stick": [
+"15T92",
+"20T92",
+"30T28",
+"30T92"
+],
+"TRUE|Project X Glitch - Intermediate Composite Hockey Stick": [
+"45T28",
+"55T28",
+"55T86",
+"55T92"
+],
+"TRUE|Project X Glitch - Junior Composite Hockey Stick": [
+"30T28",
+"40T28",
+"50T28"
+],
+"TRUE|Project X Glitch - Senior Composite Hockey Stick": [
+"70T28",
+"70T86",
+"70T92",
+"75T28",
+"75T86",
+"75T92"
+],
+"TRUE|Project X Glitch - Youth Composite Hockey Stick": [
+"10T92",
+"20T92"
+],
+"TRUE|Project X Storm 2025 - Intermediate Composite Hockey Stick": [
+"50T28",
+"60T92"
+],
+"TRUE|Project X Storm 2025 - Junior Composite Hockey Stick": [
+"20T92",
+"30T28",
+"40T28",
+"50T28",
+"50T92"
+],
+"TRUE|Project X Storm 2025 - Senior Composite Hockey Stick": [
+"65T28"
+],
+"WARRIOR|Alpha Deluxe - Intermediate Composite Hockey Stick": [
+"55W03",
+"55W28",
+"65W03",
+"65W28"
+],
+"WARRIOR|Alpha Deluxe - Junior Composite Hockey Stick": [
+"30W28",
+"40W03",
+"40W28",
+"50W03",
+"50W28"
+],
+"WARRIOR|Alpha Deluxe - Senior Composite Hockey Stick": [
+"70W28",
+"75W03",
+"75W28",
+"75W88",
+"85W03",
+"85W28"
+],
+"WARRIOR|Alpha Deluxe - Youth Composite Hockey Stick": [
+"20W03",
+"20W28"
+],
+"WARRIOR|Alpha Deluxe White - Intermediate Composite Hockey Stick": [
+"55W28",
+"55W9T"
+],
+"WARRIOR|Alpha Deluxe White - Junior Composite Hockey Stick": [
+"30W03",
+"30W28",
+"40W03",
+"40W28"
+],
+"WARRIOR|Alpha Deluxe White - Youth Composite Hockey Stick": [
+"20W28"
+],
+"WARRIOR|Alpha LX3 Comp - Junior Composite Hockey Stick": [
+"40W03",
+"40W28",
+"50W03",
+"50W28"
+],
+"WARRIOR|Alpha LX3 Pro - Intermediate Composite Hockey Stick": [
+"55W03",
+"55W28",
+"65W03",
+"65W28"
+],
+"WARRIOR|Alpha LX3 Pro - Junior Composite Hockey Stick": [
+"30W03",
+"30W28",
+"40W03",
+"40W28",
+"50W03",
+"50W28"
+],
+"WARRIOR|Alpha LX3 Pro - Senior Composite Hockey Stick": [
+"70W03",
+"70W28",
+"70W90TM",
+"75W03",
+"75W28",
+"85W03"
+],
+"WARRIOR|Alpha LX3 Pro - Youth Composite Hockey Stick": [
+"20W03"
+],
+"WARRIOR|Alpha LX3 Team - Senior Composite Hockey Stick": [
+"70W03",
+"70W28",
+"75W03",
+"75W05",
+"75W28",
+"75W88",
+"75W90TM",
+"85W02",
+"85W03",
+"85W05",
+"85W28",
+"85W90TM",
+"95W02",
+"95W03"
+],
+"WARRIOR|Covert Deluxe - Intermediate Composite Hockey Stick": [
+"55W03",
+"55W28",
+"65W03",
+"65W28"
+],
+"WARRIOR|Covert Deluxe - Junior Composite Hockey Stick": [
+"30W03",
+"30W28",
+"40W28",
+"50W03",
+"50W28"
+],
+"WARRIOR|Covert Deluxe - Senior Composite Hockey Stick": [
+"70W03",
+"70W28",
+"75W03",
+"75W28",
+"85W03",
+"85W28"
+],
+"WARRIOR|Covert Deluxe - Youth Composite Hockey Stick": [
+"20W28"
+],
+"WARRIOR|Covert Deluxe White - Intermediate Composite Hockey Stick": [
+"55W28"
+],
+"WARRIOR|Covert Deluxe White - Junior Composite Hockey Stick": [
+"30W03",
+"30W28",
+"40W03",
+"40W28"
+],
+"WARRIOR|Covert Deluxe White - Youth Composite Hockey Stick": [
+"20W28"
+],
+"WARRIOR|Covert QR6 Pro - Intermediate Composite Hockey Stick": [
+"55W28",
+"65W28"
+],
+"WARRIOR|Covert QR6 Pro - Junior Composite Hockey Stick": [
+"30W28",
+"40W28",
+"50W28"
+],
+"WARRIOR|Covert QR6 Pro - Senior Composite Hockey Stick": [
+"75W03",
+"75W28",
+"85W28"
+],
+"WARRIOR|Covert QR6 REV - Junior Composite Hockey Stick": [
+"30W28",
+"40W03",
+"40W28",
+"50W28"
+],
+"WARRIOR|Covert QR6 T - Senior Composite Hockey Stick": [
+"70W02",
+"95W02"
+],
+"WARRIOR|Covert QR7 - Intermediate Composite Hockey Stick": [
+"55W03",
+"55W28",
+"65W03",
+"65W28"
+],
+"WARRIOR|Covert QR7 - Senior Composite Hockey Stick": [
+"65W28",
+"70W03",
+"70W28",
+"75W03",
+"75W28",
+"85W03",
+"85W28"
+],
+"WARRIOR|Covert QR7 Pro - Intermediate Composite Hockey Stick": [
+"55W03",
+"55W28",
+"65W03",
+"65W28"
+],
+"WARRIOR|Covert QR7 Pro - Junior Composite Hockey Stick": [
+"30W28",
+"40W03",
+"40W28",
+"50W03",
+"50W28"
+],
+"WARRIOR|Covert QR7 Pro - Senior Composite Hockey Stick": [
+"65W28",
+"70W03",
+"70W28",
+"75W03",
+"75W28",
+"85W03",
+"85W28"
+],
+"WARRIOR|Covert QR7 Pro - Youth Composite Hockey Stick": [
+"20W03",
+"20W28"
+],
+"WARRIOR|Covert QR7 Rev - Junior Composite Hockey Stick": [
+"30W03",
+"30W28",
+"40W03",
+"40W28",
+"50W03",
+"50W28"
+],
+"WARRIOR|Covert QR7 Team - Senior Composite Hockey Stick": [
+"70W03",
+"70W28",
+"70W88",
+"75W03",
+"75W28",
+"75W88",
+"75W9T",
+"85W03",
+"85W28",
+"85W88",
+"85W9T",
+"95W03",
+"95W28",
+"95W88"
+],
+"WARRIOR|Electro - Intermediate Composite Hockey Stick": [
+"55W03",
+"55W28",
+"65W03",
+"65W28"
+],
+"WARRIOR|Electro - Junior Composite Hockey Stick": [
+"30W28",
+"40W28",
+"50W28"
+],
+"WARRIOR|Electro - Senior Composite Hockey Stick": [
+"70W03",
+"70W28",
+"75W03",
+"75W28",
+"85W03",
+"85W28"
+],
+"WARRIOR|Novium 2 Pro - Junior Composite Hockey Stick": [
+"30W03",
+"30W28",
+"40W03",
+"40W28",
+"50W03"
+],
+"WARRIOR|Novium 2 Pro White - Intermediate Composite Hockey Stick": [
+"55W03",
+"55W28",
+"65W03"
+],
+"WARRIOR|Novium 2 Pro White - Junior Composite Hockey Stick": [
+"40W03",
+"40W28",
+"50W03",
+"50W28"
+],
+"WARRIOR|Novium 2 Pro White - Senior Composite Hockey Stick": [
+"70W03",
+"75W28",
+"85W03",
+"85W28"
+],
+"WARRIOR|Novium 2 SP - Intermediate Composite Hockey Stick": [
+"55W03",
+"55W28",
+"55W88",
+"65W03",
+"65W28"
+],
+"WARRIOR|Novium 2 SP - Junior Composite Hockey Stick": [
+"30W03",
+"30W28",
+"30W88",
+"40W03",
+"40W28",
+"40W88",
+"50W03",
+"50W28",
+"50W88"
+],
+"WARRIOR|Novium 2 SP - Senior Composite Hockey Stick": [
+"75W03",
+"75W28",
+"75W88",
+"85W03",
+"85W28",
+"85W88"
+],
+"WARRIOR|Novium 3 Pro - Intermediate Composite Hockey Stick": [
+"55W03",
+"55W28",
+"65W03",
+"65W28"
+],
+"WARRIOR|Novium 3 Pro - Junior Composite Hockey Stick": [
+"30W28",
+"40W28",
+"50W28"
+],
+"WARRIOR|Novium 3 Pro - Senior Composite Hockey Stick": [
+"65W28",
+"70W03",
+"70W28",
+"75W03",
+"75W28",
+"85W03",
+"85W28"
+],
+"WARRIOR|Novium 3 Pro - Youth Composite Hockey Stick": [
+"20W28"
+],
+"WARRIOR|Novium 3 SP - Intermediate Composite Hockey Stick": [
+"55W03",
+"55W28",
+"65W03",
+"65W28"
+],
+"WARRIOR|Novium 3 SP - Junior Composite Hockey Stick": [
+"30W03",
+"30W28",
+"40W03",
+"40W28",
+"50W03",
+"50W28"
+],
+"WARRIOR|Novium 3 SP - Senior Composite Hockey Stick": [
+"75W03",
+"75W28",
+"85W03",
+"85W28"
+],
+"WARRIOR|Novium 3 SP - Youth Composite Hockey Stick": [
+"20W28"
+],
+"WARRIOR|Novium SP - Junior Composite Hockey Stick": [
+"50W28"
+],
+"WARRIOR|Schaef Daddy Young Gunz QR7 Pro - Intermediate Composite Hockey Stick": [
+"55W03",
+"55W28",
+"65W03",
+"65W28"
+],
+"WARRIOR|Schaef Daddy Young Gunz QR7 Pro - Junior Composite Hockey Stick": [
+"30W03",
+"30W28",
+"40W03",
+"40W28",
+"50W03",
+"50W28"
+],
+"WARRIOR|Schaef Daddy Young Gunz QR7 Pro - Senior Composite Hockey Stick": [
+"70W03",
+"70W28",
+"75W03",
+"75W28"
+],
+"WARRIOR|Schaef Daddy Young Gunz QR7 Pro - Youth Composite Hockey Stick": [
+"20W03",
+"20W28"
+]
+}
