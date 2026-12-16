@@ -83,6 +83,7 @@ header small{display:block;font:500 12px Barlow,sans-serif;color:#B3B3B3;text-tr
 .hitem b{font-size:16px}
 .hitem small{color:var(--soft);font-size:13px;white-space:nowrap}
 .hitem span{grid-column:1/-1;font-size:13px;color:var(--mut)}
+.hitem .hmiss{color:var(--red)}
 .hempty{padding:24px 4px;color:var(--soft);text-align:center}
 
 /* results */
@@ -344,7 +345,7 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
 
 <div class="cbar" id="cbar" hidden><span id="ccount"></span><button class="clr" id="cclr" type="button">Clear</button><button class="go" id="cgo" type="button">Compare</button></div>
 <div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="Compare sticks"><div class="top"><h2>Compare</h2><button class="x" id="cclose" type="button">Close</button></div><div class="cmp" id="cmp"></div></div></div>
-<div class="ov" id="hv" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="History"><div class="top"><h2>History</h2><div style="display:flex;gap:8px"><button class="x" id="hclr" type="button">Clear</button><button class="x" id="hclose" type="button">Close</button></div></div><div id="hlist"></div></div></div>
+<div class="ov" id="hv" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="History"><div class="top"><h2>History</h2><div style="display:flex;gap:8px"><button class="x" id="hshare" type="button">Share</button><button class="x" id="hclr" type="button">Clear</button><button class="x" id="hclose" type="button">Close</button></div></div><div id="hlist"></div></div></div>
 <div class="vo" id="vo" hidden role="dialog" aria-modal="true" aria-label="Listening"><div class="ring"><button class="big" id="vstop" type="button" aria-label="Stop listening"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><div class="st" id="vst">Listening…</div><p id="vtx"></p><div class="hint">Tap the mic when you're done</div></div>
 <div class="toast" id="toast" hidden role="status"></div>
 
@@ -488,9 +489,11 @@ function parse(raw){
  take(/\b(?:deal|clearance|on sale|sale|cheap(?:est)?|liquidation|solde|rabais|special)\b/g,()=>{o.age="deal"});
  // family feel ("likes his Vapor")
  if(!o.kick&&!o.ref){for(const f of FAMS){if(new RegExp("\\b"+f+"\\b").test(t)){const k=famKick(f);if(k){o.kick=k;o.kfrom=f[0].toUpperCase()+f.slice(1);break}}}}
+ const SW=new Set("a an the he she his her him they their uses use using used wants want needs need looking for something some and or but with of to in on at is are was it its this that my our your me i im hes shes kid kids guy girl boy son daughter customer player client buy buying get stick sticks hockey one new old good best nice just really very maybe about also too please show find give je il elle un une le la les de des du pour qui et avec ou mon ma son sa baton batons veut cherche joueur client est a like likes similar comparable compared same as equivalent close alternative instead comme semblable pareil similaire ressemble than then".split(" "));
+ const left=t.split(/[^a-z0-9.]+/).filter(w=>w&&w.length>1&&!SW.has(w));if(left.length)o._left=[...new Set(left)];
  return o;
 }
-const merge=(a,b)=>{const r=Object.assign({},a);for(const[k,v]of Object.entries(b)){if(k==="brand")r.brand=[...new Set([...(a.brand||[]),...v])];else r[k]=v}
+const merge=(a,b)=>{const r=Object.assign({},a);for(const[k,v]of Object.entries(b)){if(k==="_left")continue;if(k==="brand")r.brand=[...new Set([...(a.brand||[]),...v])];else r[k]=v}
  if(b.kick&&!b.kfrom)r.kfrom=null;return r};
 
 /* ---------- scoring (same rules as before) ---------- */
@@ -629,15 +632,19 @@ function renderAll(){P=merge(B,live);renderChips();renderOut();renderCmpBar()}
 const ai=document.getElementById("ai");
 let H=[],sess=null;try{H=JSON.parse(localStorage.getItem("sfg3h")||"[]")}catch(e){}
 const saveH=()=>{try{localStorage.setItem("sfg3h",JSON.stringify(H.slice(0,40)))}catch(e){}};
-function logH(txt){if(!sess){sess=Date.now().toString(36);H.unshift({id:sess,t:Date.now(),said:[],p:null})}const e=H.find(x=>x.id===sess);if(!e)return;if(txt)e.said.push(txt.trim());e.p=JSON.parse(JSON.stringify(B));e.t=Date.now();H=[e,...H.filter(x=>x!==e)];if(!chipList(B).length)H=H.filter(x=>x!==e);saveH()}
+function logH(txt,miss){if(!sess){sess=Date.now().toString(36);H.unshift({id:sess,t:Date.now(),said:[],p:null})}const e=H.find(x=>x.id===sess);if(!e)return;if(txt)e.said.push(txt.trim());if(miss&&miss.length)e.miss=[...new Set([...(e.miss||[]),...miss])];e.p=JSON.parse(JSON.stringify(B));e.t=Date.now();H=[e,...H.filter(x=>x!==e)];if(!chipList(B).length)H=H.filter(x=>x!==e);saveH()}
 const ago=t=>{const m=Math.round((Date.now()-t)/60000);if(m<1)return"just now";if(m<60)return m+" min ago";const h=Math.round(m/60);if(h<24)return h+" h ago";const d=new Date(t);return d.toLocaleDateString(undefined,{month:"short",day:"numeric"})+" "+d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})};
 const hv=document.getElementById("hv");
-function renderH(){document.getElementById("hlist").innerHTML=H.length?`<div class="hlist">${H.map(e=>`<button class="hitem" type="button" data-h="${e.id}"><b>${esc(chipList(Object.assign(blank(),e.p)).map(c=>c[1]).join(" · "))}</b><small>${ago(e.t)}</small>${e.said.length?`<span>“${esc(e.said.join(" · "))}”</span>`:""}</button>`).join("")}</div>`:`<p class="hempty">No searches yet. Each customer you look up is saved here on this phone.</p>`}
+function renderH(){document.getElementById("hlist").innerHTML=H.length?`<div class="hlist">${H.map(e=>`<button class="hitem" type="button" data-h="${e.id}"><b>${esc(chipList(Object.assign(blank(),e.p)).map(c=>c[1]).join(" · "))}</b><small>${ago(e.t)}</small>${e.said.length?`<span>“${esc(e.said.join(" · "))}”</span>`:""}${e.miss&&e.miss.length?`<span class="hmiss">Not understood: ${esc(e.miss.join(", "))}</span>`:""}</button>`).join("")}</div>`:`<p class="hempty">No searches yet. Each customer you look up is saved here on this phone.</p>`}
 document.getElementById("histb").addEventListener("click",()=>{if(ai.value.trim())commit();renderH();hv.hidden=false;document.getElementById("hclose").focus()});
 document.getElementById("hclose").addEventListener("click",()=>hv.hidden=true);
 hv.addEventListener("click",e=>{if(e.target===hv){hv.hidden=true;return}const b=e.target.closest("[data-h]");if(!b)return;const en=H.find(x=>x.id===b.dataset.h);if(!en)return;B=Object.assign(blank(),en.p);sess=en.id;live={};ai.value="";shown=10;save();hv.hidden=true;show("find");renderAll()});
+document.getElementById("hshare").addEventListener("click",async()=>{if(!H.length){toast("No searches to share yet.");return}
+ const txt="Stick Finder history ("+H.length+" searches)\n\n"+H.map(e=>{const d=new Date(e.t);return `${d.toLocaleDateString()} ${d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}\nSaid: ${e.said.join(" | ")||"(tags only)"}\nUnderstood: ${chipList(Object.assign(blank(),e.p)).map(c=>c[1]).join(", ")||"nothing"}${e.miss&&e.miss.length?"\nNot understood: "+e.miss.join(", "):""}`}).join("\n\n");
+ try{if(navigator.share){await navigator.share({title:"Stick Finder history",text:txt});return}}catch(err){if(err&&err.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(txt);toast("History copied. Paste it in your chat with Claude.")}catch(err){toast("Couldn't share or copy here. Open the app on your phone and try again.")}});
 document.getElementById("hclr").addEventListener("click",()=>{H=[];sess=null;saveH();renderH()});
-const commit=()=>{if(!ai.value.trim())return;const txt=ai.value;const p=parse(txt);B=merge(B,p);live={};ai.value="";sendB.disabled=true;shown=10;save();logH(txt);renderAll()};
+const commit=()=>{if(!ai.value.trim())return;const txt=ai.value;const p=parse(txt);B=merge(B,p);live={};ai.value="";sendB.disabled=true;shown=10;save();logH(txt,p._left);renderAll()};
 const sendB=document.getElementById("send");
 ai.addEventListener("input",()=>{sendB.disabled=!ai.value.trim();live=parse(ai.value);shown=10;renderAll()});
 document.getElementById("af").addEventListener("submit",e=>{e.preventDefault();commit();ai.blur()});
