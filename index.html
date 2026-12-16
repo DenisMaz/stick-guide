@@ -84,6 +84,8 @@ header small{display:block;font:500 12px Barlow,sans-serif;color:#B3B3B3;text-tr
 .hitem small{color:var(--soft);font-size:13px;white-space:nowrap}
 .hitem span{grid-column:1/-1;font-size:13px;color:var(--mut)}
 .hitem .hmiss{color:var(--red)}
+.flab{display:block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+.lstat{margin:12px 0 0;font-size:14px;background:#fff;padding:10px 12px;border-left:4px solid #000}
 .hempty{padding:24px 4px;color:var(--soft);text-align:center}
 
 /* results */
@@ -265,6 +267,7 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
  <button type="button" data-v="curve"><b>Curves</b><small>Convert a curve to every brand</small></button>
  <button type="button" data-v="models"><b>All sticks</b><small>Browse and search every model</small></button>
  <button type="button" data-v="ask"><b>Guide</b><small>Questions to ask, talking points</small></button>
+ <button type="button" data-v="settings"><b>Logs</b><small>Send searches to your GitHub</small></button>
 </nav></div></div></header>
 
 <main>
@@ -317,6 +320,20 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
  <div class="ladder" id="askladder"></div>
  <h3 class="t">Kick families</h3>
  <table class="stack" id="ktab"><thead><tr><th>Brand</th><th>Family</th><th>Kick</th><th>Notes</th><th>Suits</th></tr></thead><tbody></tbody></table>
+</div></section>
+
+<section class="pane" id="settings" hidden><div class="wrap">
+ <h2 class="t">Logs to GitHub</h2>
+ <p class="note" style="margin-top:-4px">Each search, what it understood or missed, the best pick, and listings you open are saved to a private GitHub repo, one file per day. The token stays on this phone only.</p>
+ <label class="flab" for="lrepo">Private repo</label>
+ <input class="fld" id="lrepo" type="text" autocapitalize="off" spellcheck="false" placeholder="DenisMaz/stick-guide-logs">
+ <label class="flab" for="ltok">GitHub token (Contents: read and write, this repo only)</label>
+ <input class="fld" id="ltok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+ <label class="flab" for="ldev">Device name (optional)</label>
+ <input class="fld" id="ldev" type="text" placeholder="e.g. Denis phone">
+ <div class="acts" style="margin-top:12px"><button class="btn" id="lsave" type="button">Save</button><button class="btn ghost" id="ltest" type="button">Send test</button></div>
+ <div class="acts" style="margin-top:8px"><button class="btn ghost" id="loff" type="button">Turn logging off</button></div>
+ <p class="lstat" id="lstat" role="status"></p>
 </div></section>
 
 <section class="pane" id="ask" hidden><div class="wrap">
@@ -644,7 +661,7 @@ document.getElementById("hshare").addEventListener("click",async()=>{if(!H.lengt
  try{if(navigator.share){await navigator.share({title:"Stick Finder history",text:txt});return}}catch(err){if(err&&err.name==="AbortError")return}
  try{await navigator.clipboard.writeText(txt);toast("History copied. Paste it in your chat with Claude.")}catch(err){toast("Couldn't share or copy here. Open the app on your phone and try again.")}});
 document.getElementById("hclr").addEventListener("click",()=>{H=[];sess=null;saveH();renderH()});
-const commit=()=>{if(!ai.value.trim())return;const txt=ai.value;const p=parse(txt);B=merge(B,p);live={};ai.value="";sendB.disabled=true;shown=10;save();logH(txt,p._left);renderAll()};
+const commit=()=>{if(!ai.value.trim())return;const txt=ai.value;const p=parse(txt);B=merge(B,p);live={};ai.value="";sendB.disabled=true;shown=10;save();logH(txt,p._left);renderAll();logEvt({type:"search",said:txt.trim(),miss:p._left||[]})};
 const sendB=document.getElementById("send");
 ai.addEventListener("input",()=>{sendB.disabled=!ai.value.trim();live=parse(ai.value);shown=10;renderAll()});
 document.getElementById("af").addEventListener("submit",e=>{e.preventDefault();commit();ai.blur()});
@@ -761,8 +778,43 @@ document.getElementById("kcards").innerHTML=KC.filter(k=>KP[k[0]]).map(k=>{const
 document.getElementById("nsrc").innerHTML=`<details><summary>NHL examples: sources and notes</summary><p>Reported for the 2025-26 season or later; Canadiens sticks are from GearGeek's current-season tracking. NHL players often use custom pro stocks, sometimes painted as a different model than the one they're built on. Treat these as examples, not guarantees.</p><ul>${NHLSRC.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></details>`;
 document.getElementById("kcards").addEventListener("click",e=>{const b=e.target.closest("[data-kfind]");if(!b)return;B.kick=b.dataset.kfind;B.kfrom=null;shown=10;save();logH("");show("find");renderAll()});
 
+/* ---------- logs to GitHub ---------- */
+const LG={repo:"",tok:"",dev:""};try{Object.assign(LG,JSON.parse(localStorage.getItem("sfg3log")||"{}"))}catch(e){}
+let LQ=[];try{LQ=JSON.parse(localStorage.getItem("sfg3q")||"[]")}catch(e){}
+const saveLQ=()=>{try{localStorage.setItem("sfg3q",JSON.stringify(LQ.slice(-500)))}catch(e){}};
+const lst=t=>{const el=document.getElementById("lstat");if(el)el.textContent=t};
+const lsum=()=>LG.tok&&LG.repo?`Logging on · ${LQ.length} waiting to send`:"Logging off";
+function logEvt(ev){if(!LG.tok||!LG.repo)return;
+ const r=anySet()?results():null;const list=r?(P.strict?r.exact:r.all):[];
+ const e=Object.assign({ts:new Date().toISOString(),dev:LG.dev||undefined},ev);
+ if(ev.type==="search"){e.understood=chipList(P).map(c=>c[1]);e.matches=r?r.exact.length:0;e.best=list[0]?`${list[0].m.b} ${list[0].m.m}`:null;e.shown=list.slice(1,3).map(x=>`${x.m.b} ${x.m.m}`)}
+ LQ.push(e);saveLQ();clearTimeout(logEvt.t);logEvt.t=setTimeout(flushLogs,4000)}
+const b64e=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
+let flushing=false;
+async function flushLogs(){if(flushing||!LQ.length||!LG.tok||!LG.repo||!navigator.onLine)return;flushing=true;
+ try{const batch=LQ.slice();const byDay={};batch.forEach(e=>{const t=new Date(e.ts);const d=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;(byDay[d]=byDay[d]||[]).push(e)});
+  for(const[d,evs]of Object.entries(byDay)){const path=`logs/${d}.jsonl`;const url=`https://api.github.com/repos/${LG.repo}/contents/${path}`;
+   const H={Authorization:`Bearer ${LG.tok}`,Accept:"application/vnd.github+json"};
+   for(let attempt=0;attempt<2;attempt++){let sha,old="";const g=await fetch(url,{headers:H,cache:"no-store"});
+    if(g.status===200){const j=await g.json();sha=j.sha;old=b64d(j.content||"")}else if(g.status!==404)throw new Error("GitHub said "+g.status+(g.status===401?" (token not valid)":g.status===403?" (token can't write to this repo)":""));
+    const body=old+(old&&!old.endsWith("\n")?"\n":"")+evs.map(e=>JSON.stringify(e)).join("\n")+"\n";
+    const pr=await fetch(url,{method:"PUT",headers:H,body:JSON.stringify({message:`log ${d} (+${evs.length})`,content:b64e(body),sha})});
+    if(pr.ok){LQ=LQ.filter(e=>!evs.includes(e));saveLQ();break}
+    if(pr.status!==409&&pr.status!==422||attempt)throw new Error("GitHub said "+pr.status)}}
+  lst(lsum()+" · last sent "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}))}
+ catch(err){lst("Couldn't send: "+err.message+". Will retry.")}
+ finally{flushing=false}}
+setInterval(flushLogs,60000);addEventListener("online",flushLogs);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushLogs()});
+document.getElementById("out").addEventListener("click",e=>{const a=e.target.closest("a.btn[href^='http']");if(!a)return;const art=a.closest("article,details");const nm=art&&art.querySelector("h2,.nm");logEvt({type:"opened",stick:nm?nm.textContent.trim():a.href})});
+{const r=document.getElementById("lrepo"),t=document.getElementById("ltok"),dv=document.getElementById("ldev");r.value=LG.repo||"DenisMaz/stick-guide-logs";t.value=LG.tok?"••••••••":"";dv.value=LG.dev||"";lst(lsum());
+ document.getElementById("lsave").addEventListener("click",()=>{LG.repo=r.value.trim().replace(/^https?:\/\/github.com\//,"").replace(/\/$/,"");if(t.value&&!/^•+$/.test(t.value))LG.tok=t.value.trim();LG.dev=dv.value.trim();try{localStorage.setItem("sfg3log",JSON.stringify(LG))}catch(e){}t.value=LG.tok?"••••••••":"";lst(lsum());flushLogs()});
+ document.getElementById("ltest").addEventListener("click",()=>{if(!LG.tok||!LG.repo){lst("Save the repo and token first.");return}lst("Sending test…");LQ.push({ts:new Date().toISOString(),type:"test",dev:LG.dev||undefined});saveLQ();flushLogs()});
+ document.getElementById("loff").addEventListener("click",()=>{LG.tok="";try{localStorage.setItem("sfg3log",JSON.stringify(LG))}catch(e){}t.value="";LQ=[];saveLQ();lst("Logging off. Token removed from this phone.")})}
+flushLogs();
+
 /* ---------- views ---------- */
-const VIEWS=["find","kick","curve","models","ask"];
+const VIEWS=["find","kick","curve","models","ask","settings"];
 function show(v){view=v;VIEWS.forEach(id=>document.getElementById(id).hidden=id!==v);document.querySelectorAll(".mlist button").forEach(b=>{if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});closeMenu();if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);scrollTo(0,0)}
 const menu=document.getElementById("menu"),menub=document.getElementById("menub");
 function closeMenu(){menu.hidden=true;menub.setAttribute("aria-expanded","false")}
