@@ -205,6 +205,7 @@ nav.tabs button[aria-current=page]{background:rgba(255,255,255,.12);color:#fff}
 .proto{font-size:10px;font-weight:800;background:var(--red);color:#fff;border-radius:6px;padding:2px 6px;letter-spacing:.5px}
 select.fld{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%234F6B86' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:38px;cursor:pointer}
 .avail{margin-top:14px;border-radius:16px;background:var(--card2);overflow:hidden}.avail h4{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);padding:10px 14px 4px;margin:0}.avail a{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:46px;padding:0 14px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}.avail a .go{color:var(--blue);font-size:13px;font-weight:700;white-space:nowrap}.avail.dk{background:rgba(255,255,255,.08)}.avail.dk h4{color:#B9CBDD}.avail.dk a{color:#fff;border-color:rgba(255,255,255,.12)}.avail.dk a .go{color:#FF8A96}
+.cmpv .g{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:6px}.cmpv .rl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:12px 2px 4px}.cmpv .cell{background:var(--card2);border-radius:10px;padding:8px;font-size:13px;overflow-wrap:anywhere;line-height:1.35}.cmpv .cell.win{background:var(--greenbg);box-shadow:inset 0 0 0 1.5px var(--green)}.cmpv .nm{border-top:5px solid var(--kc);background:var(--card);border-radius:12px;padding:8px;font-size:14px;line-height:1.25;box-shadow:var(--shadow)}.cmpv .nm b{display:block}.cmpb{margin-top:8px;height:30px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);color:var(--blue);font-size:12px;font-weight:700;padding:0 10px}.cmpb[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>
 </head>
 <body>
@@ -615,6 +616,9 @@ function availHtml(m,dark){const r=RG();const st=STORES[r.c]||STORES.CA;const gl
  ${r.fsa?`<a href="https://www.google.com/maps/search/${encodeURIComponent("hockey store near "+r.fsa)}" target="_blank" rel="noopener"><span>${t("Hockey stores near {z}",{z:esc(r.fsa)})}</span><span class="go">${t("Map")} ↗</span></a>`:""}</div>`}
 Object.assign(FR,{"Available at":"Offert chez","See price":"Voir le prix","Other stores":"Autres magasins","Compare prices":"Comparer les prix","Map":"Carte"});
 
+Object.assign(FR,{"1 picked. Add 1 or 2 more sticks.":"1 choisi. Ajoutez 1 ou 2 autres bâtons.","{n} sticks picked":"{n} bâtons choisis","Comparing":"Comparé","You can compare up to 3 sticks. Remove one first.":"Vous pouvez comparer jusqu'à 3 bâtons. Retirez-en un d'abord.","Added. Pick 1 or 2 more sticks, then tap Compare at the bottom.":"Ajouté. Choisissez 1 ou 2 autres bâtons, puis touchez Comparer en bas.","usually costs the least":"coûte habituellement le moins cher","All of them come in {n}'s size and flex.":"Tous existent dans la grandeur et le flex de {n}.","Only {s} come(s) in {n}'s size and flex.":"Seulement {s} existe(nt) dans la grandeur et le flex de {n}.","None come in {n}'s size and flex.":"Aucun n'existe dans la grandeur et le flex de {n}.","Same kick ({k}), so they'll feel alike when shooting.":"Même flexion ({k}) : ils se ressembleront au tir.","kick not verified":"flexion non vérifiée","Side by side. Green means it matches {n}'s stick plan.":"Côte à côte. En vert : ce qui correspond au plan bâton de {n}.","Side by side.":"Côte à côte.","Quick take":"En bref","Usual price":"Prix habituel","Yes":"Oui","No":"Non","Model year":"Année du modèle","More specs":"Plus de détails"});
+Object.assign(FR,{"Not in":"Pas en","flex not listed":"flex non indiqué"});
+
 /* ---------- routing ---------- */
 const TABS=[["home","Home"],["find","Find"],["locker","Locker"],["wish","Wishlist"],["learn","Learn"]];
 let addMode=false;
@@ -699,7 +703,7 @@ const kickTag=m=>m.k==="unknown"?`<span class="tag">${t("Kick not verified")}</s
 const sizesTxt=m=>m.cats.map(c=>CATS[c]).join(" · ");
 const lname=x=>{const m=byKey[x.mk];return m?nmOf(m):([x.ob,x.on].filter(Boolean).join(" ")||t("Stick"))+(x.oy?` (${x.oy})`:"")};
 const lmodel=x=>byKey[x.mk]||null;
-const cmpBtn=m=>{const on=cmpSel.includes(m.id);return `<button type="button" class="btn ghost" data-cmp="${m.id}" aria-pressed="${on}">${on?t("In compare"):t("Compare")}</button>`};
+const cmpBtn=m=>{const on=cmpSel.includes(m.id);return `<button type="button" class="btn ghost" data-cmp="${m.id}" aria-pressed="${on}">${cmpLbl(on)}</button>`};
 const fxText=m=>{const f=m.fx||{};const o=["S","I","J","Y"].filter(k=>f[k]&&f[k].length).map(k=>`${CATS[k]} ${f[k].join(", ")}`);return o.length?esc(o.join(" · ")):"–"};
 function reasons(m,s){const out=[],seen=new Set();s.why.forEach(([c,x])=>{if(!seen.has(x)){seen.add(x);out.push([c,x])}});
  if(!P.kick&&!P.shot&&m.k!=="unknown"){const kc=KC.find(k=>k[0]===m.k);if(kc)out.push(["i",`${kname(m.k)} kick: ${kc[3]}`])}
@@ -713,7 +717,7 @@ function profileToB(p){const o=blank();o.strict=false;
  if(fav)o.ref=String(M.indexOf(byKey[fav.mk]));return o}
 const findFor=p=>{B=p?profileToB(p):blank();live={};shown=10;save();go("find")};
 function fitFor(m,p){if(!p||!p.wt)return null;const sz=sizeFor(p.wt,p.cut);if(!sz)return null;const fx=(m.fx&&m.fx[sz.cat])||[];if(!m.cats.includes(sz.cat))return {ok:false};const hit=fx.filter(f=>f>=sz.lo-5&&f<=sz.hi+5);return {ok:!!hit.length||!fx.length,fx:hit,cat:sz.cat}}
-function pickRow(x){const m=x.m;return `<div class="pick" role="button" tabindex="0" data-open="${m.id}">${x.s&&x.s.pct!=null?`<span class="pct">${x.s.pct}%</span>`:`<span class="pct" style="background:var(--card2);color:var(--ink)">${esc(m.pl)}</span>`}<div><b>${esc(nmOf(m))}</b><div class="tags">${kickTag(m)}<span class="tag">${esc(m.pl)}</span><span class="tag">${sizesTxt(m)}</span></div></div>${heartBtn(m)}</div>`}
+function pickRow(x){const m=x.m;return `<div class="pick" role="button" tabindex="0" data-open="${m.id}">${x.s&&x.s.pct!=null?`<span class="pct">${x.s.pct}%</span>`:`<span class="pct" style="background:var(--card2);color:var(--ink)">${esc(m.pl)}</span>`}<div><b>${esc(nmOf(m))}</b><div class="tags">${kickTag(m)}<span class="tag">${esc(m.pl)}</span><span class="tag">${sizesTxt(m)}</span></div><button type="button" class="cmpb" data-cmp="${m.id}" aria-pressed="${cmpSel.includes(m.id)}">${cmpLbl(cmpSel.includes(m.id))}</button></div>${heartBtn(m)}</div>`}
 
 /* ---------- alerts: warranty, outgrow, too stiff, growth ---------- */
 function alertsFor(p){const out=[];if(!p)return out;const sz=sizeFor(p.wt,p.cut);
@@ -774,7 +778,7 @@ function outHtml(){P=merge(B,live);
  <div class="tags">${kickTag(m)}<span class="tag">${sizesTxt(m)}</span>${fit?`<span class="tag ${fit.ok?"g":"r"}">${fit.ok?t("Fits {n}",{n:esc(pname(p))}):t("Not in {n}'s size and flex",{n:esc(pname(p))})}</span>`:""}</div>
  ${stickSvg(m.k,{anim:true,ink:"#fff",bg:"#0E2A47"})}
  <ul>${reasons(m,top.s).map(([c,x])=>`<li class="${c==="n"?"n":""}">${c==="y"?"✓":c==="n"?"✗":"·"} ${esc(x)}</li>`).join("")}</ul>
- ${availHtml(m,true)}<div class="row" style="margin-top:12px"><button class="btn" type="button" data-open="${m.id}">${t("Details")}</button><button class="btn" type="button" data-cmp="${m.id}" aria-pressed="${cmpSel.includes(m.id)}">${cmpSel.includes(m.id)?t("In compare"):t("Compare")}</button></div></article>
+ ${availHtml(m,true)}<div class="row" style="margin-top:12px"><button class="btn" type="button" data-open="${m.id}">${t("Details")}</button><button class="btn" type="button" data-cmp="${m.id}" aria-pressed="${cmpSel.includes(m.id)}">${cmpLbl(cmpSel.includes(m.id))}</button></div></article>
  ${L.length>1?`<div class="rhead"><h2>${t("Also great")}</h2>${r.exact.length&&r.exact.length<r.all.length?`<button class="link" type="button" id="tog">${B.strict!==false?t("Show close matches"):t("Exact matches only")}</button>`:""}</div>${L.slice(1,shown).map(pickRow).join("")}${L.length>shown?`<button class="btn ghost more" type="button" id="more">${t("Show more")}</button>`:""}`:""}`}
 const RM={ref:p=>p.ref=null,flex:p=>p.flex=null,brand:p=>p.brand=[],bud:p=>p.bud=null,cc:p=>{p.cc="";p.cn=""},kick:p=>{p.kick=null;p.kfrom=null},cat:p=>p.cat=null,wt:p=>{p.wt="";p.cut=null},cut:p=>p.cut=null,shot:p=>p.shot=null,pos:p=>p.pos=null,lvl:p=>p.lvl=null,age:p=>p.age=null};
 const redrawOut=()=>{const o=$("out");if(o)o.innerHTML=outHtml()};
@@ -793,10 +797,31 @@ function openDetail(m){const p=curP();const fit=fitFor(m,p);const kp=KP[m.k];
  ${availHtml(m)}<div class="row" style="margin-top:12px">${cmpBtn(m)}</div>
  <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-wish="${esc(mkey(m))}" aria-pressed="${inWish(m)}">${inWish(m)?"♥ "+t("Saved"):"♡ "+t("Save")}</button><button class="btn ghost" type="button" data-add="${esc(mkey(m))}">${t("I have this stick")}</button></div>
  <p class="mut sm" style="margin-top:12px">${t("Price bands are typical retail, not a live price. Check stock and price on each store's site.")}</p>`)}
-function renderCmpBar(){const b=$("cbar");b.hidden=!cmpSel.length||!S.ob||addMode;$("ccount").textContent=`${cmpSel.length}/3 ${t("to compare")}`;$("cgo").textContent=t("Compare");$("cclr").textContent=t("Clear");$("cgo").disabled=cmpSel.length<2}
-function toggleCmp(id){const i=cmpSel.indexOf(id);if(i>=0)cmpSel.splice(i,1);else{if(cmpSel.length>=3){toast(t("Compare up to 3 sticks."));return}cmpSel.push(id)}document.querySelectorAll(`[data-cmp="${id}"]`).forEach(b=>{const on=cmpSel.includes(id);b.setAttribute("aria-pressed",on);b.textContent=on?t("In compare"):t("Compare")});renderCmpBar()}
-function openCompare(){const ms=cmpSel.map(i=>byId[i]).filter(Boolean);const row=(l,f)=>`<tr><td>${l}</td>${ms.map(m=>`<td>${f(m)}</td>`).join("")}</tr>`;
- openSheet(t("Compare"),`<div class="cmp"><table><tr><th></th>${ms.map(m=>`<th>${esc(nmOf(m))}</th>`).join("")}</tr>${row(t("Price"),m=>esc(m.pl)+"<br><span class='mut sm'>"+esc(ptx(m))+"</span>")}${row(t("Kick"),m=>kickTag(m))}${row(t("Sizes"),sizesTxt)}${row(t("Flex by size"),fxText)}${row(t("Curves available"),m=>esc((m.cv||[]).join(", ")||"–"))}${row(t("Shaft"),m=>esc(m.shaft))}${row(t("Blade"),m=>esc(m.blade))}${row(t("Status"),m=>esc(m.st))}</table></div>`)}
+function renderCmpBar(){const b=$("cbar");b.hidden=!cmpSel.length||!S.ob||addMode;const n=cmpSel.length;$("ccount").textContent=n<2?t("1 picked. Add 1 or 2 more sticks."):t("{n} sticks picked",{n});$("cgo").textContent=t("Compare")+(n>=2?" →":"");$("cclr").textContent=t("Clear");$("cgo").disabled=n<2}
+const cmpLbl=on=>on?"✓ "+t("Comparing"):"+ "+t("Compare");
+function toggleCmp(id){const i=cmpSel.indexOf(id);if(i>=0)cmpSel.splice(i,1);else{if(cmpSel.length>=3){toast(t("You can compare up to 3 sticks. Remove one first."));return}cmpSel.push(id);if(cmpSel.length===1)toast(t("Added. Pick 1 or 2 more sticks, then tap Compare at the bottom."))}document.querySelectorAll(`[data-cmp="${id}"]`).forEach(b=>{const on=cmpSel.includes(id);b.setAttribute("aria-pressed",on);b.textContent=cmpLbl(on)});renderCmpBar()}
+function openCompare(){const ms=cmpSel.map(i=>byId[i]).filter(Boolean);if(ms.length<2)return;const p=curP();const pl=p?planOf(p):{};const n=ms.length;
+ const fits=ms.map(m=>fitFor(m,p));const cheap=ms.reduce((a,m)=>(m.pn||9999)<(a.pn||9999)?m:a);
+ const cvOK=m=>pl.cv&&(m.cv||[]).some(c=>{const g=CEQ.find(g=>g.includes(pl.cv));return g?g.includes(c):c===pl.cv});
+ const kickWin=m=>pl.kick?m.k===pl.kick:(p&&p.shot&&SHOTFIT[p.shot]?SHOTFIT[p.shot].includes(m.k):false);
+ const take=[];take.push(`💲 <b>${esc(nmOf(cheap))}</b> ${t("usually costs the least")}.`);
+ if(p&&p.wt){const ok=ms.filter((m,i)=>fits[i]&&fits[i].ok);take.push(ok.length===n?`✓ ${t("All of them come in {n}'s size and flex.",{n:esc(pname(p))})}`:ok.length?`✓ ${t("Only {s} come(s) in {n}'s size and flex.",{s:ok.map(m=>"<b>"+esc(nmOf(m))+"</b>").join(", "),n:esc(pname(p))})}`:`✗ ${t("None come in {n}'s size and flex.",{n:esc(pname(p))})}`)}
+ const ks=[...new Set(ms.map(m=>m.k))];take.push(ks.length===1?`〰 ${t("Same kick ({k}), so they'll feel alike when shooting.",{k:esc(kname(ks[0]))})}`:`〰 ${ms.map(m=>`<b>${esc(nmOf(m))}</b>: ${esc((KC.find(k=>k[0]===m.k)||[,,,t("kick not verified")])[3])}`).join(" ")}`);
+ const cell=(m,html,win)=>`<div class="cell${win?" win":""}">${html}</div>`;
+ const row=(label,f,w)=>`<div class="rl">${label}</div><div class="g">${ms.map(m=>cell(m,f(m),w&&w(m))).join("")}</div>`;
+ const fc=pl.cat||(p&&sizeFor(p.wt,p.cut)?.cat);const fxFor=m=>{const c=fc;if(!c)return fxText(m);if(!m.cats.includes(c))return `${t("Not in")} ${CATS[c]}`;return m.fx&&m.fx[c]&&m.fx[c].length?`${CATS[c]} ${m.fx[c].join(", ")}`:`${CATS[c]}: ${t("flex not listed")}`};const fxWin=m=>pl.fx&&fc&&m.fx&&(m.fx[fc]||[]).some(f=>Math.abs(f-pl.fx)<=5);
+ openSheet(t("Compare"),`<div class="cmpv" style="--n:${n}"><p class="mut sm" style="margin:0 0 10px">${p?t("Side by side. Green means it matches {n}'s stick plan.",{n:esc(pname(p))}):t("Side by side.")}</p>
+ <div class="g">${ms.map(m=>`<div class="nm" style="--kc:${KCOL[m.k]||"var(--line)"}"><b>${esc(nmOf(m))}</b><button type="button" class="link" data-cmp="${m.id}" aria-pressed="true" style="font-size:12px;padding:2px 0">${t("Remove")}</button></div>`).join("")}</div>
+ <div class="card flat" style="background:var(--bluebg);margin:12px 0 4px;padding:12px 14px"><b style="font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--blue)">${t("Quick take")}</b><ul style="list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px;font-size:14px">${take.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ ${row(t("Usual price"),m=>esc(m.pl)+"<br><span class='mut'>"+esc(ptx(m).replace(/^[^·]*·\s*/,""))+"</span>",m=>m===cheap)}
+ ${row(t("Kick"),m=>kickTag(m),m=>kickWin(m))}
+ ${p&&p.wt?row(t("Fits {n}",{n:esc(pname(p))}),(m)=>{const f=fits[ms.indexOf(m)];return f&&f.ok?"✓ "+t("Yes"):"✗ "+t("No")},m=>{const f=fits[ms.indexOf(m)];return f&&f.ok}):""}
+ ${row(t("Flex"),fxFor,fxWin)}
+ ${row(t("Curves"),m=>esc((m.cv||[]).join(", ")||"–"),m=>cvOK(m))}
+ ${row(t("Sizes"),sizesTxt)}
+ ${row(t("Model year"),m=>esc(m.st))}
+ <details style="margin-top:12px"><summary class="mut sm">${t("More specs")}</summary>${row(t("Shaft"),m=>esc(m.shaft))}${row(t("Blade"),m=>esc(m.blade))}</details>
+ <div class="g" style="margin-top:14px">${ms.map(m=>`<button class="btn ghost" type="button" data-open="${m.id}" style="min-height:44px;font-size:14px">${t("Details")}</button>`).join("")}</div></div>`)}
 
 /* ---------- locker ---------- */
 function lockerView(){const p=curP();if(!p)return noPlayer();const L=pLocker(p).slice().sort((a,b)=>(a.st==="cur"?0:a.st==="bak"?1:2)-(b.st==="cur"?0:b.st==="bak"?1:2)||String(b.d||"").localeCompare(String(a.d||"")));const ss=seasonStats(p);
@@ -945,8 +970,8 @@ document.addEventListener("click",e=>{if((!S.ob||addMode)&&!e.target.closest("#o
  if(q("#shx")||T===$("ov")){closeSheet();return}
  if(b=q("[data-reset]")){const p=curP();if(p){p.plan=sugPlan(p.wt,p.cut,p.shot,p.cv);saveS();render()}return}
  if(b=q("[data-wish]")){e.stopPropagation();toggleWish(b.dataset.wish);return}
- if(b=q("[data-cmp]")){toggleCmp(b.dataset.cmp);return}
- if(q("#cclr")){cmpSel=[];document.querySelectorAll("[data-cmp]").forEach(x=>{x.setAttribute("aria-pressed","false");x.textContent=t("Compare")});renderCmpBar();return}
+ if(b=q("[data-cmp]")){const inSheet=!!b.closest(".cmpv");toggleCmp(b.dataset.cmp);if(inSheet){if(cmpSel.length>=2)openCompare();else closeSheet()}return}
+ if(q("#cclr")){cmpSel=[];document.querySelectorAll("[data-cmp]").forEach(x=>{x.setAttribute("aria-pressed","false");x.textContent=cmpLbl(false)});renderCmpBar();return}
  if(q("#cgo")){openCompare();return}
  if(b=q("[data-sw]")){S.active=b.dataset.sw;saveS();closeSheet();render();return}
  if(q("#addp")){startAdd();return}
