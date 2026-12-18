@@ -19,7 +19,7 @@ function profileToB(p){const o=blank();o.strict=false;
  if(fav)o.ref=String(M.indexOf(byKey[fav.mk]));return o}
 const findFor=p=>{B=p?profileToB(p):blank();live={};shown=10;save();go("find")};
 function fitFor(m,p){if(!p||!p.wt)return null;const sz=sizeFor(p.wt,p.cut);if(!sz)return null;const fx=(m.fx&&m.fx[sz.cat])||[];if(!m.cats.includes(sz.cat))return {ok:false};const hit=fx.filter(f=>f>=sz.lo-5&&f<=sz.hi+5);return {ok:!!hit.length||!fx.length,fx:hit,cat:sz.cat}}
-function pickRow(x){const m=x.m;return `<div class="pick" role="button" tabindex="0" data-open="${m.id}">${x.s&&x.s.pct!=null?`<span class="pct">${x.s.pct}%</span>`:`<span class="pct" style="background:var(--card2);color:var(--ink)">${esc(m.pl)}</span>`}<div><b>${esc(nmOf(m))}</b><div class="tags">${kickTag(m)}<span class="tag">${esc(m.pl)}</span><span class="tag">${sizesTxt(m)}</span></div><button type="button" class="cmpb" data-cmp="${m.id}" aria-pressed="${cmpSel.includes(m.id)}">${cmpLbl(cmpSel.includes(m.id))}</button></div>${heartBtn(m)}</div>`}
+function pickRow(x){const m=x.m;return `<div class="pick" role="button" tabindex="0" data-open="${m.id}">${x.s&&x.s.pct!=null?`<span class="pct">${x.s.pct}%</span>`:`<span class="pct" style="background:var(--card2);color:var(--ink)">${esc(m.pl)}</span>`}<div><b>${esc(nmOf(m))}</b><div class="tags">${kickTag(m)}<span class="tag">${esc(m.pl)}</span><span class="tag">${sizesTxt(m)}</span></div></div>${heartBtn(m)}</div>`}
 
 /* ---------- alerts: warranty, outgrow, too stiff, growth ---------- */
 function alertsFor(p){const out=[];if(!p)return out;const sz=sizeFor(p.wt,p.cut);
@@ -50,6 +50,7 @@ function homeView(){const p=curP();
  <div class="stats"><div><b>${+st.gp||0}</b>${t("Games")}</div><div><b>${+st.g||0}</b>${t("Goals")}</div><div><b>${+st.a||0}</b>${t("Assists")}</div><div class="pts"><b>${pts}</b>${t("Points")}</div></div></div>
  ${al.map(alertHtml).join("")}
  <button class="cta" type="button" id="findnext">${ic("find")} ${t("Find my next stick")}</button>
+ <button class="btn ghost full" type="button" data-go="compare" style="margin-top:8px">⇄ ${t("Compare sticks")}</button>
  <div class="sec"><h2>${t("In the bag")}</h2><button type="button" data-add="1">+ ${t("Add a stick")}</button></div>
  ${bag.length?bag.map(bagItem).join(""):`<div class="empty"><b>${t("No sticks yet")}</b>${t("Add the stick {n} uses now to track its warranty and how long it lasts.",{n:esc(pname(p))})}<div style="margin-top:12px"><button class="btn pri" type="button" data-add="1">${t("Add {n}'s stick",{n:esc(pname(p))})}</button></div></div>`}
  <div class="sec"><h2>${t("Picks for {n}",{n:esc(pname(p))})}</h2><button type="button" id="findnext2">${t("See all")}</button></div>${picks}
@@ -66,7 +67,7 @@ const learnTiles=()=>`<div class="sec"><h2>${t("Learn the basics")}</h2><button 
 function findView(){P=merge(B,live);const p=curP();const cs=chipList(B);const cur=p&&pLocker(p).find(x=>x.st==="cur"&&byKey[x.mk]);
  const sug=[];if(p)sug.push(["prof",t("Use {n}'s profile",{n:esc(pname(p))})]);if(cur)sug.push(["cur",t("Like my current stick")]);
  sug.push(["q:under $200",t("Under $200")],["q:older model on sale",t("Best deal")],["q:quick release",t("Quick release")],["q:heavy shot one timers",t("Heavy shot")],["q:low kick",t("Low kick")],["q:mid kick",t("Mid kick")]);
- return `<div class="wrap" style="padding-top:8px"><h1 style="font-size:26px;margin:6px 2px 12px">${t("Find a stick")}</h1>
+ return `<div class="wrap" style="padding-top:8px"><div class="sec" style="margin:6px 2px 12px"><h1 style="font-size:26px">${t("Find a stick")}</h1><button type="button" data-go="compare">⇄ ${t("Compare sticks")}</button></div>
  <form class="search" id="qf" role="search"><input id="q" enterkeyhint="search" autocomplete="off" aria-label="${t("Type or say what you're looking for")}" placeholder="${t("e.g. 12 yrs, 90 lb, quick shot, under $200")}"><button class="ib" type="button" id="mic" aria-label="${t("Speak")}">${ic("mic")}</button><button class="ib go" type="submit" id="qgo" aria-label="${t("Search")}">${ic("send")}</button></form>
  <div class="sugs">${sug.map(([k,l])=>`<button class="sug" type="button" data-sug="${esc(k)}">${l}</button>`).join("")}</div>
  ${cs.length?`<div class="chips">${cs.map(([k,l])=>[k,k==="bud"?budTxt(B.bud):l]).map(([k,l])=>`<button class="chip" type="button" data-rm="${k}" aria-label="Remove ${esc(l)}">${esc(l)} ${ic("x",14,2.6)}</button>`).join("")}<button class="chip live" type="button" id="clr">${t("Clear all")}</button></div>`:""}
@@ -80,7 +81,7 @@ function outHtml(){P=merge(B,live);
  <div class="tags">${kickTag(m)}<span class="tag">${sizesTxt(m)}</span>${fit?`<span class="tag ${fit.ok?"g":"r"}">${fit.ok?t("Fits {n}",{n:esc(pname(p))}):t("Not in {n}'s size and flex",{n:esc(pname(p))})}</span>`:""}</div>
  ${stickSvg(m.k,{anim:true,ink:"#fff",bg:"#0E2A47"})}
  <ul>${reasons(m,top.s).map(([c,x])=>`<li class="${c==="n"?"n":""}">${c==="y"?"✓":c==="n"?"✗":"·"} ${esc(x)}</li>`).join("")}</ul>
- ${availHtml(m,true)}<div class="row" style="margin-top:12px"><button class="btn" type="button" data-open="${m.id}">${t("Details")}</button><button class="btn" type="button" data-cmp="${m.id}" aria-pressed="${cmpSel.includes(m.id)}">${cmpLbl(cmpSel.includes(m.id))}</button></div></article>
+ ${availHtml(m,true)}<div class="row" style="margin-top:12px"><button class="btn" type="button" data-open="${m.id}">${t("Details")}</button></div></article>
  ${L.length>1?`<div class="rhead"><h2>${t("Also great")}</h2>${r.exact.length&&r.exact.length<r.all.length?`<button class="link" type="button" id="tog">${B.strict!==false?t("Show close matches"):t("Exact matches only")}</button>`:""}</div>${L.slice(1,shown).map(pickRow).join("")}${L.length>shown?`<button class="btn ghost more" type="button" id="more">${t("Show more")}</button>`:""}`:""}`}
 const RM={ref:p=>p.ref=null,flex:p=>p.flex=null,brand:p=>p.brand=[],bud:p=>p.bud=null,cc:p=>{p.cc="";p.cn=""},kick:p=>{p.kick=null;p.kfrom=null},cat:p=>p.cat=null,wt:p=>{p.wt="";p.cut=null},cut:p=>p.cut=null,shot:p=>p.shot=null,pos:p=>p.pos=null,lvl:p=>p.lvl=null,age:p=>p.age=null};
 const redrawOut=()=>{const o=$("out");if(o)o.innerHTML=outHtml()};
@@ -96,13 +97,13 @@ function openDetail(m){const p=curP();const fit=fitFor(m,p);const kp=KP[m.k];
  <div class="kv"><div><b>${esc(m.pl)}</b>${t("Price")}</div><div><b style="font-size:15px">${m.k==="unknown"?"?":esc(kname(m.k))}</b>${t("Kick")}</div><div><b style="font-size:15px">${sizesTxt(m)}</b>${t("Sizes")}</div></div>
  ${fit?`<div class="alert ${fit.ok?"green":"red"}" style="margin-top:12px">${ic(fit.ok?"shield":"warn")}<div><b>${fit.ok?t("Fits {n}",{n:esc(pname(p))}):t("Not in {n}'s size and flex",{n:esc(pname(p))})}</b>${fit.ok&&fit.fx&&fit.fx.length?`${catName(fit.cat)} ${fit.fx.join(" / ")} flex`:""}</div></div>`:""}
  <dl><dt>${t("Usually")}</dt><dd>${esc(ptx(m))}</dd><dt>${t("Flex by size")}</dt><dd>${fxText(m)}</dd><dt>${t("Curves available")}</dt><dd>${m.cv&&m.cv.length?esc(m.cv.join(", ")):"–"}</dd><dt>${t("Kick")}</dt><dd>${esc(m.kick)}</dd><dt>${t("Shaft")}</dt><dd>${esc(m.shaft)}</dd><dt>${t("Blade")}</dt><dd>${esc(m.blade)}</dd><dt>${t("Notes")}</dt><dd>${esc(m.other)}</dd><dt>${t("Status")}</dt><dd>${esc(m.st)}</dd></dl>
- ${availHtml(m)}<div class="row" style="margin-top:12px">${cmpBtn(m)}</div>
+ ${availHtml(m)}
  <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-wish="${esc(mkey(m))}" aria-pressed="${inWish(m)}">${inWish(m)?"♥ "+t("Saved"):"♡ "+t("Save")}</button><button class="btn ghost" type="button" data-add="${esc(mkey(m))}">${t("I have this stick")}</button></div>
  <p class="mut sm" style="margin-top:12px">${t("Price bands are typical retail, not a live price. Check stock and price on each store's site.")}</p>`)}
-function renderCmpBar(){const b=$("cbar");b.hidden=!cmpSel.length||!S.ob||addMode;const n=cmpSel.length;$("ccount").textContent=n<2?t("1 picked. Add 1 or 2 more sticks."):t("{n} sticks picked",{n});$("cgo").textContent=t("Compare")+(n>=2?" →":"");$("cclr").textContent=t("Clear");$("cgo").disabled=n<2}
+function renderCmpBar(){$("cbar").hidden=true}
 const cmpLbl=on=>on?"✓ "+t("Comparing"):"+ "+t("Compare");
-function toggleCmp(id){const i=cmpSel.indexOf(id);if(i>=0)cmpSel.splice(i,1);else{if(cmpSel.length>=3){toast(t("You can compare up to 3 sticks. Remove one first."));return}cmpSel.push(id);if(cmpSel.length===1)toast(t("Added. Pick 1 or 2 more sticks, then tap Compare at the bottom."))}document.querySelectorAll(`[data-cmp="${id}"]`).forEach(b=>{const on=cmpSel.includes(id);b.setAttribute("aria-pressed",on);b.textContent=cmpLbl(on)});renderCmpBar()}
-function openCompare(){const ms=cmpSel.map(i=>byId[i]).filter(Boolean);if(ms.length<2)return;const p=curP();const pl=p?planOf(p):{};const n=ms.length;
+
+function cmpBody(ms){const p=curP();const pl=p?planOf(p):{};const n=ms.length;
  const fits=ms.map(m=>fitFor(m,p));const cheap=ms.reduce((a,m)=>(m.pn||9999)<(a.pn||9999)?m:a);
  const cvOK=m=>pl.cv&&(m.cv||[]).some(c=>{const g=CEQ.find(g=>g.includes(pl.cv));return g?g.includes(c):c===pl.cv});
  const kickWin=m=>pl.kick?m.k===pl.kick:(p&&p.shot&&SHOTFIT[p.shot]?SHOTFIT[p.shot].includes(m.k):false);
@@ -112,8 +113,8 @@ function openCompare(){const ms=cmpSel.map(i=>byId[i]).filter(Boolean);if(ms.len
  const cell=(m,html,win)=>`<div class="cell${win?" win":""}">${html}</div>`;
  const row=(label,f,w)=>`<div class="rl">${label}</div><div class="g">${ms.map(m=>cell(m,f(m),w&&w(m))).join("")}</div>`;
  const fc=pl.cat||(p&&sizeFor(p.wt,p.cut)?.cat);const fxFor=m=>{const c=fc;if(!c)return fxText(m);if(!m.cats.includes(c))return `${t("Not in")} ${CATS[c]}`;return m.fx&&m.fx[c]&&m.fx[c].length?`${CATS[c]} ${m.fx[c].join(", ")}`:`${CATS[c]}: ${t("flex not listed")}`};const fxWin=m=>pl.fx&&fc&&m.fx&&(m.fx[fc]||[]).some(f=>Math.abs(f-pl.fx)<=5);
- openSheet(t("Compare"),`<div class="cmpv" style="--n:${n}"><p class="mut sm" style="margin:0 0 10px">${p?t("Side by side. Green means it matches {n}'s stick plan.",{n:esc(pname(p))}):t("Side by side.")}</p>
- <div class="g">${ms.map(m=>`<div class="nm" style="--kc:${KCOL[m.k]||"var(--line)"}"><b>${esc(nmOf(m))}</b><button type="button" class="link" data-cmp="${m.id}" aria-pressed="true" style="font-size:12px;padding:2px 0">${t("Remove")}</button></div>`).join("")}</div>
+ return `<div class="cmpv" style="--n:${n}"><p class="mut sm" style="margin:0 0 10px">${p?t("Side by side. Green means it matches {n}'s stick plan.",{n:esc(pname(p))}):t("Side by side.")}</p>
+ <div class="g">${ms.map(m=>`<div class="nm" style="--kc:${KCOL[m.k]||"var(--line)"}"><b>${esc(nmOf(m))}</b><button type="button" class="link" data-crm="${m.id}" style="font-size:12px;padding:2px 0">${t("Remove")}</button></div>`).join("")}</div>
  <div class="card flat" style="background:var(--bluebg);margin:12px 0 4px;padding:12px 14px"><b style="font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--blue)">${t("Quick take")}</b><ul style="list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px;font-size:14px">${take.map(x=>`<li>${x}</li>`).join("")}</ul></div>
  ${row(t("Usual price"),m=>esc(m.pl)+"<br><span class='mut'>"+esc(ptx(m).replace(/^[^·]*·\s*/,""))+"</span>",m=>m===cheap)}
  ${row(t("Kick"),m=>kickTag(m),m=>kickWin(m))}
@@ -123,7 +124,7 @@ function openCompare(){const ms=cmpSel.map(i=>byId[i]).filter(Boolean);if(ms.len
  ${row(t("Sizes"),sizesTxt)}
  ${row(t("Model year"),m=>esc(m.st))}
  <details style="margin-top:12px"><summary class="mut sm">${t("More specs")}</summary>${row(t("Shaft"),m=>esc(m.shaft))}${row(t("Blade"),m=>esc(m.blade))}</details>
- <div class="g" style="margin-top:14px">${ms.map(m=>`<button class="btn ghost" type="button" data-open="${m.id}" style="min-height:44px;font-size:14px">${t("Details")}</button>`).join("")}</div></div>`)}
+ <div class="g" style="margin-top:14px">${ms.map(m=>`<button class="btn ghost" type="button" data-open="${m.id}" style="min-height:44px;font-size:14px">${t("Details")}</button>`).join("")}</div></div>`}
 
 /* ---------- locker ---------- */
 function lockerView(){const p=curP();if(!p)return noPlayer();const L=pLocker(p).slice().sort((a,b)=>(a.st==="cur"?0:a.st==="bak"?1:2)-(b.st==="cur"?0:b.st==="bak"?1:2)||String(b.d||"").localeCompare(String(a.d||"")));const ss=seasonStats(p);
@@ -182,11 +183,11 @@ const noPlayer=()=>`<div class="wrap" style="padding-top:20px"><div class="empty
 
 /* ---------- wishlist ---------- */
 function wishView(){const p=curP();if(!p)return noPlayer();const W=S.wish.filter(w=>w.pid===p.id&&byKey[w.mk]);
- return `<div class="wrap" style="padding-top:8px"><h1 style="font-size:26px;margin:6px 2px 4px">${t("Wishlist")}</h1><p class="mut" style="margin:0 2px 14px">${t("Sticks {n} wants to try or buy.",{n:esc(pname(p))})}</p>
+ return `<div class="wrap" style="padding-top:8px"><h1 style="font-size:26px;margin:6px 2px 4px">${t("Wishlist")}</h1><p class="mut" style="margin:0 2px 14px">${t("Sticks {n} wants to try or buy.",{n:esc(pname(p))})}</p>${W.length>=2?`<button class="btn ghost full" type="button" id="cwish" style="margin-bottom:12px">⇄ ${t("Compare saved sticks")}</button>`:""}
  ${W.length?W.map(w=>{const m=byKey[w.mk];return `<div class="card"><div class="item"><div><b>${esc(nmOf(m))}</b><div class="tags">${kickTag(m)}<span class="tag">${esc(m.pl)}</span><span class="tag">${sizesTxt(m)}</span></div></div>${heartBtn(m)}</div>
   <div class="g2" style="align-items:end"><label class="f">${t("Target price")}<input class="fld" data-tp="${esc(w.mk)}" inputmode="numeric" value="${esc(w.tp||"")}" placeholder="$"></label><p class="mut sm" style="margin:0 0 12px">${esc(ptx(m))}</p></div>
   ${availHtml(m)}<div class="row" style="margin-top:10px"><button class="btn ghost" type="button" data-open="${m.id}">${t("Details")}</button></div>
-  <div class="row" style="margin-top:8px">${cmpBtn(m)}<button class="btn ghost" type="button" data-tried="${esc(w.mk)}">${t("Tried it")} → ${t("Locker")}</button></div></div>`}).join("")
+  <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-tried="${esc(w.mk)}">${t("Tried it")} → ${t("Locker")}</button></div></div>`}).join("")
   
   :`<div class="empty"><b>${t("Saved sticks")}</b>${t("Tap ♡ on any stick to save it here.")}<div style="margin-top:12px"><button class="btn pri" type="button" id="findnext">${t("Find my next stick")}</button></div></div>`}</div>`}
 function toggleWish(mk){const p=curP();if(!p){toast(t("Add a player first."));return}const i=S.wish.findIndex(w=>w.pid===p.id&&w.mk===mk);if(i>=0)S.wish.splice(i,1);else{S.wish.unshift({id:uid(),pid:p.id,mk,d:today()});toast(t("Saved to {n}'s wishlist.",{n:pname(p)}))}saveS();
@@ -272,9 +273,9 @@ document.addEventListener("click",e=>{if((!S.ob||addMode)&&!e.target.closest("#o
  if(q("#shx")||T===$("ov")){closeSheet();return}
  if(b=q("[data-reset]")){const p=curP();if(p){p.plan=sugPlan(p.wt,p.cut,p.shot,p.cv);saveS();render()}return}
  if(b=q("[data-wish]")){e.stopPropagation();toggleWish(b.dataset.wish);return}
- if(b=q("[data-cmp]")){const inSheet=!!b.closest(".cmpv");toggleCmp(b.dataset.cmp);if(inSheet){if(cmpSel.length>=2)openCompare();else closeSheet()}return}
+ if(b=q("[data-crm]")){cmpSel=cmpSel.filter(x=>x!==b.dataset.crm);render();return}
+ if(q("#cwish")){const p=curP();cmpSel=S.wish.filter(w=>w.pid===p.id&&byKey[w.mk]).slice(0,3).map(w=>byKey[w.mk].id);go("compare");return}
  if(q("#cclr")){cmpSel=[];document.querySelectorAll("[data-cmp]").forEach(x=>{x.setAttribute("aria-pressed","false");x.textContent=cmpLbl(false)});renderCmpBar();return}
- if(q("#cgo")){openCompare();return}
  if(b=q("[data-sw]")){S.active=b.dataset.sw;saveS();closeSheet();render();return}
  if(q("#addp")){startAdd();return}
  if(b=q("[data-add]")){closeSheet();const v=b.dataset.add;openStickForm(null,v!=="1"?{mk:v,size:"",cv:""}:null);return}
@@ -335,3 +336,17 @@ $("shx").addEventListener("click",closeSheet);
 if(S.players.length)S.ob=true;
 {const h=location.hash.slice(1);route=ROUTES.includes(h)?h:"home"}
 render();
+
+/* ---------- compare: its own screen ---------- */
+function cmpOptions(sel){const p=curP();const grp=[];const used=new Set();
+ const opt=m=>`<option value="${m.id}" ${m.id===sel?"selected":""}>${esc(nmOf(m))}</option>`;
+ if(p){const bag=pLocker(p).map(x=>byKey[x.mk]).filter(Boolean);const wl=S.wish.filter(w=>w.pid===p.id).map(w=>byKey[w.mk]).filter(Boolean);
+  if(bag.length)grp.push(`<optgroup label="${t("{n}'s sticks",{n:esc(pname(p))})}">${[...new Set(bag)].map(opt).join("")}</optgroup>`);
+  if(wl.length)grp.push(`<optgroup label="${t("Wishlist")}">${wl.map(opt).join("")}</optgroup>`)}
+ BR.forEach(([,b])=>grp.push(`<optgroup label="${b}">${M.filter(m=>m.b===b).sort((a,c)=>nmOf(a).localeCompare(nmOf(c))).map(opt).join("")}</optgroup>`));
+ return `<option value="">${t("Choose a stick")}</option>`+grp.join("")}
+function compareView(){cmpSel=cmpSel.filter(i=>byId[i]).slice(0,3);const ms=cmpSel.map(i=>byId[i]);
+ const slots=[0,1,2].map(i=>`<label class="f">${i<2?t("Stick {n}",{n:i+1}):t("Stick 3 (optional)")}<select class="fld" data-cslot="${i}">${cmpOptions(cmpSel[i]||"")}</select></label>`).join("");
+ return `<div class="wrap" style="padding-top:8px"><h1 style="font-size:26px;margin:6px 2px 4px">${t("Compare sticks")}</h1><p class="mut" style="margin:0 2px 12px">${t("Pick 2 or 3 sticks to see them side by side.")}</p>
+ <div class="card">${slots}</div>${ms.length>=2?cmpBody(ms):`<div class="empty"><b>${t("Pick at least 2 sticks")}</b>${t("Tip: the list starts with the player's own sticks and wishlist.")}</div>`}</div>`}
+function bindCompare(){document.querySelectorAll("[data-cslot]").forEach(el=>el.onchange=()=>{const i=+el.dataset.cslot;const v=el.value;const a=[0,1,2].map(j=>j===i?v:(cmpSel[j]||""));cmpSel=a.filter(Boolean).filter((x,k,arr)=>arr.indexOf(x)===k);render()})}
