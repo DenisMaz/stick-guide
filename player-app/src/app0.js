@@ -1,0 +1,69 @@
+/* ---------- dropdowns and the editable stick plan ---------- */
+const CY=new Date().getFullYear();
+const YEARO=Array.from({length:CY-4-1950+1},(_,i)=>{const y=CY-4-i;return [String(y),String(y)]});
+const WTO=Array.from({length:53},(_,i)=>{const w=40+i*5;return [String(w),`${w} lb`]});
+const HTO=Array.from({length:45},(_,i)=>{const h=36+i;const s=`${Math.floor(h/12)}'${h%12}"`;return [s,`${s} (${Math.round(h*2.54)} cm)`]});
+const FLEXO=[20,25,30,35,40,45,50,55,60,65,70,75,77,80,82,85,87,90,95,100,102,105,110].map(f=>[String(f),String(f)]);
+const CUTO=[0,1,2,3,4,5,6].map(c=>[String(c),c?`${c}"`:t("Not cut")]);
+const WDO=[30,45,60,90,180,365].map(d=>[String(d),`${d} ${t("days")}`]);
+const CURVG=[["Bauer",["P92","P28","P88","P90TM","P02","P14","P31"]],["CCM",["P29","P28","P88","P40","P90TM","P46"]],["Warrior",["W03","W28","W88","W90TM","W02","W14","W71"]],["TRUE",["T92","T28","T88","T90T","HCS","T27"]],["Sherwood",["PP92","PP28","PP88","PP90MX","PP14"]]];
+function selH(id,opts,val,ph){val=val==null?"":String(val);let has=!val;const o=a=>a.map(([v,l])=>{const on=v===val&&!has;if(on)has=true;return `<option value="${esc(v)}" ${on?"selected":""}>${esc(l)}</option>`}).join("");
+ const body=o(opts);return `<select class="fld" id="${id}"><option value="">${esc(ph||t("Choose"))}</option>${!has?`<option value="${esc(val)}" selected>${esc(val)}</option>`:""}${body}</select>`}
+function curveSel(id,val){val=(val||"").toUpperCase();let done=!val;const g=CURVG.map(([b,cs])=>`<optgroup label="${b}">${cs.map(c=>{const on=!done&&c===val;if(on)done=true;return `<option value="${c}" ${on?"selected":""}>${c}</option>`}).join("")}</optgroup>`).join("");
+ return `<select class="fld" id="${id}"><option value="">${t("Not sure")}</option>${!done?`<option value="${esc(val)}" selected>${esc(val)}</option>`:""}${g}</select>`}
+function sugPlan(wt,cut,shot,cv){const sz=sizeFor(wt,cut);let fx="";if(sz){const opts=((sz.lo+sz.hi)/2);fx=String(FLEXO.map(x=>+x[0]).reduce((a,b)=>Math.abs(b-opts)<Math.abs(a-opts)?b:a))}
+ return {cat:sz?sz.cat:"",fx,cv:(cv||"P92").toUpperCase(),kick:shot&&SHOTFIT[shot]?SHOTFIT[shot][0]:""}}
+const planOf=p=>p.plan&&p.plan.cat!==undefined?p.plan:sugPlan(p.wt,p.cut,p.shot,p.cv);
+const samePlan=(a,b)=>a&&b&&a.cat===b.cat&&String(a.fx)===String(b.fx)&&(a.cv||"")===(b.cv||"")&&(a.kick||"")===(b.kick||"");
+function planEd(pr,plan,sug,wt){const sz=sizeFor(wt,0);const edited=!samePlan(plan,sug);
+ return `<label class="f">${t("Size")}</label>${segH(pr+"_pcat",[["Y","Yth"],["J","Jr"],["I","Int"],["S","Sr"]],plan.cat)+(plan.cat?`<p class="mut sm" style="margin:6px 2px 0">${catName(plan.cat)}</p>`:"")}
+ <div class="g2"><label class="f">${t("Flex")}${selH(pr+"_pfx",FLEXO,plan.fx)}</label><label class="f">${t("Curve")}${curveSel(pr+"_pcv",plan.cv)}</label></div>
+ <label class="f">${t("Kick")}${selH(pr+"_pk",KC.filter(k=>KP[k[0]]).map(k=>[k[0],k[1]]),plan.kick,t("Any kick"))}</label>
+ <p class="mut sm" style="margin:10px 0 0">${sz?t("Suggested for {w} lb: {c}, {lo}–{hi} flex.",{w:esc(wt),c:catName(sz.cat),lo:sz.lo,hi:sz.hi})+" ":""}${sug.kick?t("Kick suggested from their shot.")+" ":""}${edited?`<button type="button" class="link" data-reset="${pr}">${t("Use the suggestion")}</button>`:`<span class="tag g">${t("Suggested")}</span>`}</p>`}
+Object.assign(FR,{"Not cut":"Pas coupé","Choose":"Choisir","Not sure":"Je ne sais pas","Any kick":"N'importe quelle flexion","Suggested for {w} lb: {c}, {lo}–{hi} flex.":"Suggéré pour {w} lb : {c}, flex {lo}–{hi}.","Kick suggested from their shot.":"Flexion suggérée selon son tir.","Use the suggestion":"Revenir à la suggestion","Suggested":"Suggéré","Stick plan":"Plan bâton","This is our suggestion. Change anything that doesn't fit; picks will follow your choices.":"Voici notre suggestion. Changez ce qui ne convient pas; les choix suivront.","Kick":"Flexion","Cut":"Coupé"});
+
+/* ---------- region: country + province/state, for currency and stores (no GPS) ---------- */
+const PROV={CA:[["AB","Alberta"],["BC","British Columbia"],["MB","Manitoba"],["NB","New Brunswick"],["NL","Newfoundland and Labrador"],["NS","Nova Scotia"],["NT","Northwest Territories"],["NU","Nunavut"],["ON","Ontario"],["PE","Prince Edward Island"],["QC","Québec"],["SK","Saskatchewan"],["YT","Yukon"]],
+ US:[["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]]};
+function guessRegion(){let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}const lang=(navigator.language||"").toLowerCase();
+ const CAZ={"America/Toronto":"ON","America/Montreal":"QC","America/Vancouver":"BC","America/Edmonton":"AB","America/Winnipeg":"MB","America/Regina":"SK","America/Halifax":"NS","America/Moncton":"NB","America/St_Johns":"NL","America/Whitehorse":"YT","America/Yellowknife":"NT","America/Iqaluit":"NU"};
+ if(lang==="fr-ca")return {c:"CA",r:"QC",fsa:""};if(CAZ[tz])return {c:"CA",r:CAZ[tz],fsa:""};
+ if(/^America\/(New_York|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Detroit|Boise|Indiana)/.test(tz)||lang==="en-us")return {c:"US",r:"",fsa:""};return {c:"CA",r:"",fsa:""}}
+if(!S.region||!S.region.c)S.region=guessRegion();
+const RG=()=>S.region||{c:"CA"};
+const CUR=()=>RG().c==="US"?"USD":"CAD";
+const USDF=.8; /* typical US retail vs Canadian retail for the same stick */
+const toLocal=n=>RG().c==="US"?Math.round(n*USDF/10)*10:n;
+function fmtMoney(n){try{return new Intl.NumberFormat(LANG==="fr"?"fr-CA":RG().c==="US"?"en-US":"en-CA",{style:"currency",currency:CUR(),maximumFractionDigits:0}).format(Math.round(n))}catch(e){return "$"+Math.round(n)}}
+const ptx=m=>{const s=String(m.pt||"").replace(/\$(\d+)(?:([–-])(\d+))?/g,(a,n,dash,n2)=>"$"+toLocal(+n)+(n2?dash+toLocal(+n2):""));return `${s} ${CUR()}`};
+const budTxt=b=>{const[lo,hi]=b.split("-").map(Number);const f=n=>fmtMoney(toLocal(n));return hi>=9999?`${f(lo)}+`:lo<=0?`${t("Under")} ${f(hi)}`:`${f(lo)}–${f(hi)}`};
+const STORES={CA:[["Sport Chek","sportchek.ca"],["Pro Hockey Life","prohockeylife.com"],["Sports Experts","sportsexperts.ca"],["Hockey Experts","hockeyexperts.com"],["Source for Sports","sourceforsports.ca"]],
+ US:[["Pure Hockey","purehockey.com"],["Ice Warehouse","icewarehouse.com"],["Hockey Monkey","hockeymonkey.com"],["Dick's Sporting Goods","dickssportinggoods.com"]]};
+const qName=m=>`${m.b} ${m.m.replace(/\s*\([^)]*\)/g,"")} hockey stick`;
+function openBuy(m){const r=RG();const st=STORES[r.c]||STORES.CA;const gl=r.c==="US"?"us":"ca";
+ openSheet(t("Where to buy"),`<p class="mut" style="margin-top:0">${esc(nmOf(m))} · ${t("usually")} ${esc(ptx(m))}</p>
+ <a class="btn pri full" href="https://www.google.com/search?tbm=shop&gl=${gl}&q=${encodeURIComponent(qName(m))}" target="_blank" rel="noopener">${t("Compare prices online")}</a>
+ <div class="sec"><h2>${t("Stores in {c}",{c:r.c==="US"?t("the US"):t("Canada")})}</h2></div>
+ <div class="res" style="margin-top:0">${st.map(([n,d])=>`<div><span>${esc(n)}</span><a href="https://www.google.com/search?q=${encodeURIComponent("site:"+d+" "+qName(m))}" target="_blank" rel="noopener">${t("Search")} →</a></div>`).join("")}</div>
+ ${r.fsa?`<a class="btn ghost full" style="margin-top:12px" href="https://www.google.com/maps/search/${encodeURIComponent("hockey store near "+r.fsa)}" target="_blank" rel="noopener">${t("Hockey stores near {z}",{z:esc(r.fsa)})}</a>`:""}
+ <p class="mut sm" style="margin-top:12px">${t("Prices are typical ranges in {c}, not live prices. Stores are listed in no particular order; we don't get paid for this list yet.",{c:CUR()})}</p>
+ <button class="link" type="button" data-go="me">${t("Change region")}</button>`)}
+const regionEd=(pr,c,r,fsa,withZip)=>`${segH(pr+"_rc",[["CA","Canada"],["US","United States"]],c)}
+ <label class="f">${c==="US"?t("State"):t("Province or territory")}${selH(pr+"_rr",(PROV[c]||[]).map(([v,l])=>[v,l]),r)}</label>
+ ${withZip?`<label class="f">${t("First 3 characters of your postal or ZIP code (optional)")}<input class="fld" id="${pr}_fsa" maxlength="3" autocomplete="off" value="${esc(fsa||"")}" placeholder="${c==="US"?"021":"H7T"}" style="text-transform:uppercase"></label><p class="mut sm" style="margin:6px 0 0">${t("Only used to show stores near you. We never use GPS.")}</p>`:""}`;
+Object.assign(FR,{"Where do you play?":"Où jouez-vous?","Used for prices, currency and stores. We never use GPS.":"Sert pour les prix, la devise et les magasins. On n'utilise jamais le GPS.","Region":"Région","State":"État","Province or territory":"Province ou territoire","First 3 characters of your postal or ZIP code (optional)":"3 premiers caractères du code postal (optionnel)","Only used to show stores near you. We never use GPS.":"Sert seulement à montrer les magasins près de chez vous. On n'utilise jamais le GPS.","Compare prices online":"Comparer les prix en ligne","Stores in {c}":"Magasins au {c}","Canada":"Canada","the US":"É.-U.","United States":"États-Unis","Search":"Chercher","Hockey stores near {z}":"Magasins de hockey près de {z}","Prices are typical ranges in {c}, not live prices. Stores are listed in no particular order; we don't get paid for this list yet.":"Les prix sont des fourchettes typiques en {c}, pas des prix en direct. Les magasins ne sont pas classés; nous ne sommes pas payés pour cette liste.","Change region":"Changer de région","usually":"habituellement","Under":"Moins de","Your region is kept on your account, not on a kid's profile.":"Votre région est gardée sur votre compte, pas sur le profil d'un enfant."});
+
+/* ---------- older or other stick, typed in ---------- */
+const otherBlock=(pr,x)=>`<div class="card flat" style="background:var(--card2);margin:10px 0 0;padding:12px 14px"><p class="sm mut" style="margin:0 0 4px">${t("Type what you know. Everything is optional except the brand or model.")}</p>
+ <div class="g2"><label class="f">${t("Brand")}<input class="fld" id="${pr}_ob" maxlength="30" value="${esc(x.ob||"")}" placeholder="Easton, Bauer…"></label><label class="f">${t("Year")}<input class="fld" id="${pr}_oy" maxlength="9" inputmode="numeric" value="${esc(x.oy||"")}" placeholder="2019"></label></div>
+ <label class="f">${t("Model")}<input class="fld" id="${pr}_on" maxlength="50" value="${esc(x.on||"")}" placeholder="Synergy HTX, Vapor 1X…"></label>
+ <label class="f">${t("Kick")}${selH(pr+"_ok",KC.filter(k=>KP[k[0]]).map(k=>[k[0],k[1]]),x.ok,t("Not sure"))}</label>
+ <div class="g2"><label class="f">${t("Flex")}<input class="fld" id="${pr}_ofx" maxlength="3" inputmode="numeric" value="${esc(x.ofx||x.fx||"")}" placeholder="65"></label><label class="f">${t("Curve")}<input class="fld" id="${pr}_ocv" maxlength="12" value="${esc(x.ocv||x.cv||"")}" placeholder="P92, Drury…" style="text-transform:uppercase"></label></div></div>`;
+Object.assign(FR,{"Older or other stick? Type it in":"Bâton plus ancien ou autre? Écrivez-le","Type what you know. Everything is optional except the brand or model.":"Écrivez ce que vous savez. Tout est optionnel sauf la marque ou le modèle.","Brand":"Marque","Year":"Année","Add the brand or model.":"Ajoutez la marque ou le modèle.","Pick from the list instead":"Choisir dans la liste plutôt"});
+
+/* ---------- "Available at": stores for the player's country, listed inline ---------- */
+function availHtml(m,dark){const r=RG();const st=STORES[r.c]||STORES.CA;const gl=r.c==="US"?"us":"ca";
+ return `<div class="avail${dark?" dk":""}"><h4>${t("Available at")}</h4>${st.map(([n,d])=>`<a href="https://www.google.com/search?q=${encodeURIComponent("site:"+d+" "+qName(m))}" target="_blank" rel="noopener"><span>${esc(n)}</span><span class="go">${t("See price")} ↗</span></a>`).join("")}
+ <a href="https://www.google.com/search?tbm=shop&gl=${gl}&q=${encodeURIComponent(qName(m))}" target="_blank" rel="noopener"><span>${t("Other stores")}</span><span class="go">${t("Compare prices")} ↗</span></a>
+ ${r.fsa?`<a href="https://www.google.com/maps/search/${encodeURIComponent("hockey store near "+r.fsa)}" target="_blank" rel="noopener"><span>${t("Hockey stores near {z}",{z:esc(r.fsa)})}</span><span class="go">${t("Map")} ↗</span></a>`:""}</div>`}
+Object.assign(FR,{"Available at":"Offert chez","See price":"Voir le prix","Other stores":"Autres magasins","Compare prices":"Comparer les prix","Map":"Carte"});
