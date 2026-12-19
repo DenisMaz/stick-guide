@@ -184,13 +184,13 @@ const noPlayer=()=>`<div class="wrap" style="padding-top:20px"><div class="empty
 /* ---------- wishlist ---------- */
 function wishView(){const p=curP();if(!p)return noPlayer();const W=S.wish.filter(w=>w.pid===p.id&&byKey[w.mk]);
  return `<div class="wrap" style="padding-top:8px"><h1 style="font-size:26px;margin:6px 2px 4px">${t("Wishlist")}</h1><p class="mut" style="margin:0 2px 14px">${t("Sticks {n} wants to try or buy.",{n:esc(pname(p))})}</p>${W.length>=2?`<button class="btn ghost full" type="button" id="cwish" style="margin-bottom:12px">⇄ ${t("Compare saved sticks")}</button>`:""}
- ${W.length?W.map(w=>{const m=byKey[w.mk];return `<div class="card"><div class="item"><div><b>${esc(nmOf(m))}</b><div class="tags">${kickTag(m)}<span class="tag">${esc(m.pl)}</span><span class="tag">${sizesTxt(m)}</span></div></div>${heartBtn(m)}</div>
-  <div class="g2" style="align-items:end"><label class="f">${t("Target price")}<input class="fld" data-tp="${esc(w.mk)}" inputmode="numeric" value="${esc(w.tp||"")}" placeholder="$"></label><p class="mut sm" style="margin:0 0 12px">${esc(ptx(m))}</p></div>
+ ${W.length?`<p class="mut sm" style="margin:-6px 2px 10px">${t("#1 is the one {n} wants most. Use the arrows to reorder.",{n:esc(pname(p))})}</p>`+W.map((w,i)=>{const m=byKey[w.mk];return `<div class="card"><div class="item"><span class="rank">${i+1}</span><div><b>${esc(nmOf(m))}</b><div class="tags">${kickTag(m)}<span class="tag">${esc(m.pl)}</span><span class="tag">${sizesTxt(m)}</span></div></div>${heartBtn(m)}</div>
+  <div class="mv"><button type="button" class="ib" data-wmv="${esc(w.mk)}" data-wdir="-1" aria-label="${t("Move up")}" ${i===0?"disabled":""}>▲</button><button type="button" class="ib" data-wmv="${esc(w.mk)}" data-wdir="1" aria-label="${t("Move down")}" ${i===W.length-1?"disabled":""}>▼</button></div><details class="wd"><summary>${t("Price and stores")}</summary><div class="g2" style="align-items:end"><label class="f">${t("Target price")}<input class="fld" data-tp="${esc(w.mk)}" inputmode="numeric" value="${esc(w.tp||"")}" placeholder="$"></label><p class="mut sm" style="margin:0 0 12px">${esc(ptx(m))}</p></div>
   ${availHtml(m)}<div class="row" style="margin-top:10px"><button class="btn ghost" type="button" data-open="${m.id}">${t("Details")}</button></div>
-  <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-tried="${esc(w.mk)}">${t("Tried it")} → ${t("Locker")}</button></div></div>`}).join("")
+  </details><div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-tried="${esc(w.mk)}">${t("Tried it")} → ${t("Locker")}</button></div></div>`}).join("")
   
   :`<div class="empty"><b>${t("Saved sticks")}</b>${t("Tap ♡ on any stick to save it here.")}<div style="margin-top:12px"><button class="btn pri" type="button" id="findnext">${t("Find my next stick")}</button></div></div>`}</div>`}
-function toggleWish(mk){const p=curP();if(!p){toast(t("Add a player first."));return}const i=S.wish.findIndex(w=>w.pid===p.id&&w.mk===mk);if(i>=0)S.wish.splice(i,1);else{S.wish.unshift({id:uid(),pid:p.id,mk,d:today()});toast(t("Saved to {n}'s wishlist.",{n:pname(p)}))}saveS();
+function toggleWish(mk){const p=curP();if(!p){toast(t("Add a player first."));return}const i=S.wish.findIndex(w=>w.pid===p.id&&w.mk===mk);if(i>=0)S.wish.splice(i,1);else{S.wish.push({id:uid(),pid:p.id,mk,d:today()});toast(t("Saved to {n}'s wishlist.",{n:pname(p)}))}saveS();
  document.querySelectorAll(`[data-wish="${CSS.escape(mk)}"]`).forEach(b=>b.setAttribute("aria-pressed",i<0));if(route==="wish"||route==="home")render()}
 
 /* ---------- learn ---------- */
@@ -273,6 +273,7 @@ document.addEventListener("click",e=>{if((!S.ob||addMode)&&!e.target.closest("#o
  if(q("#shx")||T===$("ov")){closeSheet();return}
  if(b=q("[data-reset]")){const p=curP();if(p){p.plan=sugPlan(p.wt,p.cut,p.shot,p.cv);saveS();render()}return}
  if(b=q("[data-wish]")){e.stopPropagation();toggleWish(b.dataset.wish);return}
+ if(b=q("[data-wmv]")){const mk=b.dataset.wmv,dir=b.dataset.wdir;const p=curP();const mine=S.wish.filter(w=>w.pid===p.id&&byKey[w.mk]);const i=mine.findIndex(w=>w.mk===mk);const j=i+(+dir);if(i<0||j<0||j>=mine.length)return;const a=S.wish.indexOf(mine[i]),c=S.wish.indexOf(mine[j]);[S.wish[a],S.wish[c]]=[S.wish[c],S.wish[a]];saveS();render();return}
  if(b=q("[data-crm]")){cmpSel=cmpSel.filter(x=>x!==b.dataset.crm);render();return}
  if(q("#cwish")){const p=curP();cmpSel=S.wish.filter(w=>w.pid===p.id&&byKey[w.mk]).slice(0,3).map(w=>byKey[w.mk].id);go("compare");return}
  if(q("#cclr")){cmpSel=[];document.querySelectorAll("[data-cmp]").forEach(x=>{x.setAttribute("aria-pressed","false");x.textContent=cmpLbl(false)});renderCmpBar();return}
