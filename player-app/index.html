@@ -625,27 +625,42 @@ Object.assign(FR,{"#1 is the one {n} wants most. Use the arrows to reorder.":"Le
 Object.assign(FR,{"Price and stores":"Prix et magasins"});
 
 /* ---------- seasons: player-defined, several a year, archivable ---------- */
-const STYPES=[["ice","Ice hockey"],["beer","Beer league"],["ball","Ball hockey"],["other","Other"]];
+const STYPES=[["ice","Ice hockey, regular season"],["spring","Spring or summer hockey"],["beer","Beer league / adult rec"],["dek","Dek or ball hockey"],["inline","Inline or roller hockey"],["pond","Outdoor or pond hockey"],["tourn","Tournament"],["camp","Camp or clinic"],["other","Other"]];
+const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
+const plusDays=(d,n)=>{const x=dParse(d);x.setDate(x.getDate()+n);return iso(x)};
+const sznName=d=>{const x=dParse(d),m=x.getMonth(),y=x.getFullYear();return m===11?`${t("Winter")} ${y+1}`:m<=1?`${t("Winter")} ${y}`:m<=4?`${t("Spring")} ${y}`:m<=7?`${t("Summer")} ${y}`:`${t("Fall")} ${y}`};
+function presetFor(type){const d=today(),x=dParse(d),y=x.getFullYear(),m=x.getMonth();
+ if(type==="ice"){const sy=m>=7?y:y-1;return {name:`${t("Ice hockey")} ${sy}-${String(sy+1).slice(2)}`,start:`${sy}-09-01`,end:`${sy+1}-04-30`}}
+ if(type==="spring"){const sy=(m>7)?y+1:y;return {name:`${t("Spring/summer hockey")} ${sy}`,start:`${sy}-04-15`,end:`${sy}-08-15`}}
+ if(type==="beer")return {name:`${t("Beer league")}, ${sznName(d)}`,start:d,end:plusDays(d,7*14)};
+ if(type==="dek")return {name:`${t("Dek hockey")}, ${sznName(d)}`,start:d,end:plusDays(d,7*16)};
+ if(type==="inline")return {name:`${t("Inline hockey")}, ${sznName(d)}`,start:d,end:plusDays(d,7*16)};
+ if(type==="pond")return {name:`${t("Outdoor hockey")}, ${sznName(d)}`,start:d,end:`${m>=3?y+1:y}-03-15`};
+ if(type==="tourn")return {name:t("Tournament"),start:d,end:plusDays(d,2)};
+ if(type==="camp")return {name:t("Camp or clinic"),start:d,end:plusDays(d,5)};
+ return {name:"",start:d,end:""}}
 function seasonsOf(p){if(!p)return [];if(!p.seasons){const s=season();p.seasons=[{id:uid(),name:t("Season")+" "+s.label,type:"ice",start:s.start,end:s.end,gp:(p.stats||{}).gp||"",g:(p.stats||{}).g||"",a:(p.stats||{}).a||"",arch:false}]}return p.seasons}
 const activeSeasons=p=>seasonsOf(p).filter(s=>!s.arch).sort((a,b)=>String(b.start).localeCompare(String(a.start)));
 const archSeasons=p=>seasonsOf(p).filter(s=>s.arch).sort((a,b)=>String(b.start).localeCompare(String(a.start)));
 const addMonths=(d,n)=>{const x=dParse(d);x.setMonth(x.getMonth()+n);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`};
 const N100=Array.from({length:151},(_,i)=>[String(i),String(i)]);
 const sPts=s=>(+s.g||0)+(+s.a||0);
-function seasonsCard(p){const A=activeSeasons(p),Z=archSeasons(p);const tn=v=>t((STYPES.find(x=>x[0]===v)||[,""])[1]);
+function seasonsCard(p){const A=activeSeasons(p),Z=archSeasons(p);const tn=v=>t((STYPES.find(x=>x[0]===v)||[,v==="ball"?"Dek or ball hockey":""])[1]);
  return `<div class="card"><div class="sec" style="margin:0 0 4px"><h2 style="font-size:18px">${t("Seasons")}</h2><button type="button" id="s_new">+ ${t("New season")}</button></div>
  <p class="mut sm" style="margin:0 0 6px">${t("Ice, beer league or ball hockey: add a season for each, even several in a year.")}</p>
  <div id="s_form" hidden class="card flat" style="background:var(--card2);padding:12px 14px">
-  <label class="f">${t("Name")}<input class="fld" id="s_name" maxlength="40" placeholder="${t("e.g. Spring beer league")}"></label>
-  <label class="f">${t("Type")}</label>${segH("s_type",STYPES,"ice")}
-  <div class="g2"><label class="f">${t("Starts")}<input class="fld" type="date" id="s_start" value="${today()}"></label><label class="f">${t("Ends")}<input class="fld" type="date" id="s_end" value="${addMonths(today(),4)}"></label></div>
+  <label class="f">${t("Type")}${selH("s_type",STYPES.map(([v,l])=>[v,t(l)]),"ice")}</label>
+  ${(()=>{const pr=presetFor("ice");return `<label class="f">${t("Name")}<input class="fld" id="s_name" maxlength="40" value="${esc(pr.name)}"></label>
+  <div class="g2"><label class="f">${t("Starts")}<input class="fld" type="date" id="s_start" value="${pr.start}"></label><label class="f">${t("Ends")}<input class="fld" type="date" id="s_end" value="${pr.end}"></label></div>`})()}
+  <p class="mut sm" style="margin:6px 0 0">${t("Dates fill in for the type you pick. Change them to match your league, or clear the end date if it has none.")}</p>
   <button class="btn pri full" type="button" id="s_add" style="margin-top:12px">${t("Start this season")}</button></div>
- ${A.map(s=>`<div style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><b>${esc(s.name)}</b> <span class="tag">${esc(tn(s.type))}</span><div class="mut sm">${fmtD(s.start)} – ${fmtD(s.end)}</div>
+ ${A.map(s=>`<div style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><b>${esc(s.name)}</b> <span class="tag">${esc(tn(s.type))}</span>${s.end&&s.end<today()?` <span class="tag r">${t("Ended")}</span>`:""}<div class="mut sm">${fmtD(s.start)} – ${s.end?fmtD(s.end):t("no end date")}</div>
   <div class="g4"><label class="f">${t("Games")}${selH("s_gp_"+s.id,N100,s.gp||"0")}</label><label class="f">${t("Goals")}${selH("s_g_"+s.id,N100,s.g||"0")}</label><label class="f">${t("Assists")}${selH("s_a_"+s.id,N100,s.a||"0")}</label><div class="f" style="text-align:center"><span>${t("Points")}</span><b style="display:block;font-size:22px;margin-top:8px" id="s_pts_${s.id}">${sPts(s)}</b></div></div>
   <button type="button" class="link" data-sarch="${s.id}">${t("Archive this season")}</button></div>`).join("")||`<p class="mut">${t("No active season.")}</p>`}
- ${Z.length?`<h2 style="font-size:16px;margin-top:16px">${t("Past seasons")}</h2><div class="res">${Z.map(s=>`<div><span><b>${esc(s.name)}</b><br><span class="mut sm">${esc(tn(s.type))} · ${fmtD(s.start)} – ${fmtD(s.end)}</span><br><button type="button" class="link" data-srest="${s.id}" style="font-size:13px;padding:2px 0">${t("Restore")}</button></span><b style="text-align:right">${+s.gp||0} ${t("GP")}<br>${+s.g||0}–${+s.a||0}–${sPts(s)}</b></div>`).join("")}</div>`:""}</div>`}
+ ${Z.length?`<h2 style="font-size:16px;margin-top:16px">${t("Past seasons")}</h2><div class="res">${Z.map(s=>`<div><span><b>${esc(s.name)}</b><br><span class="mut sm">${esc(tn(s.type))} · ${fmtD(s.start)} – ${s.end?fmtD(s.end):"…"}</span><br><button type="button" class="link" data-srest="${s.id}" style="font-size:13px;padding:2px 0">${t("Restore")}</button></span><b style="text-align:right">${+s.gp||0} ${t("GP")}<br>${+s.g||0}–${+s.a||0}–${sPts(s)}</b></div>`).join("")}</div>`:""}</div>`}
 Object.assign(FR,{"Seasons":"Saisons","New season":"Nouvelle saison","Ice, beer league or ball hockey: add a season for each, even several in a year.":"Glace, ligue de garage ou dek hockey : ajoutez une saison pour chacune, même plusieurs par année.","Name":"Nom","e.g. Spring beer league":"ex. Ligue de garage printemps","Type":"Type","Ice hockey":"Hockey sur glace","Beer league":"Ligue de garage","Ball hockey":"Dek hockey","Other":"Autre","Starts":"Début","Ends":"Fin","Start this season":"Commencer cette saison","Archive this season":"Archiver cette saison","No active season.":"Aucune saison active.","Past seasons":"Saisons passées","GP":"PJ","Restore":"Restaurer","Add a season name.":"Ajoutez un nom de saison.","Season archived.":"Saison archivée.","Season":"Saison"});
 Object.assign(FR,{"other season(s)":"autre(s) saison(s)"});
+Object.assign(FR,{"Ice hockey, regular season":"Hockey sur glace, saison régulière","Spring or summer hockey":"Hockey de printemps ou d'été","Beer league / adult rec":"Ligue de garage / adulte","Dek or ball hockey":"Dek hockey","Inline or roller hockey":"Hockey roller","Outdoor or pond hockey":"Hockey extérieur","Tournament":"Tournoi","Camp or clinic":"Camp ou stage","Winter":"Hiver","Spring":"Printemps","Summer":"Été","Fall":"Automne","Spring/summer hockey":"Hockey printemps-été","Dek hockey":"Dek hockey","Inline hockey":"Hockey roller","Outdoor hockey":"Hockey extérieur","Dates fill in for the type you pick. Change them to match your league, or clear the end date if it has none.":"Les dates se remplissent selon le type choisi. Ajustez-les à votre ligue, ou effacez la date de fin s'il n'y en a pas.","Ended":"Terminée","no end date":"sans date de fin"});
 
 /* ---------- routing ---------- */
 const TABS=[["home","Home"],["find","Find"],["locker","Locker"],["wish","Wishlist"],["learn","Learn"]];
@@ -989,7 +1004,8 @@ function bindMe(){const p=curP();const v=i=>$(i)?$(i).value.trim():"";
  const dp=$("m_delp");if(dp)dp.onclick=()=>{if(!dp.dataset.arm){dp.dataset.arm=1;dp.textContent=t("Tap again to delete");return}S.locker.filter(x=>x.pid===p.id).forEach(x=>delete RC[x.id]);saveRC();S.players=S.players.filter(x=>x!==p);S.locker=S.locker.filter(x=>x.pid!==p.id);S.wish=S.wish.filter(x=>x.pid!==p.id);S.active=S.players[0]?S.players[0].id:null;saveS();render()};
  $("r_save").onclick=()=>{S.region={c:segVal("r_rc")||"CA",r:v("r_rr"),fsa:v("r_fsa").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,3)};saveS();toast(t("Saved."));render()};
  if(p){const nw=$("s_new");if(nw)nw.onclick=()=>{$("s_form").hidden=!$("s_form").hidden;if(!$("s_form").hidden)$("s_name").focus()};
-  const ad=$("s_add");if(ad)ad.onclick=()=>{const n=v("s_name");if(!n){toast(t("Add a season name."));return}seasonsOf(p).push({id:uid(),name:n,type:segVal("s_type")||"ice",start:v("s_start"),end:v("s_end"),gp:"",g:"",a:"",arch:false});saveS();render()};
+  const ty=$("s_type");if(ty){$("s_name").oninput=()=>{$("s_name").dataset.touched=1};ty.onchange=()=>{const pr=presetFor(ty.value);if(!$("s_name").dataset.touched)$("s_name").value=pr.name;$("s_start").value=pr.start;$("s_end").value=pr.end}}
+  const ad=$("s_add");if(ad)ad.onclick=()=>{const n=v("s_name");if(!n){toast(t("Add a season name."));return}seasonsOf(p).push({id:uid(),name:n,type:v("s_type")||"other",start:v("s_start"),end:v("s_end"),gp:"",g:"",a:"",arch:false});saveS();render()};
   activeSeasons(p).forEach(se=>["gp","g","a"].forEach(k=>{const el=$(`s_${k}_${se.id}`);if(el)el.onchange=()=>{se[k]=el.value;saveS();const pt=$("s_pts_"+se.id);if(pt)pt.textContent=sPts(se)}}))}
  $("d_copy").onclick=async()=>{const out=JSON.stringify({players:S.players,locker:S.locker,wish:S.wish},null,1);try{await navigator.clipboard.writeText(out);toast(t("Copied."))}catch(e){toast(t("Couldn't copy here."))}};
  $("d_del").onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent=t("Tap again to delete everything");return}const lang=S.lang;S=blankS();S.lang=lang;RC={};saveRC();B=blank();save();try{localStorage.removeItem("shp1h")}catch(err){}saveS();obStep=0;render();toast(t("Everything was deleted."))}}
