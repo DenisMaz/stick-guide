@@ -73,3 +73,26 @@ Object.assign(FR,{"Not in":"Pas en","flex not listed":"flex non indiqué"});
 Object.assign(FR,{"Compare sticks":"Comparer des bâtons","Compare saved sticks":"Comparer les bâtons sauvegardés","{n}'s sticks":"Bâtons de {n}","Choose a stick":"Choisir un bâton","Stick {n}":"Bâton {n}","Stick 3 (optional)":"Bâton 3 (optionnel)","Pick 2 or 3 sticks to see them side by side.":"Choisissez 2 ou 3 bâtons pour les voir côte à côte.","Pick at least 2 sticks":"Choisissez au moins 2 bâtons","Tip: the list starts with the player's own sticks and wishlist.":"Astuce : la liste commence par les bâtons du joueur et ses souhaits."});
 Object.assign(FR,{"#1 is the one {n} wants most. Use the arrows to reorder.":"Le n° 1 est celui que {n} veut le plus. Utilisez les flèches pour changer l'ordre.","Move up":"Monter","Move down":"Descendre"});
 Object.assign(FR,{"Price and stores":"Prix et magasins"});
+
+/* ---------- seasons: player-defined, several a year, archivable ---------- */
+const STYPES=[["ice","Ice hockey"],["beer","Beer league"],["ball","Ball hockey"],["other","Other"]];
+function seasonsOf(p){if(!p)return [];if(!p.seasons){const s=season();p.seasons=[{id:uid(),name:t("Season")+" "+s.label,type:"ice",start:s.start,end:s.end,gp:(p.stats||{}).gp||"",g:(p.stats||{}).g||"",a:(p.stats||{}).a||"",arch:false}]}return p.seasons}
+const activeSeasons=p=>seasonsOf(p).filter(s=>!s.arch).sort((a,b)=>String(b.start).localeCompare(String(a.start)));
+const archSeasons=p=>seasonsOf(p).filter(s=>s.arch).sort((a,b)=>String(b.start).localeCompare(String(a.start)));
+const addMonths=(d,n)=>{const x=dParse(d);x.setMonth(x.getMonth()+n);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`};
+const N100=Array.from({length:151},(_,i)=>[String(i),String(i)]);
+const sPts=s=>(+s.g||0)+(+s.a||0);
+function seasonsCard(p){const A=activeSeasons(p),Z=archSeasons(p);const tn=v=>t((STYPES.find(x=>x[0]===v)||[,""])[1]);
+ return `<div class="card"><div class="sec" style="margin:0 0 4px"><h2 style="font-size:18px">${t("Seasons")}</h2><button type="button" id="s_new">+ ${t("New season")}</button></div>
+ <p class="mut sm" style="margin:0 0 6px">${t("Ice, beer league or ball hockey: add a season for each, even several in a year.")}</p>
+ <div id="s_form" hidden class="card flat" style="background:var(--card2);padding:12px 14px">
+  <label class="f">${t("Name")}<input class="fld" id="s_name" maxlength="40" placeholder="${t("e.g. Spring beer league")}"></label>
+  <label class="f">${t("Type")}</label>${segH("s_type",STYPES,"ice")}
+  <div class="g2"><label class="f">${t("Starts")}<input class="fld" type="date" id="s_start" value="${today()}"></label><label class="f">${t("Ends")}<input class="fld" type="date" id="s_end" value="${addMonths(today(),4)}"></label></div>
+  <button class="btn pri full" type="button" id="s_add" style="margin-top:12px">${t("Start this season")}</button></div>
+ ${A.map(s=>`<div style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><b>${esc(s.name)}</b> <span class="tag">${esc(tn(s.type))}</span><div class="mut sm">${fmtD(s.start)} – ${fmtD(s.end)}</div>
+  <div class="g4"><label class="f">${t("Games")}${selH("s_gp_"+s.id,N100,s.gp||"0")}</label><label class="f">${t("Goals")}${selH("s_g_"+s.id,N100,s.g||"0")}</label><label class="f">${t("Assists")}${selH("s_a_"+s.id,N100,s.a||"0")}</label><div class="f" style="text-align:center"><span>${t("Points")}</span><b style="display:block;font-size:22px;margin-top:8px" id="s_pts_${s.id}">${sPts(s)}</b></div></div>
+  <button type="button" class="link" data-sarch="${s.id}">${t("Archive this season")}</button></div>`).join("")||`<p class="mut">${t("No active season.")}</p>`}
+ ${Z.length?`<h2 style="font-size:16px;margin-top:16px">${t("Past seasons")}</h2><div class="res">${Z.map(s=>`<div><span><b>${esc(s.name)}</b><br><span class="mut sm">${esc(tn(s.type))} · ${fmtD(s.start)} – ${fmtD(s.end)}</span><br><button type="button" class="link" data-srest="${s.id}" style="font-size:13px;padding:2px 0">${t("Restore")}</button></span><b style="text-align:right">${+s.gp||0} ${t("GP")}<br>${+s.g||0}–${+s.a||0}–${sPts(s)}</b></div>`).join("")}</div>`:""}</div>`}
+Object.assign(FR,{"Seasons":"Saisons","New season":"Nouvelle saison","Ice, beer league or ball hockey: add a season for each, even several in a year.":"Glace, ligue de garage ou dek hockey : ajoutez une saison pour chacune, même plusieurs par année.","Name":"Nom","e.g. Spring beer league":"ex. Ligue de garage printemps","Type":"Type","Ice hockey":"Hockey sur glace","Beer league":"Ligue de garage","Ball hockey":"Dek hockey","Other":"Autre","Starts":"Début","Ends":"Fin","Start this season":"Commencer cette saison","Archive this season":"Archiver cette saison","No active season.":"Aucune saison active.","Past seasons":"Saisons passées","GP":"PJ","Restore":"Restaurer","Add a season name.":"Ajoutez un nom de saison.","Season archived.":"Saison archivée.","Season":"Saison"});
+Object.assign(FR,{"other season(s)":"autre(s) saison(s)"});

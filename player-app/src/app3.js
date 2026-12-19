@@ -41,12 +41,12 @@ function bagItem(x){const m=lmodel(x);const wl=warrLeft(x);const ds=daysSince(x.
 /* ---------- home ---------- */
 function homeView(){const p=curP();
  if(!p)return `<section class="hero"><div class="wrap"><h1>${t("Your hockey sticks, sorted.")}</h1><p>${t("Players and hockey parents")}</p></div></section><div class="wrap lift"><div class="card"><p style="margin-top:0">${t("Add a player to get picks, warranty reminders and size checks.")}</p><button class="cta" type="button" id="addp">${t("Add a player")} ${ic("plus")}</button></div>${learnTiles()}</div>`;
- const age=ageOf(p),st=p.stats||{},pts=(+st.g||0)+(+st.a||0);const al=alertsFor(p);const bag=pLocker(p).filter(x=>x.st==="cur"||x.st==="bak");
+ const age=ageOf(p),AS=activeSeasons(p),st=AS[0]||{},pts=sPts(st);const al=alertsFor(p);const bag=pLocker(p).filter(x=>x.st==="cur"||x.st==="bak");
  let picks="";{const keep=[B,live,P];B=profileToB(p);live={};P=B;const r=results();const L=(r.exact.length>=3?r.exact:r.all).slice(0,3);picks=L.map(pickRow).join("");[B,live,P]=keep}
  const ss=seasonStats(p);const wl=S.wish.filter(w=>w.pid===p.id);
  const sub=[p.pos==="D"?t("Defence"):p.pos==="F"?t("Forward"):"",age!=null?`${age} ${t("yrs")}`:"",p.hand?`${t("Shoots")} ${t(p.hand==="R"?"Right":"Left").toLowerCase()}`:"",p.team||""].filter(Boolean).join(" · ");
  return `<section class="hero"><div class="wrap"><p>${t(p.kid||isKid(p)?"Player":"Your player card")}</p><h1>${esc(p.name)}</h1><p>${esc(sub)}</p></div></section>
- <div class="wrap lift"><div class="card"><div class="prow"><span class="av" style="width:52px;height:52px;font-size:22px">${esc(initials(p))}</span><div><h2>${t("Season")} ${season().label}</h2><span class="mut sm">${p.wt?`${esc(p.wt)} lb`:""}${(()=>{const pl=planOf(p);return [pl.cat?catName(pl.cat):"",pl.fx?pl.fx+" flex":"",pl.cv||"",pl.kick?kname(pl.kick):""].filter(Boolean).map(x=>" · "+esc(x)).join("")})()}</span></div><button type="button" class="link" data-go="me">${t("Edit")}</button></div>
+ <div class="wrap lift"><div class="card"><div class="prow"><span class="av" style="width:52px;height:52px;font-size:22px">${esc(initials(p))}</span><div><h2>${esc(st.name||t("Season"))}</h2>${AS.length>1?`<button type="button" class="link" data-go="me" style="font-size:13px;padding:0">+${AS.length-1} ${t("other season(s)")}</button>`:""}<span class="mut sm">${p.wt?`${esc(p.wt)} lb`:""}${(()=>{const pl=planOf(p);return [pl.cat?catName(pl.cat):"",pl.fx?pl.fx+" flex":"",pl.cv||"",pl.kick?kname(pl.kick):""].filter(Boolean).map(x=>" · "+esc(x)).join("")})()}</span></div><button type="button" class="link" data-go="me">${t("Edit")}</button></div>
  <div class="stats"><div><b>${+st.gp||0}</b>${t("Games")}</div><div><b>${+st.g||0}</b>${t("Goals")}</div><div><b>${+st.a||0}</b>${t("Assists")}</div><div class="pts"><b>${pts}</b>${t("Points")}</div></div></div>
  ${al.map(alertHtml).join("")}
  <button class="cta" type="button" id="findnext">${ic("find")} ${t("Find my next stick")}</button>
@@ -241,8 +241,9 @@ function meView(){const p=curP();
  <label class="f">${t("Shot")}</label>${segS("m_shot",[["quick",t("Quick")],["all",t("Mix")],["power",t("Heavy")]],p.shot)}
  <label class="f">${t("Cut (inches)")}${selH("m_cut",CUTO,p.cut||"0")}</label>
  ${p.kid||isKid(p)?`<label class="ck"><input type="checkbox" id="m_guard" ${p.guard?"checked":""}> <span>${t("I'm this player's parent or guardian.")}</span></label>`:""}
- <h2 style="font-size:16px;margin-top:18px">${t("Season stats")} ${season().label}</h2><div class="g4"><label class="f">${t("Games")}${selH("m_gp",Array.from({length:101},(_,i)=>[String(i),String(i)]),st.gp||"0")}</label><label class="f">${t("Goals")}${selH("m_g",Array.from({length:101},(_,i)=>[String(i),String(i)]),st.g||"0")}</label><label class="f">${t("Assists")}${selH("m_a",Array.from({length:101},(_,i)=>[String(i),String(i)]),st.a||"0")}</label><div></div></div>
+ 
  <button class="btn pri full" type="button" id="m_save" style="margin-top:14px">${t("Save")}</button></div>
+ ${seasonsCard(p)}
  <div class="card"><h2 style="font-size:18px">${t("Stick plan")}</h2>${planEd("m",planOf(p),sugPlan(p.wt,p.cut,p.shot,p.cv),p.wt)}<button class="btn pri full" type="button" id="m_psave" style="margin-top:14px">${t("Save")}</button></div>
  <div class="card"><h2 style="font-size:18px">${t("Growth check")}</h2>${sz?`<p class="mut sm" style="margin:4px 0 0">${t("Now")}: ${esc(p.wt)} lb${p.ht?` · ${esc(p.ht)}`:""} → ${catName(sz.cat)}, ${sz.lo}–${sz.hi} flex</p>`:""}
  <div class="g2"><label class="f">${t("Weight (lb)")}${selH("g_wt",WTO,p.wt)}</label><label class="f">${t("Height")}${selH("g_ht",HTO,p.ht)}</label></div>
@@ -256,11 +257,14 @@ function meView(){const p=curP();
  <h2 style="font-size:16px;margin-top:14px">${t("Your data")}</h2><div class="row"><button class="btn ghost" type="button" id="d_copy">${t("Copy all my data")}</button><button class="btn ghost" type="button" id="d_del" style="color:var(--red)">${t("Delete all my data")}</button></div></div>
  <p class="mut sm" style="text-align:center">Sticks Helper · ${t("prototype")} · ${M.length} ${t("models")}</p></div>`}
 function bindMe(){const p=curP();const v=i=>$(i)?$(i).value.trim():"";
- if(p&&$("m_save"))$("m_save").onclick=()=>{if(!v("m_name")){toast(t("Add a name or nickname."));return}Object.assign(p,{name:v("m_name"),by:v("m_by"),team:v("m_team"),pos:segVal("m_pos"),hand:segVal("m_hand"),shot:segVal("m_shot"),cut:v("m_cut").replace(/\D/g,""),stats:{gp:v("m_gp"),g:v("m_g"),a:v("m_a")}});if($("m_guard"))p.guard=$("m_guard").checked;saveS();toast(t("Saved."));render()};
+ if(p&&$("m_save"))$("m_save").onclick=()=>{if(!v("m_name")){toast(t("Add a name or nickname."));return}Object.assign(p,{name:v("m_name"),by:v("m_by"),team:v("m_team"),pos:segVal("m_pos"),hand:segVal("m_hand"),shot:segVal("m_shot"),cut:v("m_cut").replace(/\D/g,"")});if($("m_guard"))p.guard=$("m_guard").checked;saveS();toast(t("Saved."));render()};
  if(p&&$("m_psave"))$("m_psave").onclick=()=>{p.plan={cat:segVal("m_pcat"),fx:v("m_pfx"),cv:v("m_pcv"),kick:v("m_pk")};if(p.plan.cv)p.cv=p.plan.cv;saveS();toast(t("Saved."));render()};
  if(p&&$("g_add"))$("g_add").onclick=()=>{const wasAuto=samePlan(planOf(p),sugPlan(p.wt,p.cut,p.shot,p.cv));const wt=v("g_wt").replace(/\D/g,""),ht=v("g_ht");if(!wt&&!ht){toast(t("Add weight or height."));return}const old=sizeFor(p.wt,p.cut);p.wt=wt||p.wt;p.ht=ht||p.ht;p.growth=p.growth||[];p.growth.push({d:today(),wt:p.wt,ht:p.ht});if(wasAuto)p.plan=sugPlan(p.wt,p.cut,p.shot,p.cv);saveS();const nw=sizeFor(p.wt,p.cut);render();toast(nw&&old&&nw.cat!==old.cat?t("New size: {c}. Check the home screen.",{c:catName(nw.cat)}):t("Saved."))};
  const dp=$("m_delp");if(dp)dp.onclick=()=>{if(!dp.dataset.arm){dp.dataset.arm=1;dp.textContent=t("Tap again to delete");return}S.locker.filter(x=>x.pid===p.id).forEach(x=>delete RC[x.id]);saveRC();S.players=S.players.filter(x=>x!==p);S.locker=S.locker.filter(x=>x.pid!==p.id);S.wish=S.wish.filter(x=>x.pid!==p.id);S.active=S.players[0]?S.players[0].id:null;saveS();render()};
  $("r_save").onclick=()=>{S.region={c:segVal("r_rc")||"CA",r:v("r_rr"),fsa:v("r_fsa").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,3)};saveS();toast(t("Saved."));render()};
+ if(p){const nw=$("s_new");if(nw)nw.onclick=()=>{$("s_form").hidden=!$("s_form").hidden;if(!$("s_form").hidden)$("s_name").focus()};
+  const ad=$("s_add");if(ad)ad.onclick=()=>{const n=v("s_name");if(!n){toast(t("Add a season name."));return}seasonsOf(p).push({id:uid(),name:n,type:segVal("s_type")||"ice",start:v("s_start"),end:v("s_end"),gp:"",g:"",a:"",arch:false});saveS();render()};
+  activeSeasons(p).forEach(se=>["gp","g","a"].forEach(k=>{const el=$(`s_${k}_${se.id}`);if(el)el.onchange=()=>{se[k]=el.value;saveS();const pt=$("s_pts_"+se.id);if(pt)pt.textContent=sPts(se)}}))}
  $("d_copy").onclick=async()=>{const out=JSON.stringify({players:S.players,locker:S.locker,wish:S.wish},null,1);try{await navigator.clipboard.writeText(out);toast(t("Copied."))}catch(e){toast(t("Couldn't copy here."))}};
  $("d_del").onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent=t("Tap again to delete everything");return}const lang=S.lang;S=blankS();S.lang=lang;RC={};saveRC();B=blank();save();try{localStorage.removeItem("shp1h")}catch(err){}saveS();obStep=0;render();toast(t("Everything was deleted."))}}
 
@@ -273,6 +277,7 @@ document.addEventListener("click",e=>{if((!S.ob||addMode)&&!e.target.closest("#o
  if(q("#shx")||T===$("ov")){closeSheet();return}
  if(b=q("[data-reset]")){const p=curP();if(p){p.plan=sugPlan(p.wt,p.cut,p.shot,p.cv);saveS();render()}return}
  if(b=q("[data-wish]")){e.stopPropagation();toggleWish(b.dataset.wish);return}
+ if(b=q("[data-sarch]")||q("[data-srest]")){const p=curP();const id=b.dataset.sarch||b.dataset.srest;const se=seasonsOf(p).find(x=>x.id===id);if(se){se.arch=!!b.dataset.sarch;saveS();render();if(se.arch)toast(t("Season archived."))}return}
  if(b=q("[data-wmv]")){const mk=b.dataset.wmv,dir=b.dataset.wdir;const p=curP();const mine=S.wish.filter(w=>w.pid===p.id&&byKey[w.mk]);const i=mine.findIndex(w=>w.mk===mk);const j=i+(+dir);if(i<0||j<0||j>=mine.length)return;const a=S.wish.indexOf(mine[i]),c=S.wish.indexOf(mine[j]);[S.wish[a],S.wish[c]]=[S.wish[c],S.wish[a]];saveS();render();return}
  if(b=q("[data-crm]")){cmpSel=cmpSel.filter(x=>x!==b.dataset.crm);render();return}
  if(q("#cwish")){const p=curP();cmpSel=S.wish.filter(w=>w.pid===p.id&&byKey[w.mk]).slice(0,3).map(w=>byKey[w.mk].id);go("compare");return}
