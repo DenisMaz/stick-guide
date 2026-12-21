@@ -24,10 +24,10 @@ MAP = {
  "Alpha LX3 Team / LX3 Comp (Jr)": "Alpha LX3 Team / Comp", "Electro": "Electro", "Alpha Deluxe / Covert Deluxe (+ White)": "Alpha Deluxe / Covert Deluxe",
  "Covert QR6 Pro / QR6 T / QR6 Rev": "Covert QR6 Pro", "Novium 2 Pro (+ White)": "Novium 2 Pro / 2 SP", "Novium 2 SP / Novium SP (Jr)": "Novium 2 Pro / 2 SP",
  "CODE Photon Pro (+ 64\")": "CODE Photon Pro", "CODE Photon 1 (+ 64\")": "CODE Photon 1 / 2", "CODE Photon 2 (+ 64\")": "CODE Photon 1 / 2", "CODE Photon 3": "CODE Photon 3",
- "Rekker Morph Pro (+ 64\", Canada Ed.)": "Rekker Morph Pro", "Rekker Morph 1 / 2 / 3": "Rekker Morph 1 / 2 / 3", "Rekker R10 / R20 / R30 / R40": "Rekker R10-R40 (Jr/Yth)",
+ "Rekker Morph Pro (+ 64\", Canada Ed.)": "Rekker Morph Pro", "Rekker DüsselMorph Pro": "Rekker DüsselMorph Pro", "Rekker Morph 1 / 2 / 3": "Rekker Morph 1 / 2 / 3", "Rekker R10 / R20 / R30 / R40": "Rekker R10-R40 (Jr/Yth)",
  "DLX Motion Pro": "DLX Motion Pro", "T120 Pro / T90 G3 / T60X (+ 64\")": "T120 Pro / T90 G3 / T60X", "P.M.P.X. 9950 / P.M.P. 7000 / 5030": "P.M.P.X. 9950 / P.M.P. 7000 / 5030",
  "Playrite 0 / 1 / 2 / 3": "Playrite 0-3", "CODE Encrypt Pro (+ Miami Ice LE)": "CODE Encrypt Pro / 1 / 2", "CODE Encrypt 1 / 2 / 3 / 4": "CODE Encrypt Pro / 1 / 2",
- "Code TMP 2": "CODE Encrypt 3 / 4, Code TMP 2", "Rekker Legend Pro / 1 / 2 / 3 / 4": "Rekker Legend Pro / 1 / 2",
+ "Code TMP 2": "CODE Encrypt 3 / 4, Code TMP 2", "Rekker Legend Pro / 1 / 2 / 3": "Rekker Legend Pro / 1 / 2",
  "Catalyst Nitro 2026": "Catalyst Nitro 2026", "Catalyst 5X 2026": "Catalyst 5X 2026", "Project X Glitch": "Project X Glitch", "HZRDUS Smoke": "HZRDUS Smoke",
  "HZRDUS 5X5": "HZRDUS 5X5", "Project X Storm 2025": "Project X Storm 2025", "HZRDUS 24 Pro Stock (10 player models)": "HZRDUS 24 Pro Stock",
 }
@@ -107,7 +107,7 @@ MAKER = {"HO26 ADV One","S26 Pulse 2 (+ White Edition)","S26 Supreme Fuse","S26 
  "Jetspeed FTW / FTW Pro (women's)","Jetspeed FT8 / FT8S","Jetspeed FT880 / FT860","Jetspeed FT8 Pro","Tacks XF / XF 70",
  "Covert QR7 Pro","Schaef Daddy Young Gunz QR7 Pro"}
 RETAIL = {"Novium 3 Pro","Novium 3 SP","Alpha LX3 Pro","Covert QR7","Catalyst Nitro 2026","Catalyst 5X 2026","Project X Glitch","HZRDUS Smoke",
- "CODE Photon Pro (+ 64\")","Rekker Morph Pro (+ 64\", Canada Ed.)","DLX Motion Pro","Novium 2 Pro (+ White)","Covert QR6 Pro / QR6 T / QR6 Rev","Tacks XF Ghost"}
+ "CODE Photon Pro (+ 64\")","Rekker Morph Pro (+ 64\", Canada Ed.)","Rekker DüsselMorph Pro","DLX Motion Pro","Novium 2 Pro (+ White)","Covert QR6 Pro / QR6 T / QR6 Rev","Tacks XF Ghost"}
 for x in models:
     x["v"] = "maker" if x["m"] in MAKER else "retail" if x["m"] in RETAIL else ""
 CRAW = json.load(open("/home/claude/build/curves.json"))
@@ -136,10 +136,10 @@ CX = {
  "Covert QR6 Pro / QR6 T / QR6 Rev": ["Covert QR6 Pro", "Covert QR6 T", "Covert QR6 REV"], "Novium 2 Pro (+ White)": ["Novium 2 Pro", "Novium 2 Pro White"], "Novium 2 SP / Novium SP (Jr)": ["Novium 2 SP", "Novium SP"],
  'CODE Photon Pro (+ 64")': ["CODE Photon Pro"], 'CODE Photon 1 (+ 64")': ["CODE Photon 1"], 'CODE Photon 2 (+ 64")': ["CODE Photon 2"],
  'Rekker Morph Pro (+ 64", Canada Ed.)': ["Rekker Morph Pro", "Rekker Morph Pro Canada Edition"], "Rekker Morph 1 / 2 / 3": ["Rekker Morph 1", "Rekker Morph 2", "Rekker Morph 3"],
- "Rekker R10 / R20 / R30 / R40": ["Rekker R10", "Rekker R20", "Rekker R30", "Rekker R40"], 'T120 Pro / T90 G3 / T60X (+ 64")': ["T120 Pro", "T90 G3", "T60X"],
+ "Rekker DüsselMorph Pro": ["REKKER DüsselMorph Pro"], "Rekker R10 / R20 / R30 / R40": ["Rekker R10", "Rekker R20", "Rekker R30", "Rekker R40"], 'T120 Pro / T90 G3 / T60X (+ 64")': ["T120 Pro", "T90 G3", "T60X"],
  "P.M.P.X. 9950 / P.M.P. 7000 / 5030": ["P.M.P.X. 9950", "P.M.P. 7000", "P.M.P. 5030"], "Playrite 0 / 1 / 2 / 3": ["Playrite 0", "Playrite 1", "Playrite 2", "Playrite 3"],
  "CODE Encrypt Pro (+ Miami Ice LE)": ["CODE Encrypt Pro", "Code Encrypt Pro", "CODE Encrypt Pro Miami Ice LE"], "CODE Encrypt 1 / 2 / 3 / 4": ["CODE Encrypt 1", "CODE Encrypt 2", "CODE Encrypt 3", "CODE Encrypt 4"],
- "Rekker Legend Pro / 1 / 2 / 3 / 4": ["Rekker Legend Pro", "Rekker Legend 1", "Rekker Legend 2", "Rekker Legend 3", "Rekker Legend 4"],
+ "Rekker Legend Pro / 1 / 2 / 3": ["Rekker Legend Pro", "Rekker Legend 1", "Rekker Legend 2", "Rekker Legend 3"],
 }
 miss = []
 for x in models:
@@ -155,6 +155,7 @@ for x in models:
         else: miss.append((x["m"], k))
         for sz, fl in fpool.get(k, {}).items():
             fx.setdefault(sz, set()).update(fl)
+    x["tt"] = [k for k in keys if k != x["m"]]
     x["cv"] = sorted(cv)
     x["fx"] = {sz: sorted(v) for sz, v in fx.items()}
 print("curve misses:", miss)

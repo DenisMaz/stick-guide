@@ -1,4 +1,4 @@
-"""Research data for the Sports Rousseau / Trio Hockey stick comparison (collected 2026-12-11)."""
+"""Research data for the Sports Rousseau / Trio Hockey stick comparison (collected 2026-12-11, updated 2026-12-21)."""
 
 T = "https://www.triohockey.ca/en-CA/"
 CAT = {
@@ -20,7 +20,7 @@ UNC = "Generation unclear"
 LE = "Limited edition"
 
 # Inventory rows: (model as listed, generation/year, status, tier, categories, Sr price CAD, link)
-# Sr price = regular Senior price on Trio Hockey 2026-12-11; "was/now" shown for markdowns.
+# Sr price = regular Senior price on Trio Hockey 2026-12-21; "was/now" shown for markdowns.
 INV = {
 "Bauer": [
  ("HO26 ADV One", "Holiday 2026", CUR, "Elite / innovation", "S I J Y", "459.99", p("p-ho26-adv-one-senior-composite-hockey-stick/978745/978745-3")),
@@ -62,10 +62,10 @@ INV = {
  ("Jetspeed FT8 / FT8S", "FT8 generation", PREV, "Mid-range", "S I J", "229.99 / 299.99", p("p-jetspeed-ft8s-senior-composite-hockey-stick/862255/862255-9")),
  ("Jetspeed FT880 / FT860", "FT8 generation", PREV, "Performance / entry", "S I J", "169.99 / 109.99", p("p-jetspeed-ft880-senior-composite-hockey-stick/863281/863281-1")),
  ("Jetspeed FT Team 6", "Not verified", UNC, "Team", "I", "Int 199.99", p("p-jetspeed-ft-team-6-intermediate-composite-hockey-stick/637118/637118-3")),
- ("Jetspeed FT8 Pro", "FT8 generation", CLR, "Elite", "S I J Y", "263.99 (was 439.99)", p("p-jetspeed-ft8-pro-senior-composite-hockey-stick/863080/863080-54")),
+ ("Jetspeed FT8 Pro", "FT8 generation", CLR, "Elite", "S I J Y", "263.99 (was 439.99)", p("p-jetspeed-ft8-pro-senior-composite-hockey-stick/863152/863152-14")),
  ("Jetspeed FT7 Pro", "FT7 generation", PREV + " (Sr full price; Jr/Yth clearance)", "Elite", "S J Y", "419.99", p("p-jetspeed-ft7-pro-senior-composite-hockey-stick/93688/93688-5")),
  ("Jetspeed FT670 / Performance 10-40 / Jetspeed / FT (Yth)", "Mixed", UNC, "Junior/youth", "J Y", "Yth 69.99-149.99", CAT["Y"]),
- ("Barbie x CCM Jetspeed FTW", "2026 collab", LE, "Youth development", "J Y", "Jr 99.99", CAT["J"]),
+ ("Barbie x CCM Jetspeed FTW", "2026 collab", LE, "Youth development", "J", "Jr 99.99", CAT["J"]),
  ("Tacks XF Ghost", "Previous Tacks gen", CLR, "Elite / pro-inspired", "S I J Y", "359.99 (was 449.99)", p("p-tacks-xf-ghost-senior-composite-hockey-stick/249917/249917-12")),
  ("Tacks XF Pro", "Previous Tacks gen", CLR, "Elite", "S I J", "272.99 (was 419.99)", p("p-tacks-xf-pro-senior-composite-hockey-stick/357761/357761-4")),
  ("Tacks XF / XF 70", "Previous Tacks gen", CLR, "Mid / entry", "S I J", "183.99 / 103.99", p("p-tacks-xf-senior-composite-hockey-stick/357721/357721-2")),
@@ -86,7 +86,7 @@ INV = {
  ("Electro", "Not verified", UNC, "Mid-range", "S I J", "174.99 (was 219.99)", p("p-electro-senior-composite-hockey-stick/917418/917418-9")),
  ("Alpha Deluxe / Covert Deluxe (+ White)", "20th-anniversary LE", LE + " - clearance", "Elite", "S I J Y", "251.99 (was 419.99)", p("p-alpha-deluxe-senior-composite-hockey-stick/235202/235202-2")),
  ("Covert QR6 Pro / QR6 T / QR6 Rev", "2024 (QR6)", CLR, "Elite / team", "S I J", "239.99 (was 399.99)", p("p-covert-qr6-pro-senior-composite-hockey-stick/994618/994618-22")),
- ("Novium 2 Pro (+ White)", "2024", CLR, "Elite", "S I J", "199.99 (was 399.99)", p("p-novium-2-pro-senior-composite-hockey-stick/351615/351615-22")),
+ ("Novium 2 Pro (+ White)", "2024", CLR, "Elite", "S I J", "199.99 (was 399.99)", p("p-novium-2-pro-white-senior-composite-hockey-stick/360181/360181-12")),
  ("Novium 2 SP / Novium SP (Jr)", "2024 / earlier", CLR, "Performance", "S I J", "89.99", p("p-novium-2-spsenior-composite-hockey-stick/351498/351498-1")),
 ],
 "Sherwood": [
@@ -95,6 +95,7 @@ INV = {
  ("CODE Photon 2 (+ 64\")", "2026", CUR, "Mid-range", "S I", "189.99", p("p-code-photon-2-senior-composite-hockey-stick/722923/722923-9")),
  ("CODE Photon 3", "2026", CUR, "Performance", "S I", "149.99", p("p-code-photon-3-senior-composite-hockey-stick/722617/722617-3")),
  ("Rekker Morph Pro (+ 64\", Canada Ed.)", "2025", CUR25, "Elite (flagship)", "S I J Y", "349.99", p("p-rekker-morph-pro-senior-composite-hockey-stick/727142/727142-3")),
+ ("Rekker DüsselMorph Pro", "2026 LE (NHL Düsseldorf)", LE, "Elite (flagship)", "S I J Y", "359.99", p("p-rekker-dusselmorph-pro-senior-composite-hockey-stick/193022/193022-9")),
  ("Rekker Morph 1 / 2 / 3", "2025", CUR25, "Elite-value / mid / perf.", "S I J", "249.99 / 169.99 / 139.99", p("p-rekker-morph-1-senior-composite-hockey-stick/867185/867185-7")),
  ("Rekker R10 / R20 / R30 / R40", "Junior Rekker line", UNC, "Junior/youth", "J Y", "Yth 89.99 - Jr 119.99", CAT["J"]),
  ("DLX Motion Pro", "New model; year not stated", UNC, "Elite", "S I J Y", "379.99", p("p-dlx-motion-pro-senior-composite-hockey-stick/121220/121220-3")),
@@ -104,7 +105,7 @@ INV = {
  ("CODE Encrypt Pro (+ Miami Ice LE)", "Previous CODE gen", CLR, "Elite", "S I J Y", "199.99 (was 339.99)", p("p-code-encrypt-pro-senior-composite-hockey-stick/145033/145033-7")),
  ("CODE Encrypt 1 / 2 / 3 / 4", "Previous CODE gen", CLR, "Mid / entry", "S I J", "69.99-169.99", p("p-code-encrypt-1-60-senior-composite-hockey-stick/145050/145050-9")),
  ("Code TMP 2", "Older", CLR, "Mid-range", "S I J", "89.99 (was 159.99)", p("p-code-tmp2-senior-composite-hockey-stick/926820/926820-19")),
- ("Rekker Legend Pro / 1 / 2 / 3 / 4", "Previous Rekker gen", CLR, "Elite to entry", "S I J", "44.99-164.99", p("p-rekker-legend-pro-senior-composite-hockey-stick/624475/624475-19")),
+ ("Rekker Legend Pro / 1 / 2 / 3", "Previous Rekker gen", CLR, "Elite to entry", "S I J", "49.99-164.99", p("p-rekker-legend-pro-senior-composite-hockey-stick/624475/624475-19")),
 ],
 "TRUE": [
  ("Catalyst Nitro 2026", "2026", CUR, "Elite (flagship)", "S I J Y", "399.99", p("p-catalyst-nitro-2026-senior-composite-hockey-stick/736565/736565-5")),
@@ -181,6 +182,7 @@ TECH = {
  ("CODE Photon 1 / 2", "Hybrid", "EVT", "1: Blackline NXT; Featherlite XT", "VR92 peel-ply; Photon 2: Blackline 32 carbon blade", "Tactile grip"),
  ("CODE Photon 3", "Hybrid", NS, "Featherlite", "Blackline 6 carbon, peel-ply", "-"),
  ("Rekker Morph Pro", "DuoFire dual-zone LOW (primary low + secondary higher zone)", "Ergo Taper Shaft (ETS)", "Blackline 25K Pyrofil; Featherlite XT; Dual-Carbon Frame (IW)", "VR92 blade (I-92 reinforcement)", "365 g @ 85 flex (IW); tactile grip"),
+ ("Rekker DüsselMorph Pro", "DuoFire dual-zone LOW (primary low + secondary higher zone)", "Ergo Taper Shaft (ETS)", "Blackline 25K Pyrofil; Featherlite XT; Dual-Carbon Frame", "VR92 blade", "365 g @ 85 flex (IW); limited edition, German-flag graphics; textured tactile grip"),
  ("Rekker Morph 1 / 2 / 3", "1 & 2: DuoFire; 3: not specified", "ETS (1, 2)", "Blackline 25K Pyrofil; Featherlite XT (1) / X (2); 3: Blackline 6", "VR92 (2: with I-92 inlay)", "-"),
  ("Rekker R10-R40 (Jr/Yth)", "DuoFire (Rekker junior = low kick)", "Junior ETS", "Blackline 25K Pyrofil; Featherlite X", "VR92; youth-profiled blade", "-"),
  ("DLX Motion Pro", "DuoFire dual zone", "ETS", "Blackline 25K Pyrofil; Featherlite XT", "VR92", "Diamond tactile grip; same tech list as Rekker Morph Pro; retailers call it low kick"),
@@ -233,10 +235,10 @@ CURVES = [
 ]
 
 SOURCES = [
- ("Trio Hockey - Senior sticks (200 listings)", CAT["S"]),
+ ("Trio Hockey - Senior sticks (196 listings)", CAT["S"]),
  ("Trio Hockey - Intermediate sticks (138 listings)", CAT["I"]),
- ("Trio Hockey - Junior sticks (200 listings)", CAT["J"]),
- ("Trio Hockey - Youth sticks (65 listings)", CAT["Y"]),
+ ("Trio Hockey - Junior sticks (203 listings)", CAT["J"]),
+ ("Trio Hockey - Youth sticks (64 listings)", CAT["Y"]),
  ("Trio Hockey - Sports Rousseau Laval store page", T + "Stores/s-sports-rousseau-laval/3151"),
  ("Bauer - PULSE stick (Fusion kick description)", "https://ca.bauer.com/products/bauer-pulse-stick-senior"),
  ("Bauer - Supreme Fuse (ER Spine mid, 5-sided shaft)", "https://ca.bauer.com/products/bauer-supreme-fuse-grip-stick-youth"),
@@ -257,6 +259,8 @@ SOURCES = [
  ("Ice Warehouse - Warrior sticks (Alpha LX3 hybrid)", "https://www.icewarehouse.com/Warrior_Composite_Hockey_Sticks/catpage-SRCSWARR.html"),
  ("Pure Hockey - Sherwood Rekker Morph Pro (DuoFire)", "https://www.purehockey.com/product/sherwood-rekker-morph-pro-composite-hockey-stick-youth/itm/66465-11/"),
  ("Ice Warehouse - Rekker Morph Pro 64 (specs)", "https://www.icewarehouse.com/Sherwood_Rekker__Morph_Pro_64/descpage-SMR64.html"),
+ ("Ice Warehouse - Rekker DüsselMorph Pro (low + DuoFire, LE)", "https://www.icewarehouse.com/Sherwood_Rekker_DusselMorph_Pro/descpage-SDMOR.html"),
+ ("Jerry's Hockey - Rekker DüsselMorph Pro (low kick)", "https://jerryshockey.com/products/sherwood-rekker-dussel-morph-pro-one-piece-stick-junior-30flex"),
  ("Pure Hockey - Sherwood CODE Photon Pro (2026)", "https://www.purehockey.com/product/sherwood-code-photon-pro-composite-hockey-stick-senior/itm/70788-41/"),
  ("The Hockey Shop - CODE Photon review (2026-27)", "https://www.thehockeyshop.com/blogs/the-hockey-blog/sherwood-code-photon-hockey-stick-review"),
  ("Pure Hockey - TRUE Catalyst Nitro (2026)", "https://www.purehockey.com/product/true-catalyst-nitro-composite-hockey-stick-senior/itm/70604-41/"),

@@ -17,7 +17,7 @@ def expected(P):
         ok=True
         if P.get("cat") and P["cat"] not in m["cats"]: ok=False
         if P.get("shot") and m["k"] not in SHOTFIT[P["shot"]]: ok=False
-        if P.get("kick") and m["k"]!=P["kick"]: ok=False
+        if P.get("kick") and m["k"]!=P["kick"] and not (P["kick"]=="low" and m["k"] in ("ultra","duo")): ok=False
         if P.get("bud"):
             lo,hi=map(float,P["bud"].split("-"))
             if m["pn"] is None or not (lo<=m["pn"]<=hi): ok=False

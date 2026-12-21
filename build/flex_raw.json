@@ -75,6 +75,7 @@
 "30P92",
 "40P28",
 "40P92",
+"50P28",
 "50P92"
 ],
 "BAUER|Pulse - Senior Composite Hockey Stick": [
@@ -135,13 +136,11 @@
 "87P28"
 ],
 "BAUER|S24 Nexus Performance Grip - Junior Composite Hockey Stick": [
-"40P28",
 "40P92",
 "50P28",
 "50P92"
 ],
 "BAUER|S24 Nexus Performance Grip - Youth Composite Hockey Stick": [
-"20P92",
 "30P28",
 "30P92"
 ],
@@ -259,6 +258,7 @@
 "77P88",
 "77P92",
 "87P28",
+"87P88",
 "87P92"
 ],
 "BAUER|S25 Vapor League - Senior Composite Hockey Stick": [
@@ -487,9 +487,6 @@
 "40P29",
 "50P29"
 ],
-"CCM|Barbie x CCM Jetspeed FTW - Youth Composite Hockey Stick": [
-"30P29"
-],
 "CCM|Jetspeed - Youth Composite Hockey Stick": [
 "40P28",
 "40P29"
@@ -616,7 +613,6 @@
 "65P29",
 "70P29",
 "75P28",
-"75P29",
 "85P28",
 "85P29"
 ],
@@ -727,7 +723,6 @@
 "CCM|Jetspeed FTW - Junior Girls' Composite Hockey Stick": [
 "40P28",
 "40P29",
-"50P28",
 "50P29"
 ],
 "CCM|Jetspeed FTW - Senior Women's Composite Hockey Stick": [
@@ -859,7 +854,6 @@
 "50P29Q"
 ],
 "CCM|Ribcor Trigger 10 Pro Teal - Senior Composite Hockey Stick": [
-"65P29Q",
 "70P28Q",
 "75P28Q",
 "75P29Q",
@@ -924,7 +918,6 @@
 ],
 "CCM|Ribcor Trigger 9 Pro - Senior Composite Hockey Stick": [
 "70P28",
-"70P29",
 "75P28",
 "75P29",
 "85P28",
@@ -1164,8 +1157,7 @@
 "40P28",
 "40P29",
 "40P90TM",
-"50P28",
-"50P90TM"
+"50P28"
 ],
 "CCM|Tacks XF - Senior Composite Hockey Stick": [
 "70P28",
@@ -1185,7 +1177,6 @@
 ],
 "CCM|Tacks XF 70 - Senior Composite Hockey Stick": [
 "75P28",
-"75P29",
 "85P29"
 ],
 "CCM|Tacks XF Ghost - Intermediate Composite Hockey Stick": [
@@ -1299,7 +1290,6 @@
 "75PP28",
 "75PP88",
 "75PP92",
-"85P90MX",
 "85PP28",
 "85PP92"
 ],
@@ -1593,7 +1583,6 @@
 "SHERWOOD|Rekker Morph 1 - 64\" - Senior Composite Hockey Stick": [
 "75P90MX",
 "75PP28",
-"75PP88",
 "75PP92",
 "85P90MX",
 "85PP28",
@@ -1941,6 +1930,7 @@
 "50T28"
 ],
 "TRUE|Project X Glitch - Senior Composite Hockey Stick": [
+"65T28",
 "70T28",
 "70T86",
 "70T92",
@@ -1988,7 +1978,6 @@
 "85W28"
 ],
 "WARRIOR|Alpha Deluxe - Youth Composite Hockey Stick": [
-"20W03",
 "20W28"
 ],
 "WARRIOR|Alpha Deluxe White - Intermediate Composite Hockey Stick": [
@@ -2042,7 +2031,6 @@
 "75W05",
 "75W28",
 "75W88",
-"75W90TM",
 "85W02",
 "85W03",
 "85W05",
@@ -2216,8 +2204,7 @@
 "WARRIOR|Novium 2 Pro White - Senior Composite Hockey Stick": [
 "70W03",
 "75W28",
-"85W03",
-"85W28"
+"85W03"
 ],
 "WARRIOR|Novium 2 SP - Intermediate Composite Hockey Stick": [
 "55W03",
@@ -2317,5 +2304,40 @@
 "WARRIOR|Schaef Daddy Young Gunz QR7 Pro - Youth Composite Hockey Stick": [
 "20W03",
 "20W28"
+],
+"CCM|Ribcor Trigger Unleashed - Junior Composite Hockey Stick": [
+"40P90TM",
+"40PP28",
+"40PP29",
+"50PP28",
+"50PP29"
+],
+"CCM|Ribcor Trigger Unleashed XT - Junior Composite Hockey Stick": [
+"40P90TM",
+"40PP28",
+"40PP29",
+"50P90TM",
+"50PP28",
+"50PP29"
+],
+"SHERWOOD|REKKER DüsselMorph Pro - Intermediate Composite Hockey Stick": [
+"55PP28",
+"65PP28"
+],
+"SHERWOOD|REKKER DüsselMorph Pro - Junior Composite Hockey Stick": [
+"30PP28",
+"40PP28",
+"50PP28"
+],
+"SHERWOOD|REKKER DüsselMorph Pro - Senior Composite Hockey Stick": [
+"68PP28",
+"68PP92",
+"75PP28",
+"75PP92",
+"85PP28",
+"85PP92"
+],
+"SHERWOOD|REKKER DüsselMorph Pro - Youth Composite Hockey Stick": [
+"20PP28"
 ]
 }

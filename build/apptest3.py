@@ -35,6 +35,14 @@ with sync_playwright() as p:
         got=pg.evaluate("t=>{const o=window.__sf.parse(t);return o.ref!=null?window.__sf.M[+o.ref].m:null}",txt)
         if got!=want: bad+=1; print("REF FAIL",txt,got)
     if pg.evaluate("window.__sf.parse('likes his vapor').ref")is not None: bad+=1; print("REF FAIL family should be kick only")
+    # single names, spacing/accents, kick words
+    for txt,want in [("glitch","Project X Glitch"),("flylite","S25 Vapor FlyLite"),("electro","Electro"),("dusselmorph","Rekker DüsselMorph Pro"),("qr7","Covert QR7 Pro"),("fly lite","S25 Vapor FlyLite"),("pulse2","S26 Pulse 2 (+ White Edition)"),("novium3 pro","Novium 3 Pro"),("trigger 80","Ribcor Trigger 80 / Trigger 60"),("hyperlite","S23 Vapor Hyperlite2 Grip"),("playrite","Playrite 0 / 1 / 2 / 3")]:
+        got=pg.evaluate("t=>{const o=window.__sf.parse(t);return o.ref!=null?window.__sf.M[+o.ref].m:null}",txt)
+        if got!=want and not (want.endswith("FlyLite") and got and got.endswith("FlyLite")): bad+=1; print("NAME FAIL",txt,got)
+    for txt,k in [("dual kick","duo"),("double kick","duo"),("mid-low","lowmid"),("mid low kick","lowmid"),("low kick","low"),("ultra low","ultra")]:
+        if pg.evaluate("t=>window.__sf.parse(t).kick",txt)!=k: bad+=1; print("KICK WORD FAIL",txt)
+    n=pg.evaluate("()=>{const s=window.__sf;s.B=Object.assign(s.blank(),{kick:'low'});return s.results().exact.length}")
+    if n!=sum(m["k"] in ("low","ultra","duo") for m in M): bad+=1; print("LOW COUNT FAIL",n)
     # flex filter: every exact result must come in the flex (+-3) for the size
     for prof in [{"cat":"S","flex":"85-85"},{"cat":"J","flex":"40-50"},{"cat":"I","flex":"60-60"},{"flex":"102-102"}]:
         r=pg.evaluate("""P=>{const s=window.__sf;s.B=Object.assign(s.blank(),P);return s.results().exact.map(x=>x.m.fx)}""",prof)
