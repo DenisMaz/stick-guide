@@ -49,6 +49,7 @@ function homeView(){const p=curP();
  <div class="wrap lift"><div class="card"><div class="prow"><span class="av" style="width:52px;height:52px;font-size:22px">${esc(initials(p))}</span><div><h2>${esc(st.name||t("Season"))}</h2>${AS.length>1?`<button type="button" class="link" data-go="me" style="font-size:13px;padding:0">+${AS.length-1} ${t("other season(s)")}</button>`:""}<span class="mut sm">${p.wt?`${esc(p.wt)} lb`:""}${(()=>{const pl=planOf(p);return [pl.cat?catName(pl.cat):"",pl.fx?pl.fx+" flex":"",pl.cv||"",pl.kick?kname(pl.kick):""].filter(Boolean).map(x=>" · "+esc(x)).join("")})()}</span></div><button type="button" class="link" data-go="me">${t("Edit")}</button></div>
  <div class="stats"><div><b>${+st.gp||0}</b>${t("Games")}</div><div><b>${+st.g||0}</b>${t("Goals")}</div><div><b>${+st.a||0}</b>${t("Assists")}</div><div class="pts"><b>${pts}</b>${t("Points")}</div></div></div>
  ${al.map(alertHtml).join("")}
+ ${p.fit&&p.fit.r?`<div class="card" style="border-left:6px solid ${KCOL[p.fit.r.kick]||"var(--blue)"}"><div class="sec" style="margin:0 0 6px"><h2 style="font-size:17px">${t("{n}'s Fit card",{n:esc(pname(p))})}</h2><button type="button" id="fitgo">${t("See the Fit card")}</button></div><div class="tags"><span class="tag g">${t(p.fit.r.style)}</span><span class="tag">${p.fit.r.flex||"–"} flex</span><span class="tag k" style="--kc:${KCOL[p.fit.r.kick]}">${esc(kname(p.fit.r.kick))}</span><span class="tag">${esc(p.fit.r.cv)}</span><span class="tag">${t("Lie")} ${p.fit.r.lie}</span></div></div>`:`<button class="card" type="button" id="fitgo" style="width:100%;text-align:left;border:0;background:var(--navy);color:#fff"><b style="font-size:19px;display:block">${t("Take the Fit test")} →</b><span style="color:#B9CBDD;font-size:14px">${t("15 questions, 3 minutes. Get the flex, kick, curve, lie and length that fit.")}</span></button>`}
  <button class="cta" type="button" id="findnext">${ic("find")} ${t("Find my next stick")}</button>
  <button class="btn ghost full" type="button" data-go="compare" style="margin-top:8px">⇄ ${t("Compare sticks")}</button>
  <div class="sec"><h2>${t("In the bag")}</h2><button type="button" data-add="1">+ ${t("Add a stick")}</button></div>
@@ -274,7 +275,7 @@ function openWho(){openSheet(t("Switch player"),S.players.map(x=>`<button class=
 function startAdd(){closeSheet();OB={};obStep=1;addMode=true;render();scrollTo(0,0)}
 
 /* ---------- one click handler for everything outside onboarding ---------- */
-document.addEventListener("click",e=>{if((!S.ob||addMode)&&!e.target.closest("#ov"))return;const T=e.target;const q=s=>T.closest(s);let b;
+document.addEventListener("click",e=>{if((!S.ob||addMode)&&!e.target.closest("#ov"))return;if(route==="fit"&&fitClick(e))return;if(e.target.closest("#fitgo")&&fitClick(e))return;const T=e.target;const q=s=>T.closest(s);let b;
  if(q("#shx")||T===$("ov")){closeSheet();return}
  if(b=q("[data-reset]")){const p=curP();if(p){p.plan=sugPlan(p.wt,p.cut,p.shot,p.cv);saveS();render()}return}
  if(b=q("[data-wish]")){e.stopPropagation();toggleWish(b.dataset.wish);return}

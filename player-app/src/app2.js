@@ -1,14 +1,14 @@
 /* ---------- routing ---------- */
 const TABS=[["home","Home"],["find","Find"],["locker","Locker"],["wish","Wishlist"],["learn","Learn"]];
 let addMode=false;
-const ROUTES=["home","find","locker","wish","learn","kick","curves","guide","sticks","me","compare"];
+const ROUTES=["home","find","locker","wish","learn","kick","curves","guide","sticks","me","compare","fit"];
 let route="home",obStep=0,OB={};
 function topBar(){const p=curP();return `<header class="top"><div class="wrap">${p&&p.name?`<button class="who" type="button" id="whob" aria-label="Player: ${esc(pname(p))}. Switch player"><span class="av">${esc(initials(p))}</span>${esc(p.name)} ${ic("down",16)}</button>`:`<span class="brand">Sticks Helper</span>`}<span class="sp"></span><span class="proto">PROTOTYPE</span><button class="tb" type="button" id="langb" aria-label="Language: ${LANG==="fr"?"Français":"English"}">${LANG==="fr"?"FR":"EN"}</button><button class="tb" type="button" id="meb" aria-label="Settings and players">${ic("gear",20)}</button></div></header>`}
-function drawTabs(){const el=$("tabs");el.hidden=!S.ob;const grp={kick:"learn",curves:"learn",guide:"learn",sticks:"learn",me:"",compare:"find"};const cur=grp[route]??route;el.innerHTML=TABS.map(([r,l])=>`<button type="button" data-r="${r}" ${cur===r?'aria-current="page"':""}>${ic({home:"home",find:"find",locker:"locker",wish:"heart",learn:"learn"}[r],22)}${t(l)}</button>`).join("")}
+function drawTabs(){const el=$("tabs");el.hidden=!S.ob;const grp={kick:"learn",curves:"learn",guide:"learn",sticks:"learn",me:"",compare:"find",fit:"home"};const cur=grp[route]??route;el.innerHTML=TABS.map(([r,l])=>`<button type="button" data-r="${r}" ${cur===r?'aria-current="page"':""}>${ic({home:"home",find:"find",locker:"locker",wish:"heart",learn:"learn"}[r],22)}${t(l)}</button>`).join("")}
 function go(r){if(!ROUTES.includes(r))r="home";route=r;if(location.hash.slice(1)!==r)history.replaceState(null,"","#"+r);render();scrollTo(0,0)}
 function render(){document.documentElement.lang=LANG==="fr"?"fr":"en";const a=$("app");
  if(!S.ob||addMode){a.innerHTML=obView();$("tabs").hidden=true;bindOb();return}
- const V={home:homeView,find:findView,locker:lockerView,wish:wishView,learn:learnView,kick:kickView,curves:curvesView,guide:guideView,sticks:sticksView,me:meView,compare:compareView};
+ const V={home:homeView,find:findView,locker:lockerView,wish:wishView,learn:learnView,kick:kickView,curves:curvesView,guide:guideView,sticks:sticksView,me:meView,compare:compareView,fit:fitView};
  a.onclick=null;a.oninput=null;a.innerHTML=topBar()+V[route]();drawTabs();renderCmpBar();
  if(route==="find")bindFind();if(route==="curves")bindCurves();if(route==="sticks")bindSticks();if(route==="me")bindMe();if(route==="compare")bindCompare()}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b)go(b.dataset.r)});
