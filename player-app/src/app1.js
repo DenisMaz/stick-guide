@@ -69,11 +69,11 @@ const WHAT=["","Blade cracked","Shaft broke","Broke on a slapshot","Broke on a s
 /* ---------- small ui helpers ---------- */
 const toast=s=>{const el=$("toast");el.textContent=s;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,3800)};
 let sheetOn=null;
-function openSheet(title,html,after){$("sht").textContent=title;$("shb").innerHTML=html;$("ov").hidden=false;sheetOn=title;if(after)after();setTimeout(()=>{const f=$("shb").querySelector("input,select,button");if(f&&!matchMedia("(hover:none)").matches)f.focus()},50)}
+function openSheet(title,html,after){$("sht").textContent=title;$("shb").innerHTML=html;$("ov").hidden=false;sheetOn=title;if(after)after();setTimeout(()=>{const f=$("shb").querySelector("input,select,button");if(f&&!matchMedia("(hover:none)").matches)f.focus({preventScroll:true});document.querySelector(".sheet").scrollTop=0},50)}
 const closeSheet=()=>{$("ov").hidden=true;sheetOn=null};
 $("shx").addEventListener("click",closeSheet);
 $("ov").addEventListener("click",e=>{if(e.target===$("ov"))closeSheet()});
-addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheet();stopV()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheet();if(typeof stopV==="function")stopV()}});
 const heartBtn=m=>{const on=inWish(m);return `<button type="button" class="heart" data-wish="${esc(mkey(m))}" aria-pressed="${on}" aria-label="${on?"Remove from":"Save to"} wishlist">${ic("heart",24,2)}</button>`};
 const inWish=m=>{const p=curP();return !!(p&&S.wish.some(w=>w.pid===p.id&&w.mk===mkey(m)))};
 const ringSvg=(left,total)=>{const f=Math.max(0,Math.min(1,left/total));const c=2*Math.PI*19;const col=left<=5?"var(--red)":"var(--green)";return `<svg class="ring" width="52" height="52" viewBox="0 0 44 44" role="img" aria-label="${left} of ${total} warranty days left"><circle cx="22" cy="22" r="19" fill="none" stroke="var(--card2)" stroke-width="5"/><circle cx="22" cy="22" r="19" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">${left}d</text></svg>`};

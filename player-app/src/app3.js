@@ -45,18 +45,25 @@ function homeView(){const p=curP();
  let picks="";{const keep=[B,live,P];B=profileToB(p);live={};P=B;const r=results();const L=(r.exact.length>=3?r.exact:r.all).slice(0,3);picks=L.map(pickRow).join("");[B,live,P]=keep}
  const ss=seasonStats(p);const wl=S.wish.filter(w=>w.pid===p.id);
  const sub=[p.pos==="D"?t("Defence"):p.pos==="F"?t("Forward"):"",age!=null?`${age} ${t("yrs")}`:"",p.hand?`${t("Shoots")} ${t(p.hand==="R"?"Right":"Left").toLowerCase()}`:"",p.team||""].filter(Boolean).join(" · ");
- return `<section class="hero"><div class="wrap"><p>${t(p.kid||isKid(p)?"Player":"Your player card")}</p><h1>${esc(p.name)}</h1><p>${esc(sub)}</p></div></section>
- <div class="wrap lift"><div class="card"><div class="prow"><span class="av" style="width:52px;height:52px;font-size:22px">${esc(initials(p))}</span><div><h2>${esc(st.name||t("Season"))}</h2>${AS.length>1?`<button type="button" class="link" data-go="me" style="font-size:13px;padding:0">+${AS.length-1} ${t("other season(s)")}</button>`:""}<span class="mut sm">${p.wt?`${esc(p.wt)} lb`:""}${(()=>{const pl=planOf(p);return [pl.cat?catName(pl.cat):"",pl.fx?pl.fx+" flex":"",pl.cv||"",pl.kick?kname(pl.kick):""].filter(Boolean).map(x=>" · "+esc(x)).join("")})()}</span></div><button type="button" class="link" data-go="me">${t("Edit")}</button></div>
- <div class="stats"><div><b>${+st.gp||0}</b>${t("Games")}</div><div><b>${+st.g||0}</b>${t("Goals")}</div><div><b>${+st.a||0}</b>${t("Assists")}</div><div class="pts"><b>${pts}</b>${t("Points")}</div></div></div>
- ${al.map(alertHtml).join("")}
- ${p.fit&&p.fit.r?`<div class="card" style="border-left:6px solid ${KCOL[p.fit.r.kick]||"var(--blue)"}"><div class="sec" style="margin:0 0 6px"><h2 style="font-size:17px">${t("{n}'s Fit card",{n:esc(pname(p))})}</h2><button type="button" id="fitgo">${t("See the Fit card")}</button></div><div class="tags"><span class="tag g">${t(p.fit.r.style)}</span><span class="tag">${p.fit.r.flex||"–"} flex</span><span class="tag k" style="--kc:${KCOL[p.fit.r.kick]}">${esc(kname(p.fit.r.kick))}</span><span class="tag">${esc(p.fit.r.cv)}</span><span class="tag">${t("Lie")} ${p.fit.r.lie}</span></div></div>`:`<button class="card" type="button" id="fitgo" style="width:100%;text-align:left;border:0;background:var(--navy);color:#fff"><b style="font-size:19px;display:block">${t("Take the Fit test")} →</b><span style="color:#B9CBDD;font-size:14px">${t("15 questions, 3 minutes. Get the flex, kick, curve, lie and length that fit.")}</span></button>`}
- <button class="cta" type="button" id="findnext">${ic("find")} ${t("Find my next stick")}</button>
- <button class="btn ghost full" type="button" data-go="compare" style="margin-top:8px">⇄ ${t("Compare sticks")}</button>
- <div class="sec"><h2>${t("In the bag")}</h2><button type="button" data-add="1">+ ${t("Add a stick")}</button></div>
- ${bag.length?bag.map(bagItem).join(""):`<div class="empty"><b>${t("No sticks yet")}</b>${t("Add the stick {n} uses now to track its warranty and how long it lasts.",{n:esc(pname(p))})}<div style="margin-top:12px"><button class="btn pri" type="button" data-add="1">${t("Add {n}'s stick",{n:esc(pname(p))})}</button></div></div>`}
+ const pl=planOf(p);const cur=bag.find(x=>x.st==="cur");const cm=cur&&lmodel(cur);const fr=p.fit&&p.fit.r;
+ const stK=(cm&&cm.k)||(cur&&cur.ok)||pl.kick||(fr&&fr.kick)||"low";
+ const kick=[sub,st.name||""].filter(Boolean).join(" · ");
+ const li=x=>{const m=lmodel(x);const wl=warrLeft(x);const ds=daysSince(x.d);const det=[x.st==="bak"?t("Backup"):t("In use"),ds!=null?`${ds} ${t("days")}`:"",x.fx?`${esc(x.fx)} flex`:"",x.cv?esc(x.cv.toUpperCase()):"",wl!=null&&x.st==="cur"?(wl>0?t("warranty: {n} days left",{n:wl}):t("warranty ended")):""].filter(Boolean).join(" · ");
+  return `<div class="li"><div><b>${esc(lname(x))}</b><em>${det}</em></div><div style="display:flex;gap:6px;flex:none"><button class="tag" type="button" data-broke="${x.id}" style="min-height:32px">${t("It broke")}</button><button class="tag" type="button" data-edit="${x.id}" style="min-height:32px">${t("Edit")}</button></div></div>`};
+ return `<div class="wrap" style="padding-top:14px"><div class="kick">${esc(kick)}</div><h1 class="pname">${esc(p.name)}</h1>
+ <div class="stage">${stickSvg(stK,{anim:true,bg:"#1b1b1b"})}</div>
+ <div class="trio"><button type="button" data-go="me"><b>${esc(pl.fx||"–")}</b><span>${t("Flex")}</span></button><button type="button" data-go="me"><b>${esc(pl.cv||"–")}</b><span>${t("Curve")}</span></button><button type="button" data-go="me"><b style="font-size:${(kname(pl.kick)||"").length>7?20:28}px">${esc(pl.kick?kname(pl.kick):"–")}</b><span>${t("Kick")} · ${pl.cat?catName(pl.cat):t("Size")}</span></button></div>
+ <button class="cta" type="button" id="findnext" style="margin-top:18px">${t("Find {n}'s next stick",{n:esc(pname(p))})}</button>
+ ${al.length?`<div style="margin-top:16px">${al.map(alertHtml).join("")}</div>`:""}
+ <div style="margin-top:8px">${fr?`<button class="li" type="button" id="fitgo"><div><b>${t(fr.style)}</b><em>${t("Fit card")} · ${fr.flex||"–"} flex · ${esc(kname(fr.kick))} · ${esc(fr.cv)} · ${t("Lie")} ${fr.lie}</em></div><span class="tag g">${t("Fit card")}</span></button>`:`<button class="li" type="button" id="fitgo"><div><b>${t("Take the Fit test")}</b><em>${t("15 questions, 3 minutes. Get the flex, kick, curve, lie and length that fit.")}</em></div><span class="tag g">${t("Start")}</span></button>`}
+ ${bag.map(li).join("")}
+ ${bag.length?`<button class="li" type="button" data-add="1"><div><b>${t("Add a stick")}</b><em>${t("Track its warranty and how long it lasts.")}</em></div><span class="tag">+</span></button>`:`<button class="li" type="button" data-add="1"><div><b>${t("Add {n}'s stick",{n:esc(pname(p))})}</b><em>${t("Add the stick {n} uses now to track its warranty and how long it lasts.",{n:esc(pname(p))})}</em></div><span class="tag">+</span></button>`}
+ <button class="li" type="button" data-go="compare"><div><b>${t("Compare sticks")}</b><em>${t("Side by side, 2 or 3 sticks")}</em></div><span class="tag">⇄</span></button></div>
+ <div class="sec"><h2>${esc(st.name||t("This season"))}</h2><button type="button" data-go="me">${AS.length>1?`+${AS.length-1} ${t("other season(s)")}`:t("Edit")}</button></div>
+ <div class="trio q"><div><b>${+st.gp||0}</b><span>${t("Games")}</span></div><div><b>${+st.g||0}</b><span>${t("Goals")}</span></div><div><b>${+st.a||0}</b><span>${t("Assists")}</span></div><div><b style="color:var(--red)">${pts}</b><span>${t("Points")}</span></div></div>
  <div class="sec"><h2>${t("Picks for {n}",{n:esc(pname(p))})}</h2><button type="button" id="findnext2">${t("See all")}</button></div>${picks}
- <div class="sec"><h2>${t("This season")}</h2><button type="button" data-go="locker">${t("Locker")}</button></div>${seasonHtml(ss)}
  ${wl.length?`<div class="sec"><h2>${t("Wishlist")}</h2><button type="button" data-go="wish">${t("See all")}</button></div>${wl.slice(0,2).map(w=>byKey[w.mk]?pickRow({m:byKey[w.mk]}):"").join("")}`:""}
+ <div class="sec"><h2>${t("This season")}</h2><button type="button" data-go="locker">${t("Locker")}</button></div>${seasonHtml(ss)}
  ${learnTiles()}</div>`}
 const learnTiles=()=>`<div class="sec"><h2>${t("Learn the basics")}</h2><button type="button" data-go="learn">${t("See all")}</button></div><div class="tiles">
  <button class="tile" type="button" data-go="kick">${ic("learn")}<b>${t("Kick points")}</b><span>${t("Where a stick bends, and who it suits")}</span></button>
@@ -93,14 +100,15 @@ function bindFind(){const f=$("qf");f.onsubmit=e=>{e.preventDefault();commitQ($(
  $("mic").onclick=startVoice}
 
 /* ---------- stick detail + compare ---------- */
-function openDetail(m){const p=curP();const fit=fitFor(m,p);const kp=KP[m.k];
- openSheet(nmOf(m),`${stickSvg(m.k,{anim:true})}${kp?`<p style="margin:6px 0 12px">${esc(kp.bend)}</p>`:""}
- <div class="kv"><div><b>${esc(m.pl)}</b>${t("Price")}</div><div><b style="font-size:15px">${m.k==="unknown"?"?":esc(kname(m.k))}</b>${t("Kick")}</div><div><b style="font-size:15px">${sizesTxt(m)}</b>${t("Sizes")}</div></div>
- ${fit?`<div class="alert ${fit.ok?"green":"red"}" style="margin-top:12px">${ic(fit.ok?"shield":"warn")}<div><b>${fit.ok?t("Fits {n}",{n:esc(pname(p))}):t("Not in {n}'s size and flex",{n:esc(pname(p))})}</b>${fit.ok&&fit.fx&&fit.fx.length?`${catName(fit.cat)} ${fit.fx.join(" / ")} flex`:""}</div></div>`:""}
- <dl><dt>${t("Usually")}</dt><dd>${esc(ptx(m))}</dd><dt>${t("Flex by size")}</dt><dd>${fxText(m)}</dd><dt>${t("Curves available")}</dt><dd>${m.cv&&m.cv.length?esc(m.cv.join(", ")):"–"}</dd><dt>${t("Kick")}</dt><dd>${esc(m.kick)}</dd><dt>${t("Shaft")}</dt><dd>${esc(m.shaft)}</dd><dt>${t("Blade")}</dt><dd>${esc(m.blade)}</dd><dt>${t("Notes")}</dt><dd>${esc(m.other)}</dd><dt>${t("Status")}</dt><dd>${esc(m.st)}</dd></dl>
+function openDetail(m){const p=curP();const fit=fitFor(m,p);const kp=KP[m.k];const bo=bestOffer(m);
+ openSheet(nmOf(m),`<div class="kick" style="margin-top:-4px">${esc(m.b)}${m.yr?" · "+esc(m.yr):""}</div>
+ <div class="stage">${stickSvg(m.k,{anim:true,bg:"#1b1b1b"})}</div>
+ <div class="tags" style="margin-top:12px">${m.k!=="unknown"?`<span class="tag g">${esc(kname(m.k))} ${t("kick")}</span>`:""}${fit?`<span class="tag ${fit.ok?"":"r"}">${fit.ok?t("Fits {n}",{n:esc(pname(p))}):t("Not in {n}'s size and flex",{n:esc(pname(p))})}</span>`:""}<span class="tag">${sizesTxt(m)}</span></div>
+ ${kp?`<p style="margin:12px 0 0;color:#CFCFCF">${esc(kp.bend)}</p>`:""}
+ <div class="g2b"><div><b>${bo?esc(fmtCur(bo.price,bo.cur)):esc(m.pl)}</b><span>${bo?t("Lowest price"):t("Price")} · ${esc(ptx(m))}</span></div><div><b>${fit&&fit.ok&&fit.fx&&fit.fx.length?esc(fit.fx.join(" / ")):esc((m.cv&&m.cv.length)||"–")}</b><span>${fit&&fit.ok&&fit.fx&&fit.fx.length?`${catName(fit.cat)} flex`:t("Curves available")}</span></div></div>
  ${availHtml(m)}
- <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-wish="${esc(mkey(m))}" aria-pressed="${inWish(m)}">${inWish(m)?"♥ "+t("Saved"):"♡ "+t("Save")}</button><button class="btn ghost" type="button" data-add="${esc(mkey(m))}">${t("I have this stick")}</button></div>
- <p class="mut sm" style="margin-top:12px">${t("Price bands are typical retail, not a live price. Check stock and price on each store's site.")}</p>`)}
+ <div class="row" style="margin-top:12px"><button class="btn pri" type="button" data-wish="${esc(mkey(m))}" aria-pressed="${inWish(m)}">${inWish(m)?"♥ "+t("Saved"):"♡ "+t("Save")}</button><button class="btn ghost" type="button" data-add="${esc(mkey(m))}">${t("I have this stick")}</button></div>
+ <details class="wd" style="margin-top:14px"><summary>${t("All specs")}</summary><dl><dt>${t("Flex by size")}</dt><dd>${fxText(m)}</dd><dt>${t("Curves available")}</dt><dd>${m.cv&&m.cv.length?esc(m.cv.join(", ")):"–"}</dd><dt>${t("Kick")}</dt><dd>${esc(m.kick)}</dd><dt>${t("Shaft")}</dt><dd>${esc(m.shaft)}</dd><dt>${t("Blade")}</dt><dd>${esc(m.blade)}</dd><dt>${t("Notes")}</dt><dd>${esc(m.other)}</dd><dt>${t("Status")}</dt><dd>${esc(m.st)}</dd></dl></details>`)}
 function renderCmpBar(){$("cbar").hidden=true}
 const cmpLbl=on=>on?"✓ "+t("Comparing"):"+ "+t("Compare");
 

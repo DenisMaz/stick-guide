@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E2A47">
+<meta name="theme-color" content="#0B0B0B">
 <meta name="robots" content="noindex,nofollow">
 <title>Sticks Helper</title>
-<meta name="claude:search" content="A hockey stick app for players and hockey parents: set up each player, find the next stick by typing or talking, keep a locker of every stick with warranty tracking and receipt photos, get alerts when a kid outgrows their stick or flex, and save a wishlist. Navy, ice blue and red, rounded cards, bilingual English and French. Also called a stick advisor or hockey equipment tracker.">
+<meta name="claude:search" content="A hockey stick app for players and hockey parents: set up each player, find the next stick by typing or talking, keep a locker of every stick with warranty tracking and receipt photos, get alerts when a kid outgrows their stick or flex, and save a wishlist. Black pro-shop look with big bold type, white and one red accent, bilingual English and French. Also called a stick advisor or hockey equipment tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#EEF4F9,#0A1420);--card:light-dark(#FFFFFF,#132233);--card2:light-dark(#F3F7FB,#1A2C40);--ink:light-dark(#0E2A47,#E6EEF6);--mut:light-dark(#4F6B86,#9BB0C4);
@@ -208,6 +208,100 @@ select.fld{-webkit-appearance:none;appearance:none;background-image:url("data:im
 .cmpv .g{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:6px}.cmpv .rl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:12px 2px 4px}.cmpv .cell{background:var(--card2);border-radius:10px;padding:8px;font-size:13px;overflow-wrap:anywhere;line-height:1.35}.cmpv .cell.win{background:var(--greenbg);box-shadow:inset 0 0 0 1.5px var(--green)}.cmpv .nm{border-top:5px solid var(--kc);background:var(--card);border-radius:12px;padding:8px;font-size:14px;line-height:1.25;box-shadow:var(--shadow)}.cmpv .nm b{display:block}.cmpb{margin-top:8px;height:30px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);color:var(--blue);font-size:12px;font-weight:700;padding:0 10px}.cmpb[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .rank{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}.mv{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}.mv .ib{width:40px;height:36px;border-radius:12px;font-size:13px}
 .wd summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:14px;padding:8px 0}
+
+/* ===== Pro shop design system ===== */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0B0B0B;--card:#141414;--card2:#1E1E1E;--ink:#FFFFFF;--mut:#8F8F8F;--navy:#0B0B0B;--line:#262626;--red:#E4202E;--redbg:#2A1012;--blue:#FFFFFF;--bluebg:#1E1E1E;--green:#4CD38A;--greenbg:#10261A;--amber:#F2C46B;--amberbg:#26200F;--shadow:none}
+body{font-family:Archivo,system-ui,sans-serif;background:#0B0B0B}
+h1,h2,.big,.pname,.shead h2,.best h3,.dn{font-family:"Archivo Narrow",Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+a{color:#fff}
+:focus-visible{outline:2px solid #fff}
+.top{background:#0B0B0B;border-bottom:1px solid var(--line)}
+.who{background:#1E1E1E}.tb{background:#1E1E1E}
+.av{background:var(--red)}
+.card{background:transparent;border:1px solid var(--line);border-radius:18px}
+.sec{margin:28px 2px 10px}.sec h2{font-size:20px}
+.sec button,.link{color:var(--mut);font-weight:600}
+.btn{border-radius:26px;background:#1E1E1E}
+.btn.pri{background:#fff;color:#0B0B0B}
+.btn.dark{background:#1E1E1E}
+.btn.ghost{box-shadow:inset 0 0 0 1px #3A3A3A}
+.btn[aria-pressed=true]{background:#fff;color:#0B0B0B}
+.cta{background:#fff;color:#0B0B0B;border-radius:32px;min-height:60px;justify-content:space-between;padding:0 8px 0 24px;font-size:17px;box-shadow:none}
+.cta>svg{display:none}
+.cta::after{content:"→";flex:none;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.alert{border-radius:14px;border:1px solid var(--line);background:#141414;color:var(--mut)}
+.alert.red{border-color:#5a1c22;background:#1a0c0e;color:#ff8f98}.alert.green{border-color:#1d4a31;background:#0d1a13;color:#7fe0aa}.alert.blue{color:#cfcfcf}
+.alert .go{color:#fff}
+.tag{background:transparent;border:1px solid #3A3A3A;color:#CFCFCF;border-radius:12px;padding:3px 10px}
+.tag.k{border:0}.tag.g{background:var(--red);border:0;color:#fff}.tag.r{border-color:#5a1c22;color:#ff8f98}
+.pick{background:transparent;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:14px 2px}
+.pct{background:transparent;color:#fff;font-family:"Archivo Narrow";font-size:20px;width:auto;min-width:52px;justify-content:flex-start}
+.heart{color:#fff}
+.kv{gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kv div{background:#0B0B0B;border-radius:0;padding:14px 8px;color:var(--mut);text-align:left;padding-left:14px}
+.kv b{font-family:"Archivo Narrow";font-size:26px}
+.tile{background:#141414;border:1px solid var(--line)}
+.tile svg{color:var(--red)}
+.fld{background:#141414;border:1px solid #333;border-radius:12px}
+.fld:focus{border-color:#fff}
+select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+.seg{background:#141414;border:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:#fff;color:#0B0B0B}
+.opt{background:#141414;border:1px solid var(--line);border-radius:14px}
+.opt[aria-pressed=true]{border-color:#fff;background:#1E1E1E}
+.dots i{height:4px;background:#2a2a2a}.dots i.on{background:var(--red)}
+.ob h1{font-size:44px;line-height:.95}
+.welcome{background:radial-gradient(120% 90% at 80% 20%,#2b2b2b,#0B0B0B 70%);border:1px solid var(--line)}
+.welcome h1{font-size:52px;line-height:.92}.welcome p{color:#BDBDBD}
+.search{background:#141414;border:1px solid #333}
+.search:focus-within{border-color:#fff}
+.ib{background:#1E1E1E}.ib.go{background:var(--red)}
+.sug{background:transparent;border:1px solid #333}
+.chip{background:#fff;color:#0B0B0B}.chip.live{color:#fff;box-shadow:inset 0 0 0 1px #3A3A3A}
+.hint{background:#141414;border:1px solid var(--line)}
+.best{background:radial-gradient(120% 80% at 75% 30%,#262626,#0B0B0B 70%);border:1px solid var(--line)}
+.best h3{font-size:34px;line-height:.95}.best .lbl{color:var(--red)}
+.best .btn.pri{background:#fff;color:#0B0B0B}
+.empty{background:transparent;border:1px dashed #333}
+.ov{background:rgba(0,0,0,.7)}
+.sheet{background:#0B0B0B;border-top:1px solid var(--line)}
+.shead h2{font-size:34px;line-height:.95}
+.x{background:#1E1E1E}
+.season div{background:#0B0B0B;border:1px solid var(--line)}
+.season b{font-family:"Archivo Narrow";font-size:26px}
+nav.tabs{left:0;right:0;bottom:0;max-width:none;border-radius:0;background:#0B0B0B;border-top:1px solid var(--line);box-shadow:none;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav.tabs button{color:#777}
+nav.tabs button[aria-current=page]{background:transparent;color:#fff}
+nav.tabs button[aria-current=page] svg{color:var(--red)}
+.cbar{background:#141414;border:1px solid var(--line)}
+.toast{background:#fff;color:#0B0B0B}
+.ksel button{background:#141414;border:1px solid var(--line)}.ksel button[aria-pressed=true]{background:#fff;color:#0B0B0B}
+.res div{background:#0B0B0B}.res div.me{background:#1E1E1E}
+.avail{background:transparent;border:1px solid var(--line)}.avail a .go{color:var(--red)}
+.cmpv .cell{background:#141414}.cmpv .nm{background:#141414;border:1px solid var(--line);border-top:4px solid var(--kc)}
+.rank{background:#fff;color:#0B0B0B}
+.wd summary{color:#fff}
+.proto{background:transparent;border:1px solid var(--red);color:var(--red)}
+.nhl{background:#141414}
+/* new Pro shop pieces */
+.kick{font-size:13px;color:var(--mut);font-weight:600}
+.pname{font-size:clamp(56px,17vw,84px);line-height:.88;margin:4px 0 0;overflow-wrap:anywhere}
+.stage{margin:16px -16px 0;padding:18px 16px 8px;background:radial-gradient(110% 90% at 70% 40%,#2B2B2B,#0B0B0B 70%);color:#fff}
+.stage .stick{margin:0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -16px}
+.trio>*{padding:12px 16px;border-right:1px solid var(--line);background:none;border-top:0;border-bottom:0;border-left:0;color:inherit;text-align:left}
+.trio>*:last-child{border-right:0}
+.trio b{display:block;font-family:"Archivo Narrow";font-size:28px;line-height:1.05}
+.trio span{font-size:12px;color:var(--mut)}
+.trio.q{grid-template-columns:repeat(4,minmax(0,1fr))}
+.li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line);width:100%;background:none;border-top:0;border-left:0;border-right:0;color:inherit;text-align:left}
+.li b{display:block;font-weight:700;font-size:15px}.li em{display:block;font-style:normal;font-size:13px;color:var(--mut)}
+.li .tag{flex:none}
+.g2b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px -16px 0}
+.g2b>div{background:#0B0B0B;padding:14px 16px}
+.g2b b{display:block;font-family:"Archivo Narrow";font-size:30px;line-height:1.05}
+.g2b span{font-size:12px;color:var(--mut)}
+.sheet .stage,.sheet .g2b{margin-left:-16px;margin-right:-16px}
 </style>
 </head>
 <body>
@@ -532,11 +626,11 @@ const WHAT=["","Blade cracked","Shaft broke","Broke on a slapshot","Broke on a s
 /* ---------- small ui helpers ---------- */
 const toast=s=>{const el=$("toast");el.textContent=s;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,3800)};
 let sheetOn=null;
-function openSheet(title,html,after){$("sht").textContent=title;$("shb").innerHTML=html;$("ov").hidden=false;sheetOn=title;if(after)after();setTimeout(()=>{const f=$("shb").querySelector("input,select,button");if(f&&!matchMedia("(hover:none)").matches)f.focus()},50)}
+function openSheet(title,html,after){$("sht").textContent=title;$("shb").innerHTML=html;$("ov").hidden=false;sheetOn=title;if(after)after();setTimeout(()=>{const f=$("shb").querySelector("input,select,button");if(f&&!matchMedia("(hover:none)").matches)f.focus({preventScroll:true});document.querySelector(".sheet").scrollTop=0},50)}
 const closeSheet=()=>{$("ov").hidden=true;sheetOn=null};
 $("shx").addEventListener("click",closeSheet);
 $("ov").addEventListener("click",e=>{if(e.target===$("ov"))closeSheet()});
-addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheet();stopV()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheet();if(typeof stopV==="function")stopV()}});
 const heartBtn=m=>{const on=inWish(m);return `<button type="button" class="heart" data-wish="${esc(mkey(m))}" aria-pressed="${on}" aria-label="${on?"Remove from":"Save to"} wishlist">${ic("heart",24,2)}</button>`};
 const inWish=m=>{const p=curP();return !!(p&&S.wish.some(w=>w.pid===p.id&&w.mk===mkey(m)))};
 const ringSvg=(left,total)=>{const f=Math.max(0,Math.min(1,left/total));const c=2*Math.PI*19;const col=left<=5?"var(--red)":"var(--green)";return `<svg class="ring" width="52" height="52" viewBox="0 0 44 44" role="img" aria-label="${left} of ${total} warranty days left"><circle cx="22" cy="22" r="19" fill="none" stroke="var(--card2)" stroke-width="5"/><circle cx="22" cy="22" r="19" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">${left}d</text></svg>`};
@@ -800,18 +894,25 @@ function homeView(){const p=curP();
  let picks="";{const keep=[B,live,P];B=profileToB(p);live={};P=B;const r=results();const L=(r.exact.length>=3?r.exact:r.all).slice(0,3);picks=L.map(pickRow).join("");[B,live,P]=keep}
  const ss=seasonStats(p);const wl=S.wish.filter(w=>w.pid===p.id);
  const sub=[p.pos==="D"?t("Defence"):p.pos==="F"?t("Forward"):"",age!=null?`${age} ${t("yrs")}`:"",p.hand?`${t("Shoots")} ${t(p.hand==="R"?"Right":"Left").toLowerCase()}`:"",p.team||""].filter(Boolean).join(" · ");
- return `<section class="hero"><div class="wrap"><p>${t(p.kid||isKid(p)?"Player":"Your player card")}</p><h1>${esc(p.name)}</h1><p>${esc(sub)}</p></div></section>
- <div class="wrap lift"><div class="card"><div class="prow"><span class="av" style="width:52px;height:52px;font-size:22px">${esc(initials(p))}</span><div><h2>${esc(st.name||t("Season"))}</h2>${AS.length>1?`<button type="button" class="link" data-go="me" style="font-size:13px;padding:0">+${AS.length-1} ${t("other season(s)")}</button>`:""}<span class="mut sm">${p.wt?`${esc(p.wt)} lb`:""}${(()=>{const pl=planOf(p);return [pl.cat?catName(pl.cat):"",pl.fx?pl.fx+" flex":"",pl.cv||"",pl.kick?kname(pl.kick):""].filter(Boolean).map(x=>" · "+esc(x)).join("")})()}</span></div><button type="button" class="link" data-go="me">${t("Edit")}</button></div>
- <div class="stats"><div><b>${+st.gp||0}</b>${t("Games")}</div><div><b>${+st.g||0}</b>${t("Goals")}</div><div><b>${+st.a||0}</b>${t("Assists")}</div><div class="pts"><b>${pts}</b>${t("Points")}</div></div></div>
- ${al.map(alertHtml).join("")}
- ${p.fit&&p.fit.r?`<div class="card" style="border-left:6px solid ${KCOL[p.fit.r.kick]||"var(--blue)"}"><div class="sec" style="margin:0 0 6px"><h2 style="font-size:17px">${t("{n}'s Fit card",{n:esc(pname(p))})}</h2><button type="button" id="fitgo">${t("See the Fit card")}</button></div><div class="tags"><span class="tag g">${t(p.fit.r.style)}</span><span class="tag">${p.fit.r.flex||"–"} flex</span><span class="tag k" style="--kc:${KCOL[p.fit.r.kick]}">${esc(kname(p.fit.r.kick))}</span><span class="tag">${esc(p.fit.r.cv)}</span><span class="tag">${t("Lie")} ${p.fit.r.lie}</span></div></div>`:`<button class="card" type="button" id="fitgo" style="width:100%;text-align:left;border:0;background:var(--navy);color:#fff"><b style="font-size:19px;display:block">${t("Take the Fit test")} →</b><span style="color:#B9CBDD;font-size:14px">${t("15 questions, 3 minutes. Get the flex, kick, curve, lie and length that fit.")}</span></button>`}
- <button class="cta" type="button" id="findnext">${ic("find")} ${t("Find my next stick")}</button>
- <button class="btn ghost full" type="button" data-go="compare" style="margin-top:8px">⇄ ${t("Compare sticks")}</button>
- <div class="sec"><h2>${t("In the bag")}</h2><button type="button" data-add="1">+ ${t("Add a stick")}</button></div>
- ${bag.length?bag.map(bagItem).join(""):`<div class="empty"><b>${t("No sticks yet")}</b>${t("Add the stick {n} uses now to track its warranty and how long it lasts.",{n:esc(pname(p))})}<div style="margin-top:12px"><button class="btn pri" type="button" data-add="1">${t("Add {n}'s stick",{n:esc(pname(p))})}</button></div></div>`}
+ const pl=planOf(p);const cur=bag.find(x=>x.st==="cur");const cm=cur&&lmodel(cur);const fr=p.fit&&p.fit.r;
+ const stK=(cm&&cm.k)||(cur&&cur.ok)||pl.kick||(fr&&fr.kick)||"low";
+ const kick=[sub,st.name||""].filter(Boolean).join(" · ");
+ const li=x=>{const m=lmodel(x);const wl=warrLeft(x);const ds=daysSince(x.d);const det=[x.st==="bak"?t("Backup"):t("In use"),ds!=null?`${ds} ${t("days")}`:"",x.fx?`${esc(x.fx)} flex`:"",x.cv?esc(x.cv.toUpperCase()):"",wl!=null&&x.st==="cur"?(wl>0?t("warranty: {n} days left",{n:wl}):t("warranty ended")):""].filter(Boolean).join(" · ");
+  return `<div class="li"><div><b>${esc(lname(x))}</b><em>${det}</em></div><div style="display:flex;gap:6px;flex:none"><button class="tag" type="button" data-broke="${x.id}" style="min-height:32px">${t("It broke")}</button><button class="tag" type="button" data-edit="${x.id}" style="min-height:32px">${t("Edit")}</button></div></div>`};
+ return `<div class="wrap" style="padding-top:14px"><div class="kick">${esc(kick)}</div><h1 class="pname">${esc(p.name)}</h1>
+ <div class="stage">${stickSvg(stK,{anim:true,bg:"#1b1b1b"})}</div>
+ <div class="trio"><button type="button" data-go="me"><b>${esc(pl.fx||"–")}</b><span>${t("Flex")}</span></button><button type="button" data-go="me"><b>${esc(pl.cv||"–")}</b><span>${t("Curve")}</span></button><button type="button" data-go="me"><b style="font-size:${(kname(pl.kick)||"").length>7?20:28}px">${esc(pl.kick?kname(pl.kick):"–")}</b><span>${t("Kick")} · ${pl.cat?catName(pl.cat):t("Size")}</span></button></div>
+ <button class="cta" type="button" id="findnext" style="margin-top:18px">${t("Find {n}'s next stick",{n:esc(pname(p))})}</button>
+ ${al.length?`<div style="margin-top:16px">${al.map(alertHtml).join("")}</div>`:""}
+ <div style="margin-top:8px">${fr?`<button class="li" type="button" id="fitgo"><div><b>${t(fr.style)}</b><em>${t("Fit card")} · ${fr.flex||"–"} flex · ${esc(kname(fr.kick))} · ${esc(fr.cv)} · ${t("Lie")} ${fr.lie}</em></div><span class="tag g">${t("Fit card")}</span></button>`:`<button class="li" type="button" id="fitgo"><div><b>${t("Take the Fit test")}</b><em>${t("15 questions, 3 minutes. Get the flex, kick, curve, lie and length that fit.")}</em></div><span class="tag g">${t("Start")}</span></button>`}
+ ${bag.map(li).join("")}
+ ${bag.length?`<button class="li" type="button" data-add="1"><div><b>${t("Add a stick")}</b><em>${t("Track its warranty and how long it lasts.")}</em></div><span class="tag">+</span></button>`:`<button class="li" type="button" data-add="1"><div><b>${t("Add {n}'s stick",{n:esc(pname(p))})}</b><em>${t("Add the stick {n} uses now to track its warranty and how long it lasts.",{n:esc(pname(p))})}</em></div><span class="tag">+</span></button>`}
+ <button class="li" type="button" data-go="compare"><div><b>${t("Compare sticks")}</b><em>${t("Side by side, 2 or 3 sticks")}</em></div><span class="tag">⇄</span></button></div>
+ <div class="sec"><h2>${esc(st.name||t("This season"))}</h2><button type="button" data-go="me">${AS.length>1?`+${AS.length-1} ${t("other season(s)")}`:t("Edit")}</button></div>
+ <div class="trio q"><div><b>${+st.gp||0}</b><span>${t("Games")}</span></div><div><b>${+st.g||0}</b><span>${t("Goals")}</span></div><div><b>${+st.a||0}</b><span>${t("Assists")}</span></div><div><b style="color:var(--red)">${pts}</b><span>${t("Points")}</span></div></div>
  <div class="sec"><h2>${t("Picks for {n}",{n:esc(pname(p))})}</h2><button type="button" id="findnext2">${t("See all")}</button></div>${picks}
- <div class="sec"><h2>${t("This season")}</h2><button type="button" data-go="locker">${t("Locker")}</button></div>${seasonHtml(ss)}
  ${wl.length?`<div class="sec"><h2>${t("Wishlist")}</h2><button type="button" data-go="wish">${t("See all")}</button></div>${wl.slice(0,2).map(w=>byKey[w.mk]?pickRow({m:byKey[w.mk]}):"").join("")}`:""}
+ <div class="sec"><h2>${t("This season")}</h2><button type="button" data-go="locker">${t("Locker")}</button></div>${seasonHtml(ss)}
  ${learnTiles()}</div>`}
 const learnTiles=()=>`<div class="sec"><h2>${t("Learn the basics")}</h2><button type="button" data-go="learn">${t("See all")}</button></div><div class="tiles">
  <button class="tile" type="button" data-go="kick">${ic("learn")}<b>${t("Kick points")}</b><span>${t("Where a stick bends, and who it suits")}</span></button>
@@ -848,14 +949,15 @@ function bindFind(){const f=$("qf");f.onsubmit=e=>{e.preventDefault();commitQ($(
  $("mic").onclick=startVoice}
 
 /* ---------- stick detail + compare ---------- */
-function openDetail(m){const p=curP();const fit=fitFor(m,p);const kp=KP[m.k];
- openSheet(nmOf(m),`${stickSvg(m.k,{anim:true})}${kp?`<p style="margin:6px 0 12px">${esc(kp.bend)}</p>`:""}
- <div class="kv"><div><b>${esc(m.pl)}</b>${t("Price")}</div><div><b style="font-size:15px">${m.k==="unknown"?"?":esc(kname(m.k))}</b>${t("Kick")}</div><div><b style="font-size:15px">${sizesTxt(m)}</b>${t("Sizes")}</div></div>
- ${fit?`<div class="alert ${fit.ok?"green":"red"}" style="margin-top:12px">${ic(fit.ok?"shield":"warn")}<div><b>${fit.ok?t("Fits {n}",{n:esc(pname(p))}):t("Not in {n}'s size and flex",{n:esc(pname(p))})}</b>${fit.ok&&fit.fx&&fit.fx.length?`${catName(fit.cat)} ${fit.fx.join(" / ")} flex`:""}</div></div>`:""}
- <dl><dt>${t("Usually")}</dt><dd>${esc(ptx(m))}</dd><dt>${t("Flex by size")}</dt><dd>${fxText(m)}</dd><dt>${t("Curves available")}</dt><dd>${m.cv&&m.cv.length?esc(m.cv.join(", ")):"–"}</dd><dt>${t("Kick")}</dt><dd>${esc(m.kick)}</dd><dt>${t("Shaft")}</dt><dd>${esc(m.shaft)}</dd><dt>${t("Blade")}</dt><dd>${esc(m.blade)}</dd><dt>${t("Notes")}</dt><dd>${esc(m.other)}</dd><dt>${t("Status")}</dt><dd>${esc(m.st)}</dd></dl>
+function openDetail(m){const p=curP();const fit=fitFor(m,p);const kp=KP[m.k];const bo=bestOffer(m);
+ openSheet(nmOf(m),`<div class="kick" style="margin-top:-4px">${esc(m.b)}${m.yr?" · "+esc(m.yr):""}</div>
+ <div class="stage">${stickSvg(m.k,{anim:true,bg:"#1b1b1b"})}</div>
+ <div class="tags" style="margin-top:12px">${m.k!=="unknown"?`<span class="tag g">${esc(kname(m.k))} ${t("kick")}</span>`:""}${fit?`<span class="tag ${fit.ok?"":"r"}">${fit.ok?t("Fits {n}",{n:esc(pname(p))}):t("Not in {n}'s size and flex",{n:esc(pname(p))})}</span>`:""}<span class="tag">${sizesTxt(m)}</span></div>
+ ${kp?`<p style="margin:12px 0 0;color:#CFCFCF">${esc(kp.bend)}</p>`:""}
+ <div class="g2b"><div><b>${bo?esc(fmtCur(bo.price,bo.cur)):esc(m.pl)}</b><span>${bo?t("Lowest price"):t("Price")} · ${esc(ptx(m))}</span></div><div><b>${fit&&fit.ok&&fit.fx&&fit.fx.length?esc(fit.fx.join(" / ")):esc((m.cv&&m.cv.length)||"–")}</b><span>${fit&&fit.ok&&fit.fx&&fit.fx.length?`${catName(fit.cat)} flex`:t("Curves available")}</span></div></div>
  ${availHtml(m)}
- <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-wish="${esc(mkey(m))}" aria-pressed="${inWish(m)}">${inWish(m)?"♥ "+t("Saved"):"♡ "+t("Save")}</button><button class="btn ghost" type="button" data-add="${esc(mkey(m))}">${t("I have this stick")}</button></div>
- <p class="mut sm" style="margin-top:12px">${t("Price bands are typical retail, not a live price. Check stock and price on each store's site.")}</p>`)}
+ <div class="row" style="margin-top:12px"><button class="btn pri" type="button" data-wish="${esc(mkey(m))}" aria-pressed="${inWish(m)}">${inWish(m)?"♥ "+t("Saved"):"♡ "+t("Save")}</button><button class="btn ghost" type="button" data-add="${esc(mkey(m))}">${t("I have this stick")}</button></div>
+ <details class="wd" style="margin-top:14px"><summary>${t("All specs")}</summary><dl><dt>${t("Flex by size")}</dt><dd>${fxText(m)}</dd><dt>${t("Curves available")}</dt><dd>${m.cv&&m.cv.length?esc(m.cv.join(", ")):"–"}</dd><dt>${t("Kick")}</dt><dd>${esc(m.kick)}</dd><dt>${t("Shaft")}</dt><dd>${esc(m.shaft)}</dd><dt>${t("Blade")}</dt><dd>${esc(m.blade)}</dd><dt>${t("Notes")}</dt><dd>${esc(m.other)}</dd><dt>${t("Status")}</dt><dd>${esc(m.st)}</dd></dl></details>`)}
 function renderCmpBar(){$("cbar").hidden=true}
 const cmpLbl=on=>on?"✓ "+t("Comparing"):"+ "+t("Compare");
 
@@ -1175,14 +1277,14 @@ function fitView(){const p=curP();if(!p)return noPlayer();
  <div class="opts" style="margin-top:14px">${q.o.map(([v,l])=>`<button type="button" class="opt" data-fa="${v}" aria-pressed="${fitA[q.k]===v}"><div><b>${t(l)}</b></div></button>`).join("")}</div>
  <div class="obnav"><button class="btn ghost" type="button" data-fb="1">${t("Back")}</button><button class="btn ghost" type="button" data-fs="1" style="flex:1">${t("Skip")}</button></div></div>`}
 function fitResult(p,r){const keep=[B,live,P];B=fitToB(p,r);live={};P=B;const res=results();const L=(res.exact.length>=3?res.exact:res.all).slice(0,5);[B,live,P]=keep;
- return `<div class="wrap" style="padding-top:8px"><h1 style="font-size:26px;margin:6px 2px 4px">${t("{n}'s Fit card",{n:esc(pname(p))})}</h1><p class="mut" style="margin:0 2px 12px">${t("Player style")}: <b>${t(r.style)}</b> · ${fmtD(p.fit.d)}</p>
- <div class="card"><div class="kv"><div><b>${r.flex||"–"}</b>${t("Flex")}</div><div><b style="font-size:16px">${esc(kname(r.kick))}</b>${t("Kick")}</div><div><b>${esc(r.cv)}</b>${t("Curve")}</div></div>
- <div class="kv" style="margin-top:8px"><div><b>${r.lie}</b>${t("Lie")}</div><div><b style="font-size:16px">${t(r.reach==="nose"?"Nose":"Chin")}</b>${t("Length in skates")}</div><div><b style="font-size:16px">${r.cat?catName(r.cat):"–"}</b>${t("Size")}</div></div>
- ${stickSvg(r.kick,{anim:true})}
- <ul class="sm" style="padding-left:18px;margin:8px 0 0">${r.why.map(x=>`<li>${esc(x)}</li>`).join("")}${r.note?`<li>${esc(r.note)}</li>`:""}<li>${t("Length")}: ${t("top of the stick at the {z} in skates",{z:t(r.reach==="nose"?"nose":"chin")})}, ${esc(r.lenTip)}.</li></ul></div>
- <button class="cta" type="button" id="fitplan">${t("Use this as {n}'s stick plan",{n:esc(pname(p))})}</button>
+ const tl=x=>esc(x);
+ return `<div class="wrap" style="padding-top:14px"><div class="kick">${t("{n}'s Fit card",{n:esc(pname(p))})} · ${fmtD(p.fit.d)}</div><div class="kick" style="margin-top:10px">${t("Plays like a")}</div><h1 class="pname" style="font-size:clamp(48px,14vw,72px)">${t(r.style)}</h1>
+ <div class="stage">${stickSvg(r.kick,{anim:true,bg:"#1b1b1b"})}</div>
+ <div class="g2b" style="margin-top:0"><div><b>${r.flex||"–"}</b><span>${t("Flex")}</span></div><div><b>${tl(kname(r.kick))}</b><span>${t("Kick")}</span></div><div><b>${tl(r.cv)}</b><span>${t("Curve")}</span></div><div><b>${r.lie}</b><span>${t("Lie")}</span></div><div><b>${t(r.reach==="nose"?"Nose":"Chin")}</b><span>${t("Length in skates")}</span></div><div><b>${r.cat?catName(r.cat):"–"}</b><span>${t("Size")}</span></div></div>
+ <button class="cta" type="button" id="fitplan" style="margin-top:18px">${t("Use this as {n}'s stick plan",{n:esc(pname(p))})}</button>
+ <div class="sec"><h2>${t("Why")}</h2></div><ul style="padding-left:18px;margin:0;color:#CFCFCF;font-size:15px">${r.why.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join("")}${r.note?`<li>${esc(r.note)}</li>`:""}<li>${t("Length")}: ${t("top of the stick at the {z} in skates",{z:t(r.reach==="nose"?"nose":"chin")})}, ${esc(r.lenTip)}.</li></ul>
  <div class="sec"><h2>${t("Sticks that fit")}</h2></div>${L.map(pickRow).join("")}
- <button class="btn ghost full" type="button" id="fitredo" style="margin-top:10px">${t("Retake the Fit test")}</button></div>`}
+ <button class="btn ghost full" type="button" id="fitredo" style="margin-top:14px">${t("Retake the Fit test")}</button></div>`}
 function fitClick(e){const b=e.target.closest("[data-fa],[data-fb],[data-fs],#fitplan,#fitredo,#fitgo");if(!b)return false;const p=curP();
  if(b.id==="fitgo"){fitStep=p&&p.fit?-1:0;fitA=p&&p.fit?Object.assign({},p.fit.a):{};go("fit");return true}
  if(b.id==="fitredo"){fitStep=0;fitA={};render();scrollTo(0,0);return true}
@@ -1193,6 +1295,8 @@ function fitClick(e){const b=e.target.closest("[data-fa],[data-fb],[data-fs],#fi
  if(b.dataset.fa){fitA[FITQ[fitStep].k]=b.dataset.fa;setTimeout(next,120);document.querySelectorAll("[data-fa]").forEach(x=>x.setAttribute("aria-pressed",x===b));return true}
  return false}
 Object.assign(FR,{"What level do they play?":"À quel niveau joue-t-il?","House league or rec":"Récréatif","Competitive (A, AA, AAA)":"Compétitif (A, AA, AAA)","Junior, college or higher":"Junior, collégial ou plus","Adult rec or beer league":"Adulte, ligue de garage","How often are they on the ice (or the floor)?":"À quelle fréquence joue-t-il?","Once a week or less":"Une fois par semaine ou moins","2 or 3 times a week":"2 ou 3 fois par semaine","4 times a week or more":"4 fois par semaine ou plus","Where do most of their shots come from?":"D'où viennent la plupart de ses tirs?","In tight, around the net":"Près du filet","The slot, off the rush":"L'enclave, en montée","The point or the blue line":"La pointe, la ligne bleue","All over":"De partout","Which shot do they use the most?":"Quel tir utilise-t-il le plus?","Quick wristers and snapshots":"Tirs du poignet rapides et tirs secs","Hard wristers from distance":"Tirs du poignet puissants de loin","Slapshots and one-timers":"Lancers frappés et tirs sur réception","A bit of everything":"Un peu de tout","When they shoot, how far apart are their hands?":"Quand il tire, quel est l'écart entre ses mains?","Close together, bottom hand high":"Rapprochées, main du bas haute","Medium":"Moyen","Wide apart, bottom hand low":"Écartées, main du bas basse","On a hard wrister, does their stick bend?":"Sur un tir du poignet fort, son bâton plie-t-il?","Yes, a lot. It feels whippy":"Oui, beaucoup. Trop mou","A bit, it feels right":"Un peu, c'est parfait","Barely. It feels like a board":"À peine. Comme une planche","Not sure":"Je ne sais pas","What are they known for?":"Pour quoi est-il reconnu?","Dangles and toe drags":"Feintes et toe drags","Passing and setting up plays":"Passes et jeux","Shooting and scoring":"Tirer et marquer","Defending and clearing the puck":"Défendre et dégager","How do they skate with the puck?":"Comment patine-t-il avec la rondelle?","Low, knees deeply bent":"Bas, genoux bien pliés","Normal":"Normal","Fairly upright":"Assez droit","With the puck in their stance, which part of the blade touches the ice?":"En position avec la rondelle, quelle partie de la lame touche la glace?","The heel (toe is up)":"Le talon (pointe levée)","The whole blade, flat":"Toute la lame, à plat","The toe (heel is up)":"La pointe (talon levé)","In skates, where does their current stick reach?":"En patins, jusqu'où monte son bâton actuel?","Below the chin":"Sous le menton","The chin":"Le menton","The nose":"Le nez","Above the nose":"Au-dessus du nez","What do they want from the blade?":"Que veut-il de la lame?","Lift the puck easily (more open)":"Soulever la rondelle facilement (plus ouverte)","Control and backhands (more closed)":"Contrôle et revers (plus fermée)","Not sure, the most common one":"Je ne sais pas, la plus courante","Grip or smooth shaft?":"Fini adhérent ou lisse?","Grip (tacky)":"Adhérent","Smooth (no grip)":"Lisse","No preference":"Aucune préférence","What matters most in the next stick?":"Qu'est-ce qui compte le plus pour le prochain bâton?","Lightest and quickest feel":"Le plus léger et vif","Lasts longer":"Durer plus longtemps","Best value for the money":"Le meilleur rapport qualité-prix","A good balance":"Un bon équilibre","What bugged them about their last stick?":"Qu'est-ce qui le dérangeait dans son dernier bâton?","Too stiff":"Trop rigide","Too whippy":"Trop mou","Too long or short":"Trop long ou trop court","Broke too fast":"Brisé trop vite","Nothing really":"Rien de spécial","Budget for the next stick?":"Budget pour le prochain bâton?","Under $150":"Moins de 150 $","$150 to $250":"150 à 250 $","$250 to $350":"250 à 350 $","$350 and up":"350 $ et plus","Question {n} of {t}":"Question {n} de {t}","Fit test":"Test d'ajustement","{n}'s Fit card":"Fiche d'ajustement de {n}","Player style":"Style de joueur","Sniper":"Franc-tireur","Playmaker":"Fabricant de jeux","Dangler":"Manieur","Power shooter":"Tireur puissant","Two-way player":"Joueur complet","Offensive D":"Défenseur offensif","Stay-at-home D":"Défenseur défensif","Two-way D":"Défenseur complet","Lie":"Angle (lie)","Nose":"Nez","Chin":"Menton","nose":"nez","chin":"menton","Length in skates":"Longueur en patins","Grip":"Fini","Smooth":"Lisse","Either":"Au choix","Length":"Longueur","top of the stick at the {z} in skates":"haut du bâton au {z} en patins","Use this as {n}'s stick plan":"Utiliser comme plan bâton de {n}","Sticks that fit":"Bâtons qui conviennent","Retake the Fit test":"Refaire le test","Saved as the stick plan.":"Enregistré comme plan bâton.","Take the Fit test":"Faire le test d'ajustement","15 questions, 3 minutes. Get the flex, kick, curve, lie and length that fit.":"15 questions, 3 minutes. Obtenez le flex, la flexion, la courbe, l'angle et la longueur qui conviennent.","See the Fit card":"Voir la fiche d'ajustement"});
+Object.assign(FR,{"Find {n}'s next stick":"Trouver le prochain bâton de {n}","Plays like a":"Joue comme un","In use":"En usage","warranty: {n} days left":"garantie : {n} jours restants","warranty ended":"garantie terminée","Side by side, 2 or 3 sticks":"Côte à côte, 2 ou 3 bâtons","Start":"Commencer","Lowest price":"Meilleur prix","All specs":"Toutes les caractéristiques","Why":"Pourquoi","kick":"point de flexion","Fit card":"Fiche Fit"});
+Object.assign(FR,{"Track its warranty and how long it lasts.":"Suivez sa garantie et sa durée de vie."});
 
 
 }
