@@ -16,6 +16,7 @@ It is generated from the files in this folder. Never hand-edit `index.html`.
   - Reads `tool_template3.html`, writes `/home/claude/out/stick-tool/index.html`.
 - `flex.json`: Trio flex lists per size, keyed `"BRAND|base title"` → `{"S":[65,70,…],"I":[…],"J":[…],"Y":[…]}`. Built from `flex_raw.json` (Kvas Flex codes such as `77P28` = flex 77, curve P28; one Trio product page per flex).
 - `curves.json`: Trio curve lists, keyed `"BRAND|Trio product title"` → `["P28","P92",…]`.
+- `fit.js`: the Fit test (menu → Fit test). Questions are in `FITQ`, the answer logic in `fitCompute()`; `tool.py` inlines it at `/*FIT*/`. `fittest.py` tests the flow (must print `FAILS 0`).
 - `apptest.py`, `apptest3.py`: Playwright tests. `apptest3.py` runs 14 parser cases, 400 random profiles against an independent `expected()`, and a UI flow. It must print `FAILS 0` and `JS errors []`.
 - `build.py`: the PDF report (optional).
 
@@ -42,6 +43,6 @@ The scripts use absolute paths, so put this folder at `/home/claude/build` and c
 ## Release
 1. Set `UPDATED` in `tool_template3.html` (e.g. "Dec 11") to today's date.
 2. `python3 tool.py`
-3. `python3 apptest3.py`: must print `FAILS 0`.
+3. `python3 apptest3.py` and `python3 fittest.py`: both must print `FAILS 0`.
 4. Copy `/home/claude/out/stick-tool/index.html` to the repo root.
 5. Commit and push to `main`.
