@@ -50,6 +50,8 @@ function fitCompute(c,a){const wt=+c.wt||0,pos=c.pos||"",kid=c.age==="kid",r={wh
  r.kick=["low","hybrid","lowmid","mid","ultra","duo","adaptive"].reduce((b,k)=>(r.ks[k]||0)>(r.ks[b]||0)+1e-6?k:b,"low");
  const lk=M.find(m=>m.id===a.liked),tech=[["hands",{close:"bottom hand high",wide:"bottom hand low"}],["load",{lean:"leans on the stick",snap:"snaps it with the hands",sweep:"long sweep"}]].filter(([q])=>{const t=KV[q][a[q]];return t&&Math.abs(KX[r.kick]-t[0])<=1}).map(([q,w])=>w[a[q]]);
  r.why.push(`${FKN(r.kick)} kick: ${lk&&lk.k===r.kick&&a.want!=="new"?`same as the ${lk.b} ${lk.m} they like`:`${(KC.find(x=>x[0]===r.kick)||[,,,""])[3]}${tech.length?` Mostly from their technique: ${tech.join(", ")}.`:""}`}`);
+ const nx=Object.keys(r.ks).filter(k=>Math.abs(KX[k]-KX[r.kick])>=.9).sort((x,y)=>r.ks[y]-r.ks[x])[0];
+ if(nx&&r.ks[nx]>=.75)r.why.push(`Kick is a close call: ${FKN(nx)} fits almost as well. Let them shoot both and trust the feel.`);
  /* length */
  const reach=a.style==="carry"||a.stance==="low"?"chin":["home","pshot"].includes(a.style)||a.zone==="point"?"nose":"chin";r.reach=reach;
  let cut=0;if(a.reach==="above")cut=reach==="nose"?1:2;else if(a.reach==="nose"&&reach==="chin")cut=1;else if(a.reach==="below"||a.reach==="chin"&&reach==="nose")cut=-1;
@@ -172,21 +174,25 @@ function fitBuyHtml(L){const bu=FT.buy;
  <div id="fbx">${fitBuyExtra(bu&&bu.id)}</div>
  <label class="flab" for="fbr">Reference for the 30-day follow-up</label><input class="fld" id="fbr" type="text" maxlength="40" autocomplete="off" placeholder="Receipt number or initials" value="${esc((fRec()||{}).ref||"")}"><p class="note" style="margin:4px 0 0">Stays on this phone. It isn't sent with the logs.</p>
  <div class="acts" style="margin-top:12px"><button class="btn" type="button" id="fbsave">Save what they bought</button></div>`}
-function fitBuyExtra(id){if(!id||id==="none")return "";const m=M.find(x=>x.id===id);const cat=FT.r&&fitFinal().cat;
+/* looks, feel and what others use sell sticks too: record what decided it, so a miss by the Fit card can be told apart from a taste choice */
+const WHYB=[["fit","The fitting: flex, kick or curve"],["feel","How it felt in their hands"],["looks","Looks or colour"],["others","What friends, teammates or pros use"],["brand","Loyal to the brand or model"],["price","Price or a deal"],["stock","What was in stock"],["other","Something else"]],
+ WHYN=[["price","Price"],["stock","Not in stock"],["think","Wants to think or ask someone"],["online","Will look online or elsewhere"],["fit","Nothing felt right"],["other","Something else"]];
+const whyHtml=id=>`<label class="flab" for="fbw">${id==="none"?"Why not?":"What decided it?"}</label><select class="fld" id="fbw"><option value="">Not sure</option>${(id==="none"?WHYN:WHYB).map(([v,l])=>`<option value="${v}"${FT.buy&&(FT.buy.none===(id==="none"))&&FT.buy.why===v?" selected":""}>${l}</option>`).join("")}</select>`;
+function fitBuyExtra(id){if(!id)return "";if(id==="none")return whyHtml(id);const m=M.find(x=>x.id===id);const cat=FT.r&&fitFinal().cat;
  const fx=m?[...new Set((cat&&m.fx&&m.fx[cat])||Object.values(m.fx||{}).flat())].sort((a,b)=>a-b):[];const fxs=fx.length?fx:[20,25,30,35,40,45,50,55,60,65,70,75,77,80,85,87,90,95,100,102,110];
  const cvs=m&&m.cv&&m.cv.length?m.cv:["P28","P92","P29","P90TM","P88","W28","W03","PP28","PP92","T28","T92"];const bu=FT.buy||{};
  return `${id==="other"?`<label class="flab" for="fbo">Which stick</label><input class="fld" id="fbo" type="text" placeholder="Brand and model" value="${esc(bu.other||"")}">`:""}
  <div class="fbrow"><div><label class="flab" for="fbf">Flex</label><select class="fld" id="fbf"><option value="">–</option>${fxs.map(f=>`<option${String(bu.flex)===String(f)?" selected":""}>${f}</option>`).join("")}</select></div>
- <div><label class="flab" for="fbc">Curve</label><select class="fld" id="fbc"><option value="">–</option>${cvs.map(c=>`<option${bu.cv===c?" selected":""}>${esc(c)}</option>`).join("")}</select></div></div>`}
+ <div><label class="flab" for="fbc">Curve</label><select class="fld" id="fbc"><option value="">–</option>${cvs.map(c=>`<option${bu.cv===c?" selected":""}>${esc(c)}</option>`).join("")}</select></div></div>${whyHtml(id)}`}
 function fitBuySave(){const id=document.getElementById("fbs").value;if(!id){toast("Pick the stick, or “They didn't buy”.");return}
  const L=fitMatches(),r=FT.r,g=x=>{const e=document.getElementById(x);return e?e.value:""};
  const m=M.find(x=>x.id===id),other=g("fbo").trim();if(id==="other"&&!other){toast("Type the brand and model.");return}
  const idx=m?L.findIndex(x=>x.m.id===id):-1,flex=+g("fbf")||null,cv=g("fbc")||null;
  const grp=c=>{const i=CEQ.findIndex(q=>q.includes(c));return i<0?c:i};
- FT.buy={id,none:id==="none",stick:m?mName(m):id==="other"?other:"",other,flex,cv,inTop:idx>=0?idx+1:0};FT.buyEdit=false;
+ FT.buy={id,none:id==="none",stick:m?mName(m):id==="other"?other:"",other,flex,cv,why:g("fbw"),inTop:idx>=0?idx+1:0};FT.buyEdit=false;
  const old=fRec()||{};const now=new Date().toISOString();
  const x=fitRecord({picks:L.map(q=>mName(q.m)),ref:g("fbr").trim()||undefined,soldAt:old.soldAt||now,mins:old.mins||(FT.t0?Math.max(1,Math.round((Date.now()-FT.t0)/6e4)):null),
-  bought:FT.buy.none?null:{stick:FT.buy.stick,flex,curve:cv,kick:m?m.k:null,price:m?priceOf(m):null,pick:FT.buy.inTop||null},
+  reason:FT.buy.why||null,bought:FT.buy.none?null:{stick:FT.buy.stick,flex,curve:cv,kick:m?m.k:null,price:m?priceOf(m):null,pick:FT.buy.inTop||null},
   match:FT.buy.none?null:{kick:m&&m.k!=="unknown"?m.k===r.kick:null,curve:cv?grp(cv)===grp(r.cv):null,flexDiff:flex&&r.flex?flex-r.flex:null}});
  fitSave();fLog(x);toast("Saved.");renderFit()}
 /* ---------- Lane test: demo sticks only, 5 shots each. Customers do not bring their own stick, so stick 1 is the reference ---------- */
