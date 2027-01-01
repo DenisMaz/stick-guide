@@ -1,56 +1,62 @@
 /* ---------- Fit test (staff): customer basics + questionnaire -> Fit card + Trio matches ----------
    EDIT THE QUESTIONS IN FITQ AND THE LOGIC IN fitCompute(). Everything else is screens.
    Draft questions and player-style logic, to be corrected by Denis. */
+/* Modelled on a golf fitting interview: current equipment, typical miss, goal. Every question must change the result (fittest.py checks). */
 const FITQ=[
- {k:"level",q:"What level do they play?",o:[["rec","House league or rec"],["comp","Competitive (A, AA, AAA)"],["high","Junior, college or higher"],["adult","Adult rec or beer league"]]},
- {k:"ice",q:"How often are they on the ice (or the floor)?",o:[["1","Once a week or less"],["2","2 or 3 times a week"],["4","4 times a week or more"]]},
- {k:"zone",q:"Where do most of their shots come from?",o:[["tight","In tight, around the net"],["slot","The slot, off the rush"],["point","The point or the blue line"],["all","All over"]]},
+ {k:"goal",q:"What should the next stick do better?",o:[["quick","Get shots off quicker"],["power","Shoot harder"],["lift","Lift the puck more easily"],["control","Handle the puck and use the backhand"],["same","Nothing, they like their stick"]]},
+ {k:"curflex",q:"What flex is their current stick?",g:1,o:[...[20,30,40,45,50,55,60,65,70,75,77,80,85,87,90,95,100,105].map(f=>[String(f),String(f)]),["dk","Not sure"]]},
+ {k:"bend",q:"On a hard wrister, how does that stick feel?",o:[["lot","Whippy, it bends too much"],["some","Right"],["none","Like a board, it barely bends"],["dk","Not sure"]]},
+ {k:"curcv",q:"What curve do they use now?",o:[["P92","P92 type (P29, W03, PP92, T92)"],["P28","P28 type (W28, PP28, T28)"],["P90TM","P90TM type (W9T, T90T)"],["P88","P88 type (W88, PP88, T88)"],["dk","Not sure or something else"]]},
+ {k:"miss",q:"When a shot goes wrong, what usually happens?",o:[["high","It goes too high"],["low","It stays too low"],["weak","It comes off weak or slow"],["none","No clear pattern"]]},
  {k:"shot",q:"Which shot do they use the most?",o:[["snap","Quick wristers and snapshots"],["wrist","Hard wristers from distance"],["slap","Slapshots and one-timers"],["mix","A bit of everything"]]},
+ {k:"zone",q:"Where do most of their shots come from?",o:[["tight","In tight, around the net"],["slot","The slot, off the rush"],["point","The point or the blue line"],["all","All over"]]},
  {k:"hands",q:"When they shoot, how far apart are their hands?",o:[["close","Close together, bottom hand high"],["mid","Medium"],["wide","Wide apart, bottom hand low"]]},
- {k:"bend",q:"On a hard wrister, does their stick bend?",o:[["lot","Yes, a lot. It feels whippy"],["some","A bit, it feels right"],["none","Barely. It feels like a board"],["dk","Not sure"]]},
- {k:"style",q:"What are they known for?",o:[["dangle","Dangles and toe drags"],["pass","Passing and setting up plays"],["shoot","Shooting and scoring"],["def","Defending and clearing the puck"]]},
- {k:"stance",q:"How do they skate with the puck?",o:[["low","Low, knees deeply bent"],["mid","Normal"],["up","Fairly upright"]]},
- {k:"contact",q:"With the puck in their stance, which part of the blade touches the ice?",o:[["heel","The heel (toe is up)"],["flat","The whole blade, flat"],["toe","The toe (heel is up)"],["dk","Not sure"]]},
- {k:"reach",q:"In skates, where does their current stick reach?",o:[["below","Below the chin"],["chin","The chin"],["nose","The nose"],["above","Above the nose"],["dk","Not sure"]]},
- {k:"lift",q:"What do they want from the blade?",o:[["lift","Lift the puck easily (more open)"],["control","Control and backhands (more closed)"],["dk","Not sure, the most common one"]]},
- {k:"grip",q:"Grip or smooth shaft?",o:[["grip","Grip (tacky)"],["clear","Smooth (no grip)"],["dk","No preference"]]},
- {k:"prio",q:"What matters most in the next stick?",o:[["light","Lightest and quickest feel"],["dur","Lasts longer"],["value","Best value for the money"],["bal","A good balance"]]},
- {k:"dislike",q:"What bugged them about their last stick?",o:[["stiff","Too stiff"],["whippy","Too whippy"],["long","Too long or short"],["broke","Broke too fast"],["none","Nothing really"]]},
+ {k:"reach",q:"On skates, where does their current stick reach?",o:[["below","Below the chin"],["chin","The chin"],["nose","The nose"],["above","Above the nose"],["dk","Not sure"]]},
+ {k:"contact",q:"In their stance, how does the blade sit?",o:[["flat","Flat"],["heel","On the heel (toe is up)"],["toe","On the toe (heel is up)"],["dk","Not sure"]]},
+ {k:"level",q:"What level do they play?",o:[["rec","House league or rec"],["comp","Competitive (A, AA, AAA)"],["high","Junior, college or higher"],["adult","Adult rec or beer league"]]},
  {k:"bud",q:"Budget for the next stick?",o:[["0-150","Under $150"],["150-250","$150 to $250"],["250-350","$250 to $350"],["350-9999","$350 and up"],["any","Any budget"]]}
 ];
 const FKN=k=>KN[k]||k, FCAT=c=>CATN[c]||c;
 const fHtIn=s=>{const m=String(s||"").match(/(\d)'\s*(\d{1,2})/);return m?(+m[1])*12+(+m[2]):null};
 const fSize=wt=>{const w=+wt;if(!(w>20&&w<400))return null;const b=w/2;return {cat:b<=32?"Y":b<=52?"J":b<=66?"I":"S"}};
 function fitCompute(c,a){const wt=+c.wt||0,pos=c.pos||"",kid=c.age==="kid";const r={why:[]};
- /* player style */
- r.style=a.style==="def"?(a.zone==="point"||a.shot==="slap"?"Stay-at-home D":"Two-way D"):pos==="D"&&(a.zone==="point"||a.shot==="slap")?"Offensive D":a.style==="dangle"?"Dangler":a.style==="pass"?"Playmaker":(a.shot==="slap"||a.zone==="point")?"Power shooter":a.zone==="tight"||a.shot==="snap"?"Sniper":"Two-way player";
- /* kick */
- let k=a.shot==="slap"||a.zone==="point"?"mid":a.shot==="snap"||a.zone==="tight"?"low":"hybrid";
+ /* player type: a plain description of how they shoot */
+ const point=a.zone==="point"||a.shot==="slap";
+ r.style=point?"Point shooter":a.zone==="tight"?"Net-front finisher":a.shot==="snap"?"Quick-release shooter":a.goal==="control"?"Puck handler":a.shot==="wrist"?"Distance shooter":"All-round player";
+ /* kick: shot, place and hands first, then the goal moves it one step */
+ let k=point?"mid":a.shot==="snap"||a.zone==="tight"?"low":"hybrid";
  if(a.hands==="close"&&k==="mid")k="lowmid";if(a.hands==="wide"&&k==="low")k="lowmid";
  if(a.shot==="snap"&&a.zone==="tight"&&a.hands!=="wide")k=kid?"low":"ultra";
+ if(a.goal==="quick")k={mid:"lowmid",hybrid:"low",lowmid:"low"}[k]||k;
+ if(a.goal==="power")k={ultra:"low",low:"lowmid",lowmid:"mid",hybrid:"mid"}[k]||k;
  if((kid||wt&&wt<100)&&k==="mid")k="lowmid";
  r.kick=k;r.why.push(`${FKN(k)} kick: ${(KC.find(x=>x[0]===k)||[,,,""])[3]}`);
  /* length */
- const reach=a.style==="dangle"||a.stance==="low"?"chin":a.style==="def"||a.zone==="point"?"nose":"chin";r.reach=reach;
- let cut=0;if(a.reach==="above")cut=reach==="nose"?1:2;else if(a.reach==="nose"&&reach==="chin")cut=1;else if(a.reach==="below"&&reach==="nose")cut=-1;
- r.cut=cut;r.lenTip=cut>0?`about ${cut}" shorter than their current stick`:cut<0?"a bit longer than their current stick (add an extension)":"same length as now";
- /* flex */
- let f=wt?wt/2:null;if(f!=null){if(a.level==="rec"||a.level==="adult")f-=10;else if(a.level==="comp")f-=5;
-  if(a.bend==="none"||a.dislike==="stiff")f-=10;if(a.bend==="lot"||a.dislike==="whippy")f+=10;if(kid)f-=5;
-  f=f*(1+.03*Math.max(0,cut));f=Math.max(20,Math.min(110,Math.round(f/5)*5))}
+ const reach=a.goal!=="control"&&(pos==="D"||point)?"nose":"chin";r.reach=reach;
+ let cut=0;if(a.reach==="above")cut=reach==="nose"?1:2;else if(a.reach==="nose"&&reach==="chin")cut=1;else if(a.reach==="below"||a.reach==="chin"&&reach==="nose")cut=-1;
+ r.cut=cut;r.lenTip=cut>0?`about ${cut}" shorter than their current stick`:cut<0?"a bit longer than their current stick":a.reach&&a.reach!=="dk"?"same length as now":"measure it before cutting";
+ /* flex: start from the stick they know, and use body weight when they don't know its flex */
+ const cur=+a.curflex||null,step=a.bend==="none"?-10:a.bend==="lot"?10:a.miss==="weak"&&a.bend!=="some"?-5:0;
+ let byW=wt?wt/2-(a.level==="comp"?5:a.level==="high"?0:10)-(kid?5:0)+(a.shot==="slap"?5:0):null,f=cur?cur+step:byW!=null?byW+step:null;
+ if(cur&&byW!=null&&a.bend!=="some"&&!step)f=(cur+byW)/2;
+ if(f!=null)f=Math.max(20,Math.min(110,Math.round(f/5)*5));
  const hi=fHtIn(c.ht),sz=wt?fSize(wt):null;let cat=c.size?c.size:hi?(hi<52?"Y":hi<60?"J":hi<66?"I":"S"):(sz?sz.cat:"");
- const RNG={Y:[20,35],J:[30,50],I:[45,65],S:[65,105]};
- if(f!=null&&cat){const [lo,up]=RNG[cat];if(f<lo){r.note=`${f} flex isn't made in ${FCAT(cat)}; ${lo} is the softest. A ${FCAT(cat==="S"?"I":cat==="I"?"J":"Y")} stick with an extension is the other option.`;f=lo}else if(f>up){if(cat!=="S")r.note=`${FCAT(cat)} sticks stop at about ${up} flex. Their answers point to ${f}, so this will feel softer.`;f=up}}
- r.flex=f;r.cat=cat;
- if(f!=null)r.why.push(`${f} flex, after the cut: ${a.bend==="none"||a.dislike==="stiff"?"softer than their weight suggests, because their stick barely bends":a.bend==="lot"||a.dislike==="whippy"?"a bit stiffer, because their stick feels whippy":"about half their weight, then a little softer"}`);
+ const RNG={Y:[20,35],J:[30,50],I:[45,65],S:[65,105]},notes=[];
+ if(f!=null&&cat){const [lo,up]=RNG[cat];if(f<lo){if(cat!=="Y")notes.push(`${f} flex isn't made in ${FCAT(cat)}; ${lo} is the softest. ${cat==="S"?"An":"A"} ${FCAT(cat==="S"?"I":cat==="I"?"J":"Y")} stick with an extension is the other option.`);f=lo}else if(f>up){if(cat!=="S")notes.push(`${FCAT(cat)} sticks stop at about ${up} flex. Their answers point to ${f}, so this will feel softer.`);f=up}}
+ if(cur&&byW!=null&&Math.abs(cur-byW)>15)notes.push(`Their current flex is far from the usual ${Math.max(20,Math.round(byW/5)*5)} for their weight and level. Try one closer to it in the lane.`);
+ r.note=notes.join(" ");r.flex=f;r.cat=cat;
+ const feel=a.bend==="none"?"softer, because their stick barely bends":a.bend==="lot"?"stiffer, because their stick bends too much":step?"a bit softer, because shots come off weak":"";
+ if(f!=null)r.why.push(`${f} flex: ${cur?(feel?`${feel} (now ${cur})`:a.bend==="some"?`close to the ${cur} that feels right to them`:`between their current ${cur} and the usual flex for their weight`):`based on half their weight and their level${a.shot==="slap"?", a bit stiffer for slapshots":""}${feel?`, then ${feel}`:""}`}.${cut>0?" Cutting makes it stiffer, so check the flex at the cut line.":""}`);
  /* blade on the ice: lie numbers are rarely printed on sticks now, so no lie number, only a lane check */
- const lo=a.stance==="low"||a.contact==="heel",up=a.stance==="up"||a.contact==="toe";r.blade=lo&&!up?"heel":up&&!lo?"toe":"flat";
- r.why.push(r.blade==="heel"?"Blade: they skate low, so the toe may lift. In the lane, check the blade sits flat in their stance; if only the heel touches, compare the same curve in another brand, or a slightly shorter cut.":r.blade==="toe"?"Blade: they stand tall, so the heel may lift. In the lane, check the blade sits flat in their stance; if only the toe touches, compare the same curve in another brand, or leave it a bit longer.":"Blade: in the lane, check the blade sits flat in their stance with a puck.");
- /* curve: only the families stores actually stock (P28 and P92 are most of the wall; P90TM is third) */
- const cv=a.lift==="lift"||a.style==="dangle"?"P28":"P92";r.cv=cv;
- r.why.push(cv==="P28"?"P28 curve family (CCM P28, Warrior W28, Sherwood PP28, TRUE T28): open toe curve for quick lifts and toe drags. The most stocked curve.":"P92 curve family (CCM P29, Warrior W03, Sherwood PP92, TRUE T92): the all-round mid curve, easy backhands and control. Also worth a try: P90TM.");
- r.grip=a.grip==="clear"?"Smooth":a.grip==="grip"?"Grip":"Either";
- r.bud=a.bud==="any"?"":a.bud||"";r.lvl=a.level==="high"?"elite":a.level==="comp"?"comp":"rec";r.prio=a.prio;return r}
+ r.blade=a.contact==="heel"||a.contact==="toe"?a.contact:"flat";
+ r.why.push(r.blade==="heel"?"Blade: the toe lifts on their current stick. In the lane, compare the same curve in another brand, or a slightly shorter cut.":r.blade==="toe"?"Blade: the heel lifts on their current stick. In the lane, compare the same curve in another brand, or leave it a bit longer.":"Blade: in the lane, check the blade sits flat in their stance with a puck.");
+ /* curve: keep what they know unless the goal or the miss gives a reason to change; only families stores stock */
+ const own=["P28","P92","P90TM"].includes(a.curcv)?a.curcv:"P92";
+ const cv=a.miss==="high"||a.goal==="control"?(own==="P28"?"P92":own):a.goal==="lift"||a.miss==="low"?"P28":own;r.cv=cv;
+ const cwhy=a.miss==="high"&&own==="P28"?"less open than their P28, so shots stay lower":a.goal==="control"&&own==="P28"?"less toe curve than their P28, for backhands and handling":cv==="P28"&&own!=="P28"?"more open, so the puck lifts more easily":a.curcv===cv?"the curve they already use":a.curcv==="P88"?"easier to find than their P88":"the usual starting point";
+ r.why.push(`${cv} curve: ${cwhy}. ${{P28:"Same as W28, PP28 and T28.",P92:"Same as P29, W03, PP92 and T92.",P90TM:"Same as W9T and T90T."}[cv]}`);
+ r.now={flex:cur,cv:a.curcv&&a.curcv!=="dk"?a.curcv:null};
+ r.bud=a.bud==="any"?"":a.bud||"";r.lvl=a.level==="high"?"elite":a.level==="comp"?"comp":"rec";return r}
 function fitToB(c,r){const o=blank();o.strict=false;if(r.cat)o.cat=r.cat;if(r.flex)o.flex=`${r.flex-5}-${r.flex+5}`;o.kick=r.kick;
  if(r.cv){const p=parse(r.cv);if(p.cc!=null&&p.cc!==""){o.cc=p.cc;o.cn=p.cn;o.cb=p.cb}}
  if(r.bud)o.bud=r.bud;o.lvl=r.lvl;if(c.pos==="F"||c.pos==="D")o.pos=c.pos;return o}
@@ -75,7 +81,7 @@ function fitBasics(){const c=FT.c;const sel=(id,arr,val,unit,ph)=>`<select class
 function fitQuestion(){const q=FITQ[FT.step],n=FT.step+1;
  return `<div class="fdots" style="grid-template-columns:repeat(${FITQ.length},1fr)" aria-label="Question ${n} of ${FITQ.length}">${FITQ.map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>
  <p class="note" style="margin:8px 0 0">Fit test · ${n}/${FITQ.length}</p><h2 class="t" style="margin-top:4px">${esc(q.q)}</h2>
- <div class="fopts">${q.o.map(([v,l])=>fOpt("q",v,l,FT.a[q.k]===v)).join("")}</div>
+ <div class="fopts${q.g?" f4":""}">${q.o.map(([v,l])=>fOpt("q",v,l,FT.a[q.k]===v)).join("")}</div>
  <div class="acts" style="margin-top:14px"><button class="btn ghost" type="button" id="fback">Back</button><button class="btn ghost" type="button" id="fskip">Skip</button></div>`}
 function fitRaw(){const keep=[B,live,P];B=fitToB(FT.c,fitFinal());live={};P=B;let res;try{res=results()}finally{[B,live,P]=keep}return [...res.exact,...res.all.filter(x=>!res.exact.some(y=>y.m===x.m))]}
 /* ranked best first; only sticks sold in the chosen size */
@@ -84,7 +90,8 @@ const rankCard=(x,i)=>`<div class="frank"><span class="fno" aria-label="Rank ${i
 function fitResult(){const r=FT.r;const L=fitMatches();const kc=KCOL[r.kick]||"#000";
  return `<h2 class="t">Fit card</h2><p class="note" style="margin-top:-4px">Plays like a</p><div class="fstyle">${esc(r.style)}</div>
  <div class="fgrid"><div><b>${r.flex||"–"}</b><span>Flex</span></div><div><b style="color:${kc}">${esc(FKN(r.kick))}</b><span>Kick</span></div><div><b>${esc(r.cv)}</b><span>Curve</span></div><div><b>${r.blade==="flat"?"Flat":r.blade==="heel"?"Toe up?":"Heel up?"}</b><span>Blade check</span></div><div><b>${r.reach==="nose"?"Nose":"Chin"}</b><span>Length in skates</span></div><div><b>${r.cat?CATS[r.cat]:"–"}</b><span>Size</span></div></div>
- <h3 class="t" style="margin-top:16px">Why</h3><ul class="fwhy">${r.why.map(x=>`<li>${esc(x)}</li>`).join("")}${r.note?`<li>${esc(r.note)}</li>`:""}<li>Length: top of the stick at the ${r.reach==="nose"?"nose":"chin"} in skates, ${esc(r.lenTip)}.</li>${r.grip!=="Either"?`<li>Shaft: ${r.grip==="Grip"?"grip":"smooth (no grip)"}.</li>`:""}</ul>
+ ${r.now&&(r.now.flex||r.now.cv)?`<div class="fbuy" style="margin-top:12px"><b>From their current stick</b>${r.now.flex?`<span>Flex: ${r.now.flex} now, ${Math.abs(r.now.flex-r.flex)<=3?"keep it":`try ${r.flex}`}</span>`:""}${r.now.cv?`<span>Curve: ${r.now.cv} now, ${r.now.cv===r.cv?"keep it":`try ${r.cv}`}</span>`:""}</div>`:""}
+ <h3 class="t" style="margin-top:16px">Why</h3><ul class="fwhy">${r.why.map(x=>`<li>${esc(x)}</li>`).join("")}${r.note?`<li>${esc(r.note)}</li>`:""}<li>Length: top of the stick at the ${r.reach==="nose"?"nose":"chin"} in skates, ${esc(r.lenTip)}.</li></ul>
  ${laneCard()}
  ${FT.buy&&!FT.buyEdit?"":`<div class="flab">Stick size</div><div class="fopts f4">${["Y","J","I","S"].map(k=>fOpt("size",k,FCAT(k),r.cat===k)).join("")}</div>`}
  <h3 class="t" style="margin-top:20px">Top 5 Trio sticks</h3><div id="fitlist">${L.length?L.map(rankCard).join(""):`<p class="note">No stick matches all of it. Open it in Find to loosen the filters.</p>`}</div>
@@ -212,7 +219,7 @@ fitEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retu
  if(b.id==="fback"){FT.step--;fitSave();renderFit();return}
  if(b.id==="fredo"){FT.step=0;FT.a={};FT.r=null;fitSave();renderFit();scrollTo(0,0);return}
  if(b.id==="fnew"){FT={step:-1,c:{wt:"",ht:"",pos:"",age:"",size:""},a:{},r:null};fitSave();renderFit();scrollTo(0,0);return}
- if(b.id==="ffind"){B=fitToB(FT.c,fitFinal());if(FT.c.wt){B.wt=String(FT.c.wt);if(FT.r.cut>0)B.cut=String(FT.r.cut)}live={};shown=10;save();logH("");renderAll();show("find");return}
+ if(b.id==="ffind"){B=fitToB(FT.c,fitFinal());if(FT.c.wt)B.wt=String(FT.c.wt);live={};shown=10;save();logH("");renderAll();show("find");return}
 });
 renderFit();
 window.__fit={laneLead,laneRows,FITQ,fitCompute,fitToB};

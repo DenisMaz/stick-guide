@@ -13,12 +13,12 @@ with sync_playwright() as p:
     pg.click("[data-fk=pos][data-fv=F]"); pg.click("[data-fk=age][data-fv=adult]")
     pg.click("#fstart")
     n=pg.evaluate("FITQ.length") if False else 15
-    picks=["comp","4","tight","snap","close","some","shoot","mid","flat","chin","lift","grip","light","none","250-350"]
+    picks=["same","85","none","P28","none","snap","tight","close","chin","flat","comp","250-350"]
     for v in picks:
         pg.click(f"[data-fk=q][data-fv='{v}']"); pg.wait_for_timeout(200)
     txt=pg.inner_text("#fitw")
     print(txt[:400].replace("\n"," | "))
-    for w in ["SNIPER","ULTRA-LOW","P28","BLADE CHECK","TOP 5 TRIO STICKS"]:
+    for w in ["NET-FRONT FINISHER","ULTRA-LOW","85 NOW, TRY 75","P28 NOW, KEEP IT","P28","BLADE CHECK","TOP 5 TRIO STICKS"]:
         if w not in txt.upper(): fails.append("missing "+w)
     rows=pg.locator("#fitlist details.row").count(); print("rows",rows)
     if rows<3: fails.append("few rows")
@@ -32,6 +32,20 @@ with sync_playwright() as p:
     pg.click("[data-fk=size][data-fv=S]")
     bad=pg.evaluate("""()=>{const out=[];for(const age of ['kid','teen','adult'])for(const wt of [60,110,200])for(const size of ['Y','J','I','S']){const r=__fit.fitCompute({wt,ht:'',pos:'',age,size},{bud:'any',shot:'snap'});const b=__fit.fitToB({},r);if(r.cat!==size||b.bud)out.push([age,wt,size])}return out}""")
     if bad: fails.append("size/any budget "+str(bad))
+    # every question has to be able to change the recommendation
+    dead=pg.evaluate("""()=>{const F=__fit,c={wt:170,ht:"5'10\\"",pos:'F',age:'adult',size:''};const key=a=>{const {why,note,now,style,...r}=F.fitCompute(c,a);return JSON.stringify(r)};
+      let seed=7;const rnd=n=>(seed=seed*16807%2147483647)%n;const live=new Set();
+      for(let i=0;i<300;i++){const a={};F.FITQ.forEach(q=>a[q.k]=q.o[rnd(q.o.length)][0]);F.FITQ.forEach(q=>q.o.forEach(([v])=>{if(key({...a,[q.k]:v})!==key(a))live.add(q.k)}))}
+      return F.FITQ.map(q=>q.k).filter(k=>!live.has(k))}""")
+    if dead: fails.append("questions with no effect "+str(dead))
+    case=lambda c,a:pg.evaluate("([c,a])=>{const r=__fit.fitCompute(c,a);return [r.flex,r.kick,r.cv,r.reach,r.cut]}",[c,a])
+    A={"wt":"180","ht":"6'0\"","pos":"F","age":"adult"}
+    for c,a,want in [(A,{"curflex":"85","bend":"some","curcv":"P92","shot":"mix","reach":"chin"},[85,"hybrid","P92","chin",0]),
+                     (A,{"curflex":"85","bend":"none","curcv":"P28","miss":"high","shot":"snap"},[75,"low","P92","chin",0]),
+                     (A,{"curflex":"dk","level":"high","goal":"lift","curcv":"P92","shot":"wrist"},[90,"hybrid","P28","chin",0]),
+                     ({**A,"pos":"D"},{"curflex":"85","bend":"lot","curcv":"P88","shot":"slap","goal":"power","reach":"above"},[95,"mid","P92","nose",1])]:
+        got=case(c,a)
+        if got!=want: fails.append(f"case {a}: {got} != {want}")
     # lane test: own stick, two test sticks, winner drives the picks
     pg.evaluate("localStorage.setItem('sfg3log',JSON.stringify({repo:'x/y',tok:'fake',dev:''}))"); pg.route("**/api.github.com/**",lambda r:r.abort())
     pg.reload(); pg.wait_for_timeout(300)
@@ -85,7 +99,7 @@ with sync_playwright() as p:
     chips=pg.inner_text("#chips"); print("chips:",chips.replace("\n"," | "))
     # random answers never crash and always give a card
     for i in range(150):
-        pg.evaluate("""([c,a])=>{const r=__fit.fitCompute(c,a);if(!r.style||!r.kick||!["P28","P92"].includes(r.cv)||!r.blade)throw new Error('bad '+JSON.stringify(a))}""",
+        pg.evaluate("""([c,a])=>{const r=__fit.fitCompute(c,a);if(!r.style||!r.kick||!["P28","P92","P90TM"].includes(r.cv)||!r.blade)throw new Error('bad '+JSON.stringify(a))}""",
           [{"wt":str(random.choice(range(40,261,5))),"ht":random.choice(["",'4\'2"','5\'1"','5\'7"','6\'2"']),"pos":random.choice(["F","D",""]),"age":random.choice(["kid","teen","adult"])},
            {q:random.choice(o) for q,o in pg.evaluate("Object.fromEntries(__fit.FITQ.map(q=>[q.k,q.o.map(x=>x[0]).concat([undefined])]))").items()}])
     # reload keeps the card
