@@ -16,7 +16,7 @@ const FITQ=[
  {k:"grip",q:"Grip or smooth shaft?",o:[["grip","Grip (tacky)"],["clear","Smooth (no grip)"],["dk","No preference"]]},
  {k:"prio",q:"What matters most in the next stick?",o:[["light","Lightest and quickest feel"],["dur","Lasts longer"],["value","Best value for the money"],["bal","A good balance"]]},
  {k:"dislike",q:"What bugged them about their last stick?",o:[["stiff","Too stiff"],["whippy","Too whippy"],["long","Too long or short"],["broke","Broke too fast"],["none","Nothing really"]]},
- {k:"bud",q:"Budget for the next stick?",o:[["0-150","Under $150"],["150-250","$150 to $250"],["250-350","$250 to $350"],["350-9999","$350 and up"]]}
+ {k:"bud",q:"Budget for the next stick?",o:[["0-150","Under $150"],["150-250","$150 to $250"],["250-350","$250 to $350"],["350-9999","$350 and up"],["any","Any budget"]]}
 ];
 const FKN=k=>KN[k]||k, FCAT=c=>CATN[c]||c;
 const fHtIn=s=>{const m=String(s||"").match(/(\d)'\s*(\d{1,2})/);return m?(+m[1])*12+(+m[2]):null};
@@ -38,9 +38,9 @@ function fitCompute(c,a){const wt=+c.wt||0,pos=c.pos||"",kid=c.age==="kid";const
  let f=wt?wt/2:null;if(f!=null){if(a.level==="rec"||a.level==="adult")f-=10;else if(a.level==="comp")f-=5;
   if(a.bend==="none"||a.dislike==="stiff")f-=10;if(a.bend==="lot"||a.dislike==="whippy")f+=10;if(kid)f-=5;
   f=f*(1+.03*Math.max(0,cut));f=Math.max(20,Math.min(110,Math.round(f/5)*5))}
- const hi=fHtIn(c.ht),sz=wt?fSize(wt):null;let cat=hi?(hi<52?"Y":hi<60?"J":hi<66?"I":"S"):(sz?sz.cat:"");
- const RNG={Y:[20,35],J:[30,50],I:[45,65],S:[60,110]};
- if(f!=null&&cat){const [lo,up]=RNG[cat];if(f<lo){r.note=`${f} flex isn't made in ${FCAT(cat)}; ${lo} is the softest. A ${FCAT(cat==="S"?"I":cat==="I"?"J":"Y")} stick with an extension is the other option.`;f=lo}else if(f>up)f=up}
+ const hi=fHtIn(c.ht),sz=wt?fSize(wt):null;let cat=c.size?c.size:hi?(hi<52?"Y":hi<60?"J":hi<66?"I":"S"):(sz?sz.cat:"");
+ const RNG={Y:[20,35],J:[30,50],I:[45,65],S:[65,105]};
+ if(f!=null&&cat){const [lo,up]=RNG[cat];if(f<lo){r.note=`${f} flex isn't made in ${FCAT(cat)}; ${lo} is the softest. A ${FCAT(cat==="S"?"I":cat==="I"?"J":"Y")} stick with an extension is the other option.`;f=lo}else if(f>up){if(cat!=="S")r.note=`${FCAT(cat)} sticks stop at about ${up} flex. Their answers point to ${f}, so this will feel softer.`;f=up}}
  r.flex=f;r.cat=cat;
  if(f!=null)r.why.push(`${f} flex, after the cut: ${a.bend==="none"||a.dislike==="stiff"?"softer than their weight suggests, because their stick barely bends":a.bend==="lot"||a.dislike==="whippy"?"a bit stiffer, because their stick feels whippy":"about half their weight, then a little softer"}`);
  /* blade on the ice: lie numbers are rarely printed on sticks now, so no lie number, only a lane check */
@@ -50,13 +50,13 @@ function fitCompute(c,a){const wt=+c.wt||0,pos=c.pos||"",kid=c.age==="kid";const
  const cv=a.lift==="lift"||a.style==="dangle"?"P28":"P92";r.cv=cv;
  r.why.push(cv==="P28"?"P28 curve family (CCM P28, Warrior W28, Sherwood PP28, TRUE T28): open toe curve for quick lifts and toe drags. The most stocked curve.":"P92 curve family (CCM P29, Warrior W03, Sherwood PP92, TRUE T92): the all-round mid curve, easy backhands and control. Also worth a try: P90TM.");
  r.grip=a.grip==="clear"?"Smooth":a.grip==="grip"?"Grip":"Either";
- r.bud=a.bud||"";r.lvl=a.level==="high"?"elite":a.level==="comp"?"comp":"rec";r.prio=a.prio;return r}
+ r.bud=a.bud==="any"?"":a.bud||"";r.lvl=a.level==="high"?"elite":a.level==="comp"?"comp":"rec";r.prio=a.prio;return r}
 function fitToB(c,r){const o=blank();o.strict=false;if(r.cat)o.cat=r.cat;if(r.flex)o.flex=`${r.flex-5}-${r.flex+5}`;o.kick=r.kick;
  if(r.cv){const p=parse(r.cv);if(p.cc!=null&&p.cc!==""){o.cc=p.cc;o.cn=p.cn;o.cb=p.cb}}
  if(r.bud)o.bud=r.bud;o.lvl=r.lvl;if(c.pos==="F"||c.pos==="D")o.pos=c.pos;return o}
 
 /* ---------- screens ---------- */
-let FT={step:-1,c:{wt:"",ht:"",pos:"",age:""},a:{},r:null};
+let FT={step:-1,c:{wt:"",ht:"",pos:"",age:"",size:""},a:{},r:null};
 try{const s=JSON.parse(localStorage.getItem("sfg3fit")||"null");if(s&&s.c)FT=Object.assign(FT,s)}catch(e){}
 const fitSave=()=>{try{localStorage.setItem("sfg3fit",JSON.stringify(FT))}catch(e){}};
 const fitEl=document.getElementById("fitw");
@@ -69,6 +69,7 @@ function fitBasics(){const c=FT.c;const sel=(id,arr,val,unit,ph)=>`<select class
  <label class="flab" for="fht">Height</label>${sel("fht",HTS,c.ht,"","Pick a height (optional)")}
  <div class="flab">Position</div><div class="fopts frow">${[["F","Forward"],["D","Defence"],["","Not sure"]].map(([v,l])=>fOpt("pos",v,l,c.pos===v)).join("")}</div>
  <div class="flab">Age</div><div class="fopts frow">${[["kid","Under 13"],["teen","13 to 17"],["adult","Adult"]].map(([v,l])=>fOpt("age",v,l,c.age===v)).join("")}</div>
+ <label class="flab" for="fsz">Stick size</label><select class="fld" id="fsz"><option value="">Suggest from height and weight</option>${["Y","J","I","S"].map(k=>`<option value="${k}"${c.size===k?" selected":""}>${FCAT(k)}</option>`).join("")}</select>
  <div class="acts" style="margin-top:18px"><button class="btn red" type="button" id="fstart">Start the questions</button></div>
  ${FT.r?`<div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="flast">See the last Fit card</button></div>`:""}${fitLogHtml()}`}
 function fitQuestion(){const q=FITQ[FT.step],n=FT.step+1;
@@ -76,13 +77,18 @@ function fitQuestion(){const q=FITQ[FT.step],n=FT.step+1;
  <p class="note" style="margin:8px 0 0">Fit test · ${n}/${FITQ.length}</p><h2 class="t" style="margin-top:4px">${esc(q.q)}</h2>
  <div class="fopts">${q.o.map(([v,l])=>fOpt("q",v,l,FT.a[q.k]===v)).join("")}</div>
  <div class="acts" style="margin-top:14px"><button class="btn ghost" type="button" id="fback">Back</button><button class="btn ghost" type="button" id="fskip">Skip</button></div>`}
-function fitMatches(){const keep=[B,live,P];B=fitToB(FT.c,fitFinal());live={};P=B;let res;try{res=results()}finally{[B,live,P]=keep}return (res.exact.length>=3?res.exact:res.all).slice(0,5)}
+function fitRaw(){const keep=[B,live,P];B=fitToB(FT.c,fitFinal());live={};P=B;let res;try{res=results()}finally{[B,live,P]=keep}return [...res.exact,...res.all.filter(x=>!res.exact.some(y=>y.m===x.m))]}
+/* ranked best first; only sticks sold in the chosen size */
+const FTOP=()=>FT.top===3?3:5;
+function fitMatches(n){const cat=FT.r.cat,all=fitRaw(),ok=cat?all.filter(x=>x.m.cats.includes(cat)):all;return ok.slice(0,n||FTOP())}
+const rankCard=(x,i)=>`<div class="frank"><span class="fno" aria-label="Rank ${i+1}">${i+1}</span>${rowCard(x,true)}</div>`;
 function fitResult(){const r=FT.r;const L=fitMatches();const kc=KCOL[r.kick]||"#000";
  return `<h2 class="t">Fit card</h2><p class="note" style="margin-top:-4px">Plays like a</p><div class="fstyle">${esc(r.style)}</div>
  <div class="fgrid"><div><b>${r.flex||"–"}</b><span>Flex</span></div><div><b style="color:${kc}">${esc(FKN(r.kick))}</b><span>Kick</span></div><div><b>${esc(r.cv)}</b><span>Curve</span></div><div><b>${r.blade==="flat"?"Flat":r.blade==="heel"?"Toe up?":"Heel up?"}</b><span>Blade check</span></div><div><b>${r.reach==="nose"?"Nose":"Chin"}</b><span>Length in skates</span></div><div><b>${r.cat?CATS[r.cat]:"–"}</b><span>Size</span></div></div>
  <h3 class="t" style="margin-top:16px">Why</h3><ul class="fwhy">${r.why.map(x=>`<li>${esc(x)}</li>`).join("")}${r.note?`<li>${esc(r.note)}</li>`:""}<li>Length: top of the stick at the ${r.reach==="nose"?"nose":"chin"} in skates, ${esc(r.lenTip)}.</li>${r.grip!=="Either"?`<li>Shaft: ${r.grip==="Grip"?"grip":"smooth (no grip)"}.</li>`:""}</ul>
  ${laneCard()}
- <h3 class="t" style="margin-top:20px">Trio sticks that fit</h3><div id="fitlist">${L.length?L.map(x=>rowCard(x,true)).join(""):`<p class="note">No stick matches all of it. Open it in Find to loosen the filters.</p>`}</div>
+ ${FT.buy&&!FT.buyEdit?"":`<div class="flab">Stick size</div><div class="fopts f4">${["Y","J","I","S"].map(k=>fOpt("size",k,FCAT(k),r.cat===k)).join("")}</div>`}
+ <h3 class="t" style="margin-top:20px">Trio sticks that fit</h3><div class="fopts f2">${[3,5].map(n=>fOpt("top",n,`Top ${n}`,FTOP()===n)).join("")}</div><div id="fitlist">${L.length?L.map(rankCard).join(""):`<p class="note">No stick matches all of it. Open it in Find to loosen the filters.</p>`}</div>
  <div class="acts" style="margin-top:14px"><button class="btn red" type="button" id="ffind">Open in Find</button></div>
  ${fitBuyHtml(L)}
  <div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="fredo">Redo the questions</button><button class="btn ghost" type="button" id="fnew">New customer</button></div>
@@ -92,7 +98,7 @@ let FL=[];try{FL=JSON.parse(localStorage.getItem("sfg3fitlog")||"[]")}catch(e){}
 const flSave=()=>{try{localStorage.setItem("sfg3fitlog",JSON.stringify(FL.slice(-500)))}catch(e){}};
 const mName=m=>`${m.b} ${m.m}`;
 function fitBuyHtml(L){const bu=FT.buy;
- if(bu&&!FT.buyEdit)return `<h3 class="t" style="margin-top:20px">What they bought</h3><div class="fbuy"><b>${bu.none?"Didn't buy":esc(bu.stick)}</b>${bu.none?"":`<span>${[bu.flex&&bu.flex+" flex",bu.cv].filter(Boolean).map(esc).join(" · ")}</span>`}<span class="${bu.inTop?"g":"o"}">${bu.none?"":bu.inTop?`Pick #${bu.inTop} of the Fit card`:"Not in the Fit card's picks"}</span></div>
+ if(bu&&!FT.buyEdit)return `<h3 class="t" style="margin-top:20px">What they bought</h3><div class="fbuy"><b>${bu.none?"Didn't buy":esc(bu.stick)}</b>${bu.none?"":`<span>${[bu.flex&&bu.flex+" flex",bu.cv].filter(Boolean).map(esc).join(" · ")}</span>`}<span class="${bu.inTop?"g":"o"}">${bu.none?"":bu.inTop?`Pick #${bu.inTop} of the Fit card`:"Not in the Fit card's top 5"}</span></div>
  <div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="fbedit">Change</button></div>`;
  const top=new Set(L.map(x=>x.m.id));const rest=M.filter(m=>!top.has(m.id)).sort((a,b)=>mName(a).localeCompare(mName(b)));
  const opt=m=>`<option value="${m.id}"${bu&&bu.id===m.id?" selected":""}>${esc(mName(m))}</option>`;
@@ -108,13 +114,13 @@ function fitBuyExtra(id){if(!id||id==="none")return "";const m=M.find(x=>x.id===
  <div class="fbrow"><div><label class="flab" for="fbf">Flex</label><select class="fld" id="fbf"><option value="">–</option>${fxs.map(f=>`<option${String(bu.flex)===String(f)?" selected":""}>${f}</option>`).join("")}</select></div>
  <div><label class="flab" for="fbc">Curve</label><select class="fld" id="fbc"><option value="">–</option>${cvs.map(c=>`<option${bu.cv===c?" selected":""}>${esc(c)}</option>`).join("")}</select></div></div>`}
 function fitBuySave(){const id=document.getElementById("fbs").value;if(!id){toast("Pick the stick, or “They didn't buy”.");return}
- const L=fitMatches(),r=FT.r,g=x=>{const e=document.getElementById(x);return e?e.value:""};
+ const L=fitMatches(5),r=FT.r,g=x=>{const e=document.getElementById(x);return e?e.value:""};
  const m=M.find(x=>x.id===id),other=g("fbo").trim();if(id==="other"&&!other){toast("Type the brand and model.");return}
  const idx=m?L.findIndex(x=>x.m.id===id):-1,flex=+g("fbf")||null,cv=g("fbc")||null;
  const grp=c=>{const i=CEQ.findIndex(q=>q.includes(c));return i<0?c:i};
  FT.buy={id,none:id==="none",stick:m?mName(m):id==="other"?other:"",other,flex,cv,inTop:idx>=0?idx+1:0};FT.buyEdit=false;
  const old=fRec()||{};const now=new Date().toISOString();
- const x=fitRecord({picks:L.map(q=>mName(q.m)),ref:g("fbr").trim()||undefined,soldAt:old.soldAt||now,mins:old.mins||(FT.t0?Math.max(1,Math.round((Date.now()-FT.t0)/6e4)):null),
+ const x=fitRecord({picks:L.map(q=>mName(q.m)),shown:FTOP(),ref:g("fbr").trim()||undefined,soldAt:old.soldAt||now,mins:old.mins||(FT.t0?Math.max(1,Math.round((Date.now()-FT.t0)/6e4)):null),
   bought:FT.buy.none?null:{stick:FT.buy.stick,flex,curve:cv,kick:m?m.k:null,price:m?priceOf(m):null,pick:FT.buy.inTop||null},
   match:FT.buy.none?null:{kick:m&&m.k!=="unknown"?m.k===r.kick:null,curve:cv?grp(cv)===grp(r.cv):null,flexDiff:flex&&r.flex?flex-r.flex:null}});
  fitSave();fLog(x);toast("Saved.");renderFit()}
@@ -188,8 +194,10 @@ fitEl.addEventListener("input",laneIn);
 fitEl.addEventListener("change",e=>{if(e.target.dataset.lr!=null){if(e.target.tagName!=="SELECT")laneIn(e);return}
  if(e.target.id==="lwin"){FT.lane.win=e.target.value;fitSave();return}
  if(e.target.dataset.fu){const x=FL.find(q=>String(q.fitId)===e.target.dataset.fu);if(x&&e.target.value){x.follow={ts:new Date().toISOString(),answer:e.target.value};flSave();fLog(x);toast("Follow-up saved.");renderFit()}return}
-if(e.target.id==="fbs"){document.getElementById("fbx").innerHTML=fitBuyExtra(e.target.value);return}if(e.target.id==="fwt")FT.c.wt=e.target.value;if(e.target.id==="fht")FT.c.ht=e.target.value;fitSave()});
+if(e.target.id==="fbs"){document.getElementById("fbx").innerHTML=fitBuyExtra(e.target.value);return}if(e.target.id==="fwt")FT.c.wt=e.target.value;if(e.target.id==="fsz")FT.c.size=e.target.value;if(e.target.id==="fht")FT.c.ht=e.target.value;fitSave()});
 fitEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.fk==="top"){FT.top=+b.dataset.fv;fitSave();renderFit();return}
+ if(b.dataset.fk==="size"){FT.c.size=b.dataset.fv;FT.r=fitCompute(FT.c,FT.a);fitRecord();fitSave();renderFit();return}
  if(b.dataset.fk==="pos"||b.dataset.fk==="age"){FT.c[b.dataset.fk]=b.dataset.fv;fitSave();renderFit();return}
  if(b.dataset.fk==="q"){FT.a[FITQ[FT.step].k]=b.dataset.fv;fitEl.querySelectorAll("[data-fk=q]").forEach(x=>x.setAttribute("aria-pressed",x===b));setTimeout(fitNext,120);return}
  if(b.id==="fstart"){if(!FT.c.wt){toast("Pick their weight first.");return}FT.step=0;FT.a={};FT.r=null;FT.t0=Date.now();fitSave();renderFit();scrollTo(0,0);return}
@@ -205,7 +213,7 @@ fitEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retu
  if(b.id==="fskip"){fitNext();return}
  if(b.id==="fback"){FT.step--;fitSave();renderFit();return}
  if(b.id==="fredo"){FT.step=0;FT.a={};FT.r=null;fitSave();renderFit();scrollTo(0,0);return}
- if(b.id==="fnew"){FT={step:-1,c:{wt:"",ht:"",pos:"",age:""},a:{},r:null};fitSave();renderFit();scrollTo(0,0);return}
+ if(b.id==="fnew"){FT={top:FT.top,step:-1,c:{wt:"",ht:"",pos:"",age:"",size:""},a:{},r:null};fitSave();renderFit();scrollTo(0,0);return}
  if(b.id==="ffind"){B=fitToB(FT.c,fitFinal());if(FT.c.wt){B.wt=String(FT.c.wt);if(FT.r.cut>0)B.cut=String(FT.r.cut)}live={};shown=10;save();logH("");renderAll();show("find");return}
 });
 renderFit();

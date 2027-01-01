@@ -22,6 +22,18 @@ with sync_playwright() as p:
         if w not in txt.upper(): fails.append("missing "+w)
     rows=pg.locator("#fitlist details.row").count(); print("rows",rows)
     if rows<3: fails.append("few rows")
+    # top 3 or 5, and any size at any age
+    pg.click("[data-fk=top][data-fv='3']")
+    if pg.locator("#fitlist details.row").count()!=3 or pg.inner_text(".frank:nth-child(3) .fno")!="3": fails.append("top 3")
+    pg.click("[data-fk=top][data-fv='5']")
+    if pg.locator("#fitlist details.row").count()!=5: fails.append("top 5")
+    pg.click("[data-fk=size][data-fv=I]"); t=pg.inner_text("#fitw")
+    metas=pg.eval_on_selector_all("#fitlist .meta","e=>e.map(x=>x.textContent)"); print("int:",metas)
+    if not metas or any("Int" not in m for m in metas) or "65" not in pg.inner_text(".fgrid"): fails.append("intermediate for an adult")
+    if "stop at about 65" not in t: fails.append("no softer-flex note")
+    pg.click("[data-fk=size][data-fv=S]")
+    bad=pg.evaluate("""()=>{const out=[];for(const age of ['kid','teen','adult'])for(const wt of [60,110,200])for(const size of ['Y','J','I','S']){const r=__fit.fitCompute({wt,ht:'',pos:'',age,size},{bud:'any',shot:'snap'});const b=__fit.fitToB({},r);if(r.cat!==size||b.bud)out.push([age,wt,size])}return out}""")
+    if bad: fails.append("size/any budget "+str(bad))
     # lane test: own stick, two test sticks, winner drives the picks
     pg.evaluate("localStorage.setItem('sfg3log',JSON.stringify({repo:'x/y',tok:'fake',dev:''}))"); pg.route("**/api.github.com/**",lambda r:r.abort())
     pg.reload(); pg.wait_for_timeout(300)
