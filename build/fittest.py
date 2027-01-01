@@ -18,15 +18,13 @@ with sync_playwright() as p:
         pg.click(f"[data-fk=q][data-fv='{v}']"); pg.wait_for_timeout(200)
     txt=pg.inner_text("#fitw")
     print(txt[:400].replace("\n"," | "))
-    for w in ["SNIPER","ULTRA-LOW","P28","BLADE CHECK","TRIO STICKS THAT FIT"]:
+    for w in ["SNIPER","ULTRA-LOW","P28","BLADE CHECK","TOP 5 TRIO STICKS"]:
         if w not in txt.upper(): fails.append("missing "+w)
     rows=pg.locator("#fitlist details.row").count(); print("rows",rows)
     if rows<3: fails.append("few rows")
-    # top 3 or 5, and any size at any age
-    pg.click("[data-fk=top][data-fv='3']")
-    if pg.locator("#fitlist details.row").count()!=3 or pg.inner_text(".frank:nth-child(3) .fno")!="3": fails.append("top 3")
-    pg.click("[data-fk=top][data-fv='5']")
-    if pg.locator("#fitlist details.row").count()!=5: fails.append("top 5")
+    # ranked top 5, and any size at any age
+    if pg.locator("#fitlist details.row").count()!=5 or pg.inner_text(".frank:nth-child(5) .fno")!="5": fails.append("top 5")
+    if pg.locator("[data-fk=top]").count(): fails.append("top 3 toggle still there")
     pg.click("[data-fk=size][data-fv=I]"); t=pg.inner_text("#fitw")
     metas=pg.eval_on_selector_all("#fitlist .meta","e=>e.map(x=>x.textContent)"); print("int:",metas)
     if not metas or any("Int" not in m for m in metas) or "65" not in pg.inner_text(".fgrid"): fails.append("intermediate for an adult")
