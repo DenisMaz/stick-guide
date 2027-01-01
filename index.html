@@ -992,12 +992,13 @@ function fitBuySave(){const id=document.getElementById("fbs").value;if(!id){toas
   bought:FT.buy.none?null:{stick:FT.buy.stick,flex,curve:cv,kick:m?m.k:null,price:m?priceOf(m):null,pick:FT.buy.inTop||null},
   match:FT.buy.none?null:{kick:m&&m.k!=="unknown"?m.k===r.kick:null,curve:cv?grp(cv)===grp(r.cv):null,flexDiff:flex&&r.flex?flex-r.flex:null}});
  fitSave();fLog(x);toast("Saved.");renderFit()}
-/* ---------- Lane test: own stick first, then test sticks, 5 shots each ---------- */
+/* ---------- Lane test: demo sticks only, 5 shots each. Customers do not bring their own stick, so stick 1 is the reference ---------- */
 const LKICK=[["ultra","Ultra-low"],["low","Low"],["duo","Dual-zone low"],["lowmid","Low-mid"],["hybrid","Hybrid"],["adaptive","Adaptive"],["mid","Mid"]];
 const LCV=["P28","P92","P29","P90TM","P88","W28","W03","PP28","PP92","T28","T92"];
-const lRow=(own,o)=>Object.assign({own,id:"",name:"",flex:"",cv:"",kick:"",feel:"",hits:"",shots:["","","","",""]},o||{});
+const lRow=()=>({id:"",name:"",flex:"",cv:"",kick:"",feel:"",hits:"",shots:["","","","",""]});
+if(FT.lane&&FT.lane.rows.some(x=>x.own)){FT.lane.rows=FT.lane.rows.filter(x=>!x.own);FT.lane.win=""}
 const lStat=x=>{const v=x.shots.map(Number).filter(n=>n>0);return {n:v.length,avg:v.length?v.reduce((a,b)=>a+b,0)/v.length:null}};
-const lName=(x,i)=>x.own?(x.name||"Their own stick"):(x.name||`Test stick ${i}`);
+const lName=(x,i)=>x.name||`Test stick ${i+1}`;
 const laneRows=()=>(FT.lane&&FT.lane.rows)||[];
 /* Two sticks within 2 km/h, 1 target hit or 0 feel points are treated as equal. */
 function laneLead(rows){const full=rows.map((x,i)=>({x,i,s:lStat(x)})).filter(r=>r.s.n>=3);if(full.length<2)return null;
@@ -1006,20 +1007,20 @@ function laneLead(rows){const full=rows.map((x,i)=>({x,i,s:lStat(x)})).filter(r=
 function laneVerdict(rows){const l=laneLead(rows);if(!l)return "Enter at least 3 shots on two sticks to compare them.";
  const nm=i=>lName(rows[i],i),t=[["speed","Fastest"],["hits","Most accurate"],["feel","Best feel"]].filter(([k])=>l[k]!=null).map(([k,w])=>`${w}: ${nm(l[k])}`);
  return t.length?`${t.join(" · ")}.${t.length<3?" The rest is too close to call.":""}`:"Too close to call. Go with the one they liked best."}
-const laneStatTxt=(x,rows)=>{const s=lStat(x),o=rows[0],b=o&&o.own&&x!==o?lStat(o):null;if(!s.n)return "No shots yet";
- return `Average ${s.avg.toFixed(1)} km/h (${s.n} shot${s.n>1?"s":""})${b&&b.n>=3&&s.n>=3?` · ${s.avg-b.avg>=0?"+":""}${(s.avg-b.avg).toFixed(1)} vs their own`:""}`};
+const laneStatTxt=(x,rows)=>{const s=lStat(x),o=rows[0],b=o&&x!==o?lStat(o):null;if(!s.n)return "No shots yet";
+ return `Average ${s.avg.toFixed(1)} km/h (${s.n} shot${s.n>1?"s":""})${b&&b.n>=3&&s.n>=3?` · ${s.avg-b.avg>=0?"+":""}${(s.avg-b.avg).toFixed(1)} vs stick 1`:""}`};
 function laneRowHtml(x,i,rows){const m=M.find(q=>q.id===x.id),sel=(f,v,opts,ph)=>`<select class="fld" data-lr="${i}" data-lf="${f}" aria-label="${ph}, ${esc(lName(x,i))}"><option value="">${ph}</option>${opts.map(o=>{const [a,b]=Array.isArray(o)?o:[o,o];return `<option value="${esc(a)}"${String(a)===String(v)?" selected":""}>${esc(b)}</option>`}).join("")}</select>`;
  const cat=FT.r&&FT.r.cat,fx=m?[...new Set((cat&&m.fx&&m.fx[cat])||Object.values(m.fx||{}).flat())].sort((a,b)=>a-b):[];const fxs=fx.length?fx:[20,25,30,35,40,45,50,55,60,65,70,75,77,80,85,87,90,95,100,102,110];
  const cvs=m&&m.cv&&m.cv.length?m.cv:LCV;const top=FT.r?fitMatches().map(q=>q.m):[];const rest=M.filter(q=>!top.includes(q)).sort((a,b)=>mName(a).localeCompare(mName(b)));const op=q=>`<option value="${q.id}"${q.id===x.id?" selected":""}>${esc(mName(q))}</option>`;
- return `<div class="lrow"><div class="lhd"><b>${x.own?"1. Their own stick":`${i+1}. Test stick ${i}`}</b>${x.own?"":`<button type="button" class="lx" data-ldel="${i}">Remove</button>`}</div>
- ${x.own?`<input class="fld" type="text" data-lr="${i}" data-lf="name" value="${esc(x.name)}" placeholder="Brand and model (optional)" aria-label="Their own stick, brand and model">`:`<select class="fld" data-lr="${i}" data-lf="id" aria-label="Test stick ${i} model"><option value="">Pick the demo stick</option><optgroup label="Fit card picks">${top.map(op).join("")}</optgroup><optgroup label="All sticks">${rest.map(op).join("")}</optgroup></select>`}
- <div class="l3">${sel("flex",x.flex,fxs,"Flex")}${sel("cv",x.cv,cvs,"Curve")}${x.own||!m||m.k==="unknown"?sel("kick",x.kick,LKICK,"Kick"):`<span class="lk">${esc(FKN(m.k))} kick</span>`}</div>
+ return `<div class="lrow"><div class="lhd"><b>Test stick ${i+1}${i?"":" (reference)"}</b>${rows.length<2?"":`<button type="button" class="lx" data-ldel="${i}">Remove</button>`}</div>
+ <select class="fld" data-lr="${i}" data-lf="id" aria-label="Test stick ${i+1} model"><option value="">Pick the demo stick</option><optgroup label="Fit card picks">${top.map(op).join("")}</optgroup><optgroup label="All sticks">${rest.map(op).join("")}</optgroup></select>
+ <div class="l3">${sel("flex",x.flex,fxs,"Flex")}${sel("cv",x.cv,cvs,"Curve")}${!m||m.k==="unknown"?sel("kick",x.kick,LKICK,"Kick"):`<span class="lk">${esc(FKN(m.k))} kick</span>`}</div>
  <div class="flab">Shot speed (km/h)</div><div class="l5">${x.shots.map((s,j)=>`<input class="fld" type="number" inputmode="decimal" min="1" max="200" data-lr="${i}" data-ls="${j}" value="${esc(s)}" aria-label="${esc(lName(x,i))}, shot ${j+1}">`).join("")}</div>
  <div class="l2"><div><div class="flab">Target hits</div>${sel("hits",x.hits,[0,1,2,3,4,5],"–")}</div><div><div class="flab">Feel</div>${sel("feel",x.feel,[[5,"5 Love it"],[4,"4 Good"],[3,"3 OK"],[2,"2 Not great"],[1,"1 No"]],"–")}</div></div>
  <p class="note lst" id="lst${i}">${laneStatTxt(x,rows)}</p></div>`}
 function laneHtml(){const rows=laneRows(),r=FT.r,w=FT.lane.win;
  return `<h2 class="t">Lane test</h2><p class="note" style="margin-top:-4px">5 shots per stick. Ask how it feels before you tell them the speed.</p>
- <ol class="lplan"><li>Their own stick first.</li><li>Two flexes near ${r.flex||"the Fit flex"}, same kick and curve.</li><li>Two kicks at the better flex, starting with ${esc(FKN(r.kick).toLowerCase())}.</li><li>Shoot the winner and their own stick once more.</li></ol>
+ <ol class="lplan"><li>Start with the demo stick closest to the Fit card (${r.flex||"?"} flex, ${esc(FKN(r.kick).toLowerCase())} kick, ${esc(r.cv)}).</li><li>Try one flex softer or stiffer, with the same kick and curve.</li><li>Try another kick at the better flex.</li><li>Shoot the winner and stick 1 once more.</li></ol>
  <p class="note">Change one thing at a time. Test at the length they'll play, because cutting makes a stick stiffer.</p>
  ${rows.map((x,i)=>laneRowHtml(x,i,rows)).join("")}
  <div class="acts" style="margin-top:10px"><button class="btn ghost" type="button" id="ladd">Add a test stick</button></div>
@@ -1029,12 +1030,12 @@ function laneHtml(){const rows=laneRows(),r=FT.r,w=FT.lane.win;
  <div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="lback">Back without a winner</button></div>`}
 /* The winner's specs replace the questionnaire's for the stick matches; the questionnaire result is kept for comparison. */
 function laneSpecs(){const l=FT.lane;if(!l||l.win==null||l.win==="")return null;const x=l.rows[l.win];if(!x)return null;const m=M.find(q=>q.id===x.id);const k=m&&m.k!=="unknown"?m.k:x.kick;
- return {name:lName(x,+l.win),own:x.own,flex:+x.flex||null,kick:k||null,cv:x.cv||null}}
+ return {name:lName(x,+l.win),flex:+x.flex||null,kick:k||null,cv:x.cv||null}}
 const fitFinal=()=>{const s=laneSpecs(),r=FT.r;return s?Object.assign({},r,{flex:s.flex||r.flex,kick:s.kick||r.kick,cv:s.cv||r.cv}):r};
-function laneCard(){const s=laneSpecs();if(!s)return `<h3 class="t" style="margin-top:20px">Lane test</h3><p class="note" style="margin-top:-4px">Check the Fit card on the lane, starting with their own stick.</p><div class="acts"><button class="btn red" type="button" id="lgo">${laneRows().some(x=>lStat(x).n)?"Continue the lane test":"Start the lane test"}</button></div>`;
- return `<h3 class="t" style="margin-top:20px">Lane test winner</h3><div class="fbuy"><b>${esc(s.name)}</b><span>${[s.flex&&s.flex+" flex",s.kick&&FKN(s.kick)+" kick",s.cv].filter(Boolean).map(esc).join(" · ")||"No specs entered"}</span><span>${s.own?"Their own stick won, so the picks below match its specs.":"The picks below use these specs."}</span></div><div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="lgo">Edit the lane test</button></div>`}
+function laneCard(){const s=laneSpecs();if(!s)return `<h3 class="t" style="margin-top:20px">Lane test</h3><p class="note" style="margin-top:-4px">Check the Fit card on the lane, using demo sticks.</p><div class="acts"><button class="btn red" type="button" id="lgo">${laneRows().some(x=>lStat(x).n)?"Continue the lane test":"Start the lane test"}</button></div>`;
+ return `<h3 class="t" style="margin-top:20px">Lane test winner</h3><div class="fbuy"><b>${esc(s.name)}</b><span>${[s.flex&&s.flex+" flex",s.kick&&FKN(s.kick)+" kick",s.cv].filter(Boolean).map(esc).join(" · ")||"No specs entered"}</span><span>The picks below use these specs.</span></div><div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="lgo">Edit the lane test</button></div>`}
 const laneLog=()=>{const l=FT.lane;if(!l||!l.rows.some(x=>lStat(x).n))return null;const s=laneSpecs();
- return {sticks:l.rows.map((x,i)=>{const t=lStat(x),m=M.find(q=>q.id===x.id);return {stick:lName(x,i),own:x.own,flex:+x.flex||null,curve:x.cv||null,kick:m&&m.k!=="unknown"?m.k:x.kick||null,shots:x.shots.map(Number).filter(n=>n>0),avg:t.avg&&+t.avg.toFixed(1),hits:x.hits===""?null:+x.hits,feel:x.feel===""?null:+x.feel}}),winner:s?{stick:s.name,own:s.own,flex:s.flex,kick:s.kick,curve:s.cv}:null}};
+ return {sticks:l.rows.map((x,i)=>{const t=lStat(x),m=M.find(q=>q.id===x.id);return {stick:lName(x,i),flex:+x.flex||null,curve:x.cv||null,kick:m&&m.k!=="unknown"?m.k:x.kick||null,shots:x.shots.map(Number).filter(n=>n>0),avg:t.avg&&+t.avg.toFixed(1),hits:x.hits===""?null:+x.hits,feel:x.feel===""?null:+x.feel}}),winner:s?{stick:s.name,flex:s.flex,kick:s.kick,curve:s.cv}:null}};
 
 /* ---------- Session record, 30-day follow-up and pilot numbers ---------- */
 const fRec=()=>FL.find(x=>x.fitId===FT.fitId);
@@ -1068,8 +1069,8 @@ fitEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retu
  if(b.dataset.fk==="pos"||b.dataset.fk==="age"){FT.c[b.dataset.fk]=b.dataset.fv;fitSave();renderFit();return}
  if(b.dataset.fk==="q"){FT.a[FITQ[FT.step].k]=b.dataset.fv;fitEl.querySelectorAll("[data-fk=q]").forEach(x=>x.setAttribute("aria-pressed",x===b));setTimeout(fitNext,120);return}
  if(b.id==="fstart"){if(!FT.c.wt){toast("Pick their weight first.");return}FT.step=0;FT.a={};FT.r=null;FT.t0=Date.now();fitSave();renderFit();scrollTo(0,0);return}
- if(b.id==="lgo"){if(!FT.lane)FT.lane={rows:[lRow(true),lRow(false)],win:""};FT.laneOpen=true;fitSave();renderFit();scrollTo(0,0);return}
- if(b.id==="ladd"){FT.lane.rows.push(lRow(false));fitSave();renderFit();return}
+ if(b.id==="lgo"){if(!FT.lane)FT.lane={rows:[lRow(),lRow()],win:""};FT.laneOpen=true;fitSave();renderFit();scrollTo(0,0);return}
+ if(b.id==="ladd"){FT.lane.rows.push(lRow());fitSave();renderFit();return}
  if(b.dataset.ldel){const i=+b.dataset.ldel;FT.lane.rows.splice(i,1);FT.lane.win="";fitSave();renderFit();return}
  if(b.id==="lback"){FT.lane.win="";FT.laneOpen=false;fitRecord();fitSave();renderFit();scrollTo(0,0);return}
  if(b.id==="ldone"){const w=FT.lane.win;if(w===""||w==null){toast("Pick the winner first.");return}if(!lStat(FT.lane.rows[w]).n){toast("Enter at least one shot for the winner.");return}FT.laneOpen=false;fitRecord();fitSave();renderFit();scrollTo(0,0);return}

@@ -46,7 +46,7 @@ with sync_playwright() as p:
                      ({**A,"pos":"D"},{"curflex":"85","bend":"lot","curcv":"P88","shot":"slap","goal":"power","reach":"above"},[95,"mid","P92","nose",1])]:
         got=case(c,a)
         if got!=want: fails.append(f"case {a}: {got} != {want}")
-    # lane test: own stick, two test sticks, winner drives the picks
+    # lane test: three demo sticks, no own stick, winner drives the picks
     pg.evaluate("localStorage.setItem('sfg3log',JSON.stringify({repo:'x/y',tok:'fake',dev:''}))"); pg.route("**/api.github.com/**",lambda r:r.abort())
     pg.reload(); pg.wait_for_timeout(300)
     if pg.locator("#lgo").count()!=1: fails.append("card lost on reload")
@@ -56,12 +56,13 @@ with sync_playwright() as p:
     def shots(i,v,hits,feel):
         for j,x in enumerate(v): pg.fill(f"[data-lr='{i}'][data-ls='{j}']",str(x))
         pg.select_option(f"[data-lr='{i}'][data-lf=hits]",str(hits)); pg.select_option(f"[data-lr='{i}'][data-lf=feel]",str(feel))
-    pg.fill("[data-lr='0'][data-lf=name]","Old <b>stick"); shots(0,[90,91,92,90,92],2,3)
-    for i,n in ((1,0),(2,1)):
+    if "own stick" in pg.inner_text("#fitw").lower(): fails.append("own stick still in lane test")
+    for i,n in ((0,2),(1,0),(2,1)):
         v=pg.eval_on_selector_all(f"[data-lr='{i}'][data-lf=id] optgroup:first-of-type option","(os,n)=>os[n].value",n) 
         pg.select_option(f"[data-lr='{i}'][data-lf=id]",v)
         f=pg.eval_on_selector_all(f"[data-lr='{i}'][data-lf=flex] option","os=>os.map(o=>o.value).filter(Boolean)")
         pg.select_option(f"[data-lr='{i}'][data-lf=flex]",f[0])
+    shots(0,[90,91,92,90,92],2,3)
     shots(1,[96,97,95,96,96],4,5); shots(2,[95,95,96,95,96],3,4)
     t=pg.inner_text("#lst1"); v=pg.inner_text("#lverd"); print(t,"|",v)
     if "96.0" not in t or "+5.0" not in t: fails.append("lane average")
