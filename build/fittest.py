@@ -10,7 +10,8 @@ with sync_playwright() as p:
     pg.click("#fstart"); 
     if "Pick their weight" not in pg.inner_text("#toast"): fails.append("no weight toast")
     pg.select_option("#fwt","170"); pg.select_option("#fht",'5\'10"')
-    pg.click("[data-fk=pos][data-fv=F]"); pg.click("[data-fk=age][data-fv=adult]")
+    pg.click("[data-fk=pos][data-fv=F]"); pg.click("[data-fk=age][data-fv=adult]"); pg.click("[data-fk=surf][data-fv=ball]")
+    if pg.get_attribute("[data-fk=surf][data-fv=ball]","aria-pressed")!="true": fails.append("surface not picked")
     pg.click("#fstart")
     n=pg.evaluate("FITQ.length") if False else 16
     picks=["comp","4","tight","snap","close","snap","some","score","mid","flat","chin","quick","grip","light","none","250-350"]
@@ -52,6 +53,9 @@ with sync_playwright() as p:
     if x[0]!=50 or x[1]: fails.append("kid sizing up "+str(x))
     kh=pg.evaluate("""A=>[[`3'8"`,45],[`4'0"`,55],[`4'3"`,65],[`4'7"`,80],[`4'0"`,75],[`4'7"`,120],[`5'1"`,100]].map(([ht,wt])=>{const r=__fit.fitCompute({wt:String(wt),ht,pos:'F',age:'kid'},{...A,curflex:'',want:'same'});return r.cat+r.flex})""",A); print("kids by height:",kh)
     if kh!=["Y20","Y30","J40","J50","J40","I55","I55"]: fails.append("kid height "+str(kh))
+    # Denis's store rules: adults without a known flex stay Senior; P92 unless they shoot quick, play net front or carry
+    dr=pg.evaluate("""A=>[{shot:'snap',style:'two'},{shot:'wrist',style:'score'}].map(x=>{const r=__fit.fitCompute({wt:'150',ht:`5'6"`,pos:'F',age:'adult',surf:'ball'},{...A,curflex:'',curcv:'',bend:'none',...x});return r.cat+r.flex+r.cv})""",A); print("store rules:",dr)
+    if dr!=["S65P28","S65P92"]: fails.append("store rules "+str(dr))
     saved=pg.evaluate("localStorage.getItem('sfg3fit')")
     e=pg.evaluate("__fit.M.find(m=>/E40/.test(m.m)).id"); x=pg.evaluate(run,[C,{**A,"liked":e}]); print(x)
     if x[:4]!=["I",55,"mid","P28"] or "E40" not in x[4][0][0]: fails.append("Denis's stick: "+str(x))
