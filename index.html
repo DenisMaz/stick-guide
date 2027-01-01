@@ -872,7 +872,7 @@ const FITQ=[
  {k:"zone",q:"Where do most of their shots come from?",o:[["tight","In tight, around the net"],["slot","The slot, off the rush"],["point","The point or the blue line"],["all","All over"]]},
  {k:"shot",q:"Which shot do they use the most?",o:[["snap","Quick wristers and snapshots"],["wrist","Hard wristers from distance"],["slap","Slapshots and one-timers"],["mix","A bit of everything"]]},
  {k:"hands",q:"When they shoot, how far apart are their hands?",o:[["close","Close together, bottom hand high"],["mid","Medium"],["wide","Wide apart, bottom hand low"]]},
- {k:"load",q:"How do they put power into the shot?",o:[["lean","Lean on it: body weight over the stick"],["snap","Snap it: mostly hands and wrists"],["sweep","Sweep it: long pull from behind"],["dk","Not sure"]]},
+ {k:"load",q:"How do they put power into the shot?",o:[["lean","Lean on it: pull the puck in, body weight on the stick"],["snap","Snap it: mostly hands and wrists"],["sweep","Sweep it: long pull from behind"],["dk","Not sure"]]},
  {k:"bend",q:"On a hard wrister, does their stick bend?",o:[["lot","Yes, a lot. It feels whippy"],["some","A bit, it feels right"],["none","Barely. It feels like a board"],["dk","Not sure"]]},
  /* play style: the choices follow the position picked on the first screen */
  {k:"style",q:"How do they play?",o:[["play","Playmaker: sets up teammates"],["score","Shooter: shoots and scores"],["net","Net front: tips, rebounds, battles"],["carry","Puck carrier: dangles and rushes"],["home","Stay home: defends first"],["two","Two-way: a bit of everything"]],
@@ -896,8 +896,9 @@ const fqo=q=>q.od&&FT.c.pos==="D"?q.od:q.o;
 const KX={ultra:0,low:.5,duo:1,lowmid:1.5,hybrid:2,adaptive:2,mid:3};
 /* Technique (hands, load) leads. Play style is only a tie-breaker: a sensor study predicted each player's best kick from hand motion
    (pmc.ncbi.nlm.nih.gov/articles/PMC9105185), and the bend point follows the bottom hand (twu.tennis-warehouse.com hockeykickpoint).
-   Which way each answer points is retail convention, to be checked against lane tests and sales. */
-const KV={hands:{close:[.5,3],wide:[3,3]},load:{lean:[3,3],snap:[.5,3],sweep:[2,2]},shot:{snap:[.25,2],wrist:[2,1.5],slap:[3,2],mix:[2,1.5]},
+   How they load the stick leads. Hand height alone only nudges: a higher bottom hand bends the shaft higher up (mid), a lower one lower down.
+   These directions are working rules, to be checked against lane tests and sales. */
+const KV={hands:{close:[2.5,1],wide:[1,1]},load:{lean:[3,4],snap:[.5,4],sweep:[2,3]},shot:{snap:[.25,2],wrist:[2,1.5],slap:[3,2],mix:[2,1.5]},
  zone:{tight:[0,1],slot:[1,.5],point:[3,1],all:[2,.5]},style:{play:[1.5,.5],score:[1,.5],net:[0,.5],carry:[.5,.5],two:[2,.5],home:[3,.5],mover:[1.5,.5],pshot:[3,.5]},want:{quick:[.5,1],hard:[3,1]}};
 function kickScores(a,noMid,noUltra){const v=Object.entries(KV).map(([q,t])=>t[a[q]]).filter(Boolean);const lk=M.find(m=>m.id===a.liked);
  if(lk&&KX[lk.k]!=null&&a.want!=="new")v.push([KX[lk.k],a.want==="same"||!a.want?8:3]);if(!v.length)v.push([2,1]);
@@ -917,13 +918,13 @@ function fitCompute(c,a){const wt=+c.wt||0,pos=c.pos||"",kid=c.age==="kid",r={wh
  /* flex: half their weight, then softer or stiffer by level, age, shot. A flex they know and like comes first. */
  const quick=a.shot==="snap"||["net","carry"].includes(a.style),heavy=a.shot==="slap"||["home","pshot"].includes(a.style);
  const soft=a.bend==="none"||a.dislike==="stiff",stiff=a.bend==="lot"||a.dislike==="whippy";
- const byW=wt?wt/2*(a.level==="high"?1:a.level==="comp"?.93:a.level?.87:.93)*(kid?.93:1)*(heavy&&!quick?1.05:quick&&!heavy?.94:1):null;
+ const byW=wt?wt/2*(a.level==="high"?1:a.level==="comp"?.93:a.level?.87:.93)*(kid?.93:1)*(heavy&&!quick?1.05:quick&&!heavy?.94:1)*(a.hands==="close"?.93:1):null;
  const adj=soft&&!stiff?.87:stiff&&!soft?1.13:1,cur=+a.curflex||null;let f=null,fw="";
  if(cur&&a.want==="up"){f=Math.max(cur+5,byW?Math.min(byW,cur+15):0);fw=`sizing up from their ${cur}`}
  else if(cur&&a.want==="same"){f=cur*adj;fw=adj===1?`the ${cur} they already like`:`a bit ${adj<1?"softer":"stiffer"} than their ${cur}`}
  else if(cur){f=adj!==1||a.bend==="some"||!byW?cur*adj:(cur+byW)/2;fw=adj!==1?`${adj<1?"softer":"stiffer"} than their ${cur}, because it feels ${adj<1?"too stiff":"too whippy"}`:a.bend==="some"||!byW?`their ${cur} bends right`:`between their ${cur} and the usual flex for their weight`;
   if(a.want==="quick"&&adj===1){f-=5;fw+=", a little softer for a quicker release"}}
- else if(byW){f=byW*adj;fw=`from their weight, level and shot${adj!==1?`, then ${adj<1?"softer, because their stick barely bends":"stiffer, because their stick feels whippy"}`:""}`}
+ else if(byW){f=byW*adj;fw=`from their weight, level and shot${a.hands==="close"?", a bit softer because hands close together make a stick feel stiffer":""}${adj!==1?`, then ${adj<1?"softer, because their stick barely bends":"stiffer, because their stick feels whippy"}`:""}`}
  if(f!=null)f=Math.max(20,Math.min(110,Math.round(f/5)*5));
  /* size: kids by height. Grown players by flex, because under 65 is only made in Intermediate. */
  const grown=!kid&&(hi?hi>=64:c.age==="adult"||wt>=125),sz=wt?fSize(wt):null;

@@ -41,7 +41,7 @@ with sync_playwright() as p:
     C={"wt":"150","ht":"5'8\"","pos":"F","age":"adult"}
     run="""([c,a])=>{const old=JSON.stringify([c]);const r=__fit.setFT({c,a});return [r.cat,r.flex,r.kick,r.cv,__fit.fitMatches().map(x=>[x.m.m,x.m.pn])]}"""
     # technique outweighs play style: every style gives the same kick when hands and load agree
-    for h,l,ok in (("wide","lean",{"mid"}),("close","snap",{"low","ultra","duo"})):
+    for h,l,ok in (("wide","lean",{"mid"}),("close","lean",{"mid"}),("close","snap",{"low","ultra","duo"}),("wide","snap",{"low","ultra","duo"})):
         ks={pg.evaluate(run,[C,{**A,"hands":h,"load":l,"style":v}])[2] for v in ("play","score","net","carry","home","two")}; print(h,l,ks)
         if not ks<=ok: fails.append("style beat technique "+str(ks))
     saved=pg.evaluate("localStorage.getItem('sfg3fit')")
