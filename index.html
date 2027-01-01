@@ -904,6 +904,10 @@ function kickScores(a,noMid,noUltra){const v=Object.entries(KV).map(([q,t])=>t[a
  if(lk&&KX[lk.k]!=null&&a.want!=="new")v.push([KX[lk.k],a.want==="same"||!a.want?8:3]);if(!v.length)v.push([2,1]);
  const o={};for(const [k,x] of Object.entries(KX)){if(k==="mid"&&noMid||k==="ultra"&&noUltra)continue;o[k]=v.reduce((t,[c,w])=>t+w*Math.max(0,1-Math.abs(x-c)/2),0)}
  const mx=Math.max(...Object.values(o))||1;for(const k in o)o[k]/=mx;return o}
+/* Kids: flex follows height, 20 to 50 (Denis, store floor). Much heavier than usual for their height = one step up.
+   Steps are a draft from retail charts plus his first answers; he confirms them in the sales questionnaire. [under this height in inches, flex, usual lb] */
+const KIDH=[[46,20,45],[50,30,54],[54,40,66],[60,50,84],[99,55,105]];
+const kidFlex=(hi,wt)=>{const i=KIDH.findIndex(x=>hi<x[0]),big=i<4&&wt>=KIDH[i][2]*1.25;return {f:KIDH[big?i+1:i][1],big}};
 const RNG={Y:[20,35],J:[30,50],I:[45,65],S:[65,95]};
 function fitCompute(c,a){const wt=+c.wt||0,pos=c.pos||"",kid=c.age==="kid",r={why:[]},hi=fHtIn(c.ht),notes=[];
  r.style=STY[a.style]||(a.shot==="slap"||a.zone==="point"?"Power shooter":a.zone==="tight"?"Net-front player":"All-round player");
@@ -925,14 +929,16 @@ function fitCompute(c,a){const wt=+c.wt||0,pos=c.pos||"",kid=c.age==="kid",r={wh
  else if(cur){f=adj!==1||a.bend==="some"||!byW?cur*adj:(cur+byW)/2;fw=adj!==1?`${adj<1?"softer":"stiffer"} than their ${cur}, because it feels ${adj<1?"too stiff":"too whippy"}`:a.bend==="some"||!byW?`their ${cur} bends right`:`between their ${cur} and the usual flex for their weight`;
   if(a.want==="quick"&&adj===1){f-=5;fw+=", a little softer for a quicker release"}}
  else if(byW){f=byW*adj;fw=`from their weight, level and shot${a.hands==="close"?", a bit softer because hands close together make a stick feel stiffer":""}${adj!==1?`, then ${adj<1?"softer, because their stick barely bends":"stiffer, because their stick feels whippy"}`:""}`}
+ const kf=kid&&hi?kidFlex(hi,wt):null;
+ if(kf){f=kf.f;fw=`from their height${kf.big?", one step up because they're bigger than most kids that tall":""}`;if(cur&&soft&&a.want!=="up"&&f>cur){f=cur;fw=`their height points to ${kf.f}, but their ${cur} already feels stiff`}}
  /* never stiffer than both the stick they use and half their weight: the 100-player run pushed growing kids and some adults too stiff */
- if(f!=null&&cur&&wt)f=Math.min(f,Math.max(cur,wt/2*1.05));
+ if(f!=null&&cur&&wt&&!kf)f=Math.min(f,Math.max(cur,wt/2*1.05));
  /* 15 flex away from what they play cost speed and accuracy in a 2026 study of 30 juniors (mdpi.com/2673-7078/6/4/99), so move at most 10 at once */
  if(f!=null)f=Math.max(20,Math.min(110,Math.round(f/5)*5));
  if(f!=null&&cur&&a.want!=="up"&&Math.abs(f-cur)>10){f=Math.round((cur+(f>cur?10:-10))/5)*5;if(Math.abs(f-cur)>10)f+=f>cur?-5:5;notes.push("Moved 10 flex at most from what they use now. A bigger jump can cost speed and accuracy.")}
  /* size: kids by height. Grown players by flex, because under 65 is only made in Intermediate. */
  const grown=!kid&&(hi?hi>=64:c.age==="adult"||wt>=125),sz=wt?fSize(wt):null;
- r.sug=grown?(f==null?"S":f<65?"I":"S"):hi?(hi<52?"Y":hi<60?"J":hi<66?"I":"S"):sz?sz.cat:"";
+ r.sug=grown?(f==null?"S":f<65?"I":"S"):kf?(f<40&&hi<50?"Y":f>50?"I":"J"):hi?(hi<52?"Y":hi<60?"J":hi<66?"I":"S"):sz?sz.cat:"";
  const cat=r.cat=c.size||r.sug;
  if(f!=null&&cat){const [lo,up]=RNG[cat],want=f;f=Math.max(lo,Math.min(up,f));
   if(want<f&&cat!=="Y")notes.push(`${FCAT(cat)} sticks start at about ${lo} flex. Their answers point to ${want}, so look at ${FCAT(cat==="S"?"I":cat==="I"?"J":"Y")} too.`);
@@ -1129,7 +1135,7 @@ fitEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retu
  if(b.id==="fereset"){FT.ed={};fitRecord();fitSave();renderFit();return}
  if(b.dataset.fk==="pos"||b.dataset.fk==="age"){FT.c[b.dataset.fk]=b.dataset.fv;if(b.dataset.fk==="pos")delete FT.a.style;fitSave();renderFit();return}
  if(b.dataset.fk==="q"){FT.a[FITQ[FT.step].k]=b.dataset.fv;fitEl.querySelectorAll("[data-fk=q]").forEach(x=>x.setAttribute("aria-pressed",x===b));setTimeout(fitNext,120);return}
- if(b.id==="fstart"){if(!FT.c.wt){toast("Pick their weight first.");return}FT.step=0;FT.a={};FT.r=null;FT.t0=Date.now();fitSave();renderFit();scrollTo(0,0);return}
+ if(b.id==="fstart"){if(!FT.c.wt){toast("Pick their weight first.");return}if(FT.c.age==="kid"&&!FT.c.ht){toast("Pick their height. Kids' flex depends on it.");return}FT.step=0;FT.a={};FT.r=null;FT.t0=Date.now();fitSave();renderFit();scrollTo(0,0);return}
  if(b.id==="lgo"){if(!FT.lane)FT.lane={rows:[lRow(),lRow()],win:""};FT.laneOpen=true;fitSave();renderFit();scrollTo(0,0);return}
  if(b.id==="ladd"){FT.lane.rows.push(lRow());fitSave();renderFit();return}
  if(b.dataset.ldel){const i=+b.dataset.ldel;FT.lane.rows.splice(i,1);FT.lane.win="";fitSave();renderFit();return}
