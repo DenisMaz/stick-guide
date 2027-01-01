@@ -18,7 +18,7 @@ with sync_playwright() as p:
         pg.click(f"[data-fk=q][data-fv='{v}']"); pg.wait_for_timeout(200)
     txt=pg.inner_text("#fitw")
     print(txt[:400].replace("\n"," | "))
-    for w in ["SNIPER","ULTRA-LOW","P28","TRIO STICKS THAT FIT"]:
+    for w in ["SNIPER","ULTRA-LOW","P28","BLADE CHECK","TRIO STICKS THAT FIT"]:
         if w not in txt.upper(): fails.append("missing "+w)
     rows=pg.locator("#fitlist details.row").count(); print("rows",rows)
     if rows<3: fails.append("few rows")
@@ -27,7 +27,7 @@ with sync_playwright() as p:
     chips=pg.inner_text("#chips"); print("chips:",chips.replace("\n"," | "))
     # random answers never crash and always give a card
     for i in range(150):
-        pg.evaluate("""([c,a])=>{const r=__fit.fitCompute(c,a);if(!r.style||!r.kick||!r.cv)throw new Error('bad '+JSON.stringify(a))}""",
+        pg.evaluate("""([c,a])=>{const r=__fit.fitCompute(c,a);if(!r.style||!r.kick||!["P28","P92"].includes(r.cv)||!r.blade)throw new Error('bad '+JSON.stringify(a))}""",
           [{"wt":str(random.choice(range(40,261,5))),"ht":random.choice(["",'4\'2"','5\'1"','5\'7"','6\'2"']),"pos":random.choice(["F","D",""]),"age":random.choice(["kid","teen","adult"])},
            {q:random.choice(o) for q,o in pg.evaluate("Object.fromEntries(__fit.FITQ.map(q=>[q.k,q.o.map(x=>x[0]).concat([undefined])]))").items()}])
     # reload keeps the card

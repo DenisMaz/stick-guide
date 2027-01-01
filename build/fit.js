@@ -43,12 +43,12 @@ function fitCompute(c,a){const wt=+c.wt||0,pos=c.pos||"",kid=c.age==="kid";const
  if(f!=null&&cat){const [lo,up]=RNG[cat];if(f<lo){r.note=`${f} flex isn't made in ${FCAT(cat)}; ${lo} is the softest. A ${FCAT(cat==="S"?"I":cat==="I"?"J":"Y")} stick with an extension is the other option.`;f=lo}else if(f>up)f=up}
  r.flex=f;r.cat=cat;
  if(f!=null)r.why.push(`${f} flex, after the cut: ${a.bend==="none"||a.dislike==="stiff"?"softer than their weight suggests, because their stick barely bends":a.bend==="lot"||a.dislike==="whippy"?"a bit stiffer, because their stick feels whippy":"about half their weight, then a little softer"}`);
- /* lie */
- let lie=5.5;if(a.stance==="low"||a.contact==="heel")lie=5;if(a.stance==="up"||a.contact==="toe")lie=6;r.lie=lie;
- r.why.push(`Lie ${lie}: ${lie<5.5?"they skate low, so a flatter lie keeps the whole blade on the ice":lie>5.5?"they stand tall, so a higher lie keeps the blade flat":"a standard lie fits their stance"}`);
- /* curve */
- const cv=lie<=5||a.lift==="control"?"P88":a.lift==="lift"||a.style==="dangle"?"P28":"P92";r.cv=cv;
- r.why.push(`${cv} curve family: ${cv==="P28"?"open toe curve for quick lifts and toe drags":cv==="P88"?"mid curve with a lower lie, easier backhands and control":"the most common mid curve, good at everything"}`);
+ /* blade on the ice: lie numbers are rarely printed on sticks now, so no lie number, only a lane check */
+ const lo=a.stance==="low"||a.contact==="heel",up=a.stance==="up"||a.contact==="toe";r.blade=lo&&!up?"heel":up&&!lo?"toe":"flat";
+ r.why.push(r.blade==="heel"?"Blade: they skate low, so the toe may lift. In the lane, check the blade sits flat in their stance; if only the heel touches, compare the same curve in another brand, or a slightly shorter cut.":r.blade==="toe"?"Blade: they stand tall, so the heel may lift. In the lane, check the blade sits flat in their stance; if only the toe touches, compare the same curve in another brand, or leave it a bit longer.":"Blade: in the lane, check the blade sits flat in their stance with a puck.");
+ /* curve: only the families stores actually stock (P28 and P92 are most of the wall; P90TM is third) */
+ const cv=a.lift==="lift"||a.style==="dangle"?"P28":"P92";r.cv=cv;
+ r.why.push(cv==="P28"?"P28 curve family (CCM P28, Warrior W28, Sherwood PP28, TRUE T28): open toe curve for quick lifts and toe drags. The most stocked curve.":"P92 curve family (CCM P29, Warrior W03, Sherwood PP92, TRUE T92): the all-round mid curve, easy backhands and control. Also worth a try: P90TM.");
  r.grip=a.grip==="clear"?"Smooth":a.grip==="grip"?"Grip":"Either";
  r.bud=a.bud||"";r.lvl=a.level==="high"?"elite":a.level==="comp"?"comp":"rec";r.prio=a.prio;return r}
 function fitToB(c,r){const o=blank();o.strict=false;if(r.cat)o.cat=r.cat;if(r.flex)o.flex=`${r.flex-5}-${r.flex+5}`;o.kick=r.kick;
@@ -64,7 +64,7 @@ const fOpt=(name,v,l,on)=>`<button type="button" class="fopt" data-fk="${name}" 
 const WTS=[];for(let w=40;w<=260;w+=5)WTS.push(w);
 const HTS=[];for(let i=42;i<=80;i++)HTS.push(`${Math.floor(i/12)}'${i%12}"`);
 function fitBasics(){const c=FT.c;const sel=(id,arr,val,unit,ph)=>`<select class="fld" id="${id}"><option value="">${ph}</option>${arr.map(x=>`<option value="${esc(x)}"${String(x)===String(val)?" selected":""}>${esc(x)}${unit}</option>`).join("")}</select>`;
- return `<h2 class="t">Fit test</h2><p class="note" style="margin-top:-4px">Ask the customer ${FITQ.length} quick questions. You get their player style, flex, kick, curve, lie and length, plus the Trio sticks that fit.</p>
+ return `<h2 class="t">Fit test</h2><p class="note" style="margin-top:-4px">Ask the customer ${FITQ.length} quick questions. You get their player style, flex, kick, curve and length, plus the Trio sticks that fit.</p>
  <label class="flab" for="fwt">Weight</label>${sel("fwt",WTS,c.wt," lb","Pick a weight")}
  <label class="flab" for="fht">Height</label>${sel("fht",HTS,c.ht,"","Pick a height (optional)")}
  <div class="flab">Position</div><div class="fopts frow">${[["F","Forward"],["D","Defence"],["","Not sure"]].map(([v,l])=>fOpt("pos",v,l,c.pos===v)).join("")}</div>
@@ -79,7 +79,7 @@ function fitQuestion(){const q=FITQ[FT.step],n=FT.step+1;
 function fitMatches(){const keep=[B,live,P];B=fitToB(FT.c,FT.r);live={};P=B;let res;try{res=results()}finally{[B,live,P]=keep}return (res.exact.length>=3?res.exact:res.all).slice(0,5)}
 function fitResult(){const r=FT.r;const L=fitMatches();const kc=KCOL[r.kick]||"#000";
  return `<h2 class="t">Fit card</h2><p class="note" style="margin-top:-4px">Plays like a</p><div class="fstyle">${esc(r.style)}</div>
- <div class="fgrid"><div><b>${r.flex||"–"}</b><span>Flex</span></div><div><b style="color:${kc}">${esc(FKN(r.kick))}</b><span>Kick</span></div><div><b>${esc(r.cv)}</b><span>Curve</span></div><div><b>${r.lie}</b><span>Lie</span></div><div><b>${r.reach==="nose"?"Nose":"Chin"}</b><span>Length in skates</span></div><div><b>${r.cat?CATS[r.cat]:"–"}</b><span>Size</span></div></div>
+ <div class="fgrid"><div><b>${r.flex||"–"}</b><span>Flex</span></div><div><b style="color:${kc}">${esc(FKN(r.kick))}</b><span>Kick</span></div><div><b>${esc(r.cv)}</b><span>Curve</span></div><div><b>${r.blade==="flat"?"Flat":r.blade==="heel"?"Toe up?":"Heel up?"}</b><span>Blade check</span></div><div><b>${r.reach==="nose"?"Nose":"Chin"}</b><span>Length in skates</span></div><div><b>${r.cat?CATS[r.cat]:"–"}</b><span>Size</span></div></div>
  <h3 class="t" style="margin-top:16px">Why</h3><ul class="fwhy">${r.why.map(x=>`<li>${esc(x)}</li>`).join("")}${r.note?`<li>${esc(r.note)}</li>`:""}<li>Length: top of the stick at the ${r.reach==="nose"?"nose":"chin"} in skates, ${esc(r.lenTip)}.</li>${r.grip!=="Either"?`<li>Shaft: ${r.grip==="Grip"?"grip":"smooth (no grip)"}.</li>`:""}</ul>
  <h3 class="t" style="margin-top:16px">Trio sticks that fit</h3><div id="fitlist">${L.length?L.map(x=>rowCard(x,true)).join(""):`<p class="note">No stick matches all of it. Open it in Find to loosen the filters.</p>`}</div>
  <div class="acts" style="margin-top:14px"><button class="btn red" type="button" id="ffind">Open in Find</button></div>
