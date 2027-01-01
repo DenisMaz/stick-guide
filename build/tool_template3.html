@@ -271,6 +271,7 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
 .lrow{background:#fff;border:1px solid var(--line);padding:12px;margin-top:10px}.lhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.lhd b{font-size:17px}.lx{background:none;border:0;min-height:44px;padding:0 4px;color:var(--red);font-weight:700;font-size:14px}
 .l3,.l5,.l2{display:grid;gap:6px;margin-top:6px}.l3{grid-template-columns:repeat(3,minmax(0,1fr))}.l5{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0}.l2{grid-template-columns:1fr 1fr}.l5 .fld{padding:0 4px;text-align:center}.lk{align-self:center;font-size:14px;color:var(--mut)}.lplan{margin:8px 0;padding-left:20px;font-size:15px}.lst{margin:8px 0 0}
 .fopts.f4{grid-template-columns:1fr 1fr 1.5fr 1fr;gap:6px;margin-top:0}.fopts.f4 .fopt{text-align:center;padding:8px 2px;font-size:13px;min-height:46px}
+.fopts.f2{grid-template-columns:1fr 1fr;margin-top:0}.l3 .flab{margin-top:0}
 .frank{display:grid;grid-template-columns:30px minmax(0,1fr)}.fno{font:800 26px/1 "Barlow Condensed",sans-serif;padding-top:14px}
 .fbrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fwhy{padding-left:18px;margin:6px 0 0;font-size:15px}.fwhy li{margin-bottom:6px}
@@ -285,6 +286,7 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
  <button type="button" data-v="curve"><b>Curves</b><small>Convert a curve to every brand</small></button>
  <button type="button" data-v="models"><b>All sticks</b><small>Browse and search every model</small></button>
  <button type="button" data-v="ask"><b>Guide</b><small>Questions to ask, talking points</small></button>
+ <button type="button" data-v="pilot"><b>Pilot results</b><small>Staff only. Follow-ups and numbers</small></button>
  <button type="button" data-v="settings"><b>Logs</b><small>Send searches to your GitHub</small></button>
 </nav></div></div></header>
 
@@ -342,6 +344,7 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
  <table class="stack" id="ktab"><thead><tr><th>Brand</th><th>Family</th><th>Kick</th><th>Notes</th><th>Suits</th></tr></thead><tbody></tbody></table>
 </div></section>
 
+<section class="pane" id="pilot" hidden><div class="wrap" id="pilotw"></div></section>
 <section class="pane" id="settings" hidden><div class="wrap">
  <h2 class="t">Logs to GitHub</h2>
  <p class="note" style="margin-top:-4px">Each search, what it understood or missed, the best pick, and listings you open are saved to a private GitHub repo, one file per day. The token stays on this phone only.</p>
@@ -850,7 +853,7 @@ document.getElementById("out").addEventListener("click",e=>{const a=e.target.clo
 flushLogs();
 
 /* ---------- views ---------- */
-const VIEWS=["find","fit","kick","curve","models","ask","settings"];
+const VIEWS=["find","fit","kick","curve","models","ask","pilot","settings"];
 function show(v){view=v;VIEWS.forEach(id=>document.getElementById(id).hidden=id!==v);document.querySelectorAll(".mlist button").forEach(b=>{if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});closeMenu();if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);scrollTo(0,0)}
 const menu=document.getElementById("menu"),menub=document.getElementById("menub");
 function closeMenu(){menu.hidden=true;menub.setAttribute("aria-expanded","false")}

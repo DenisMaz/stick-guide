@@ -271,6 +271,7 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
 .lrow{background:#fff;border:1px solid var(--line);padding:12px;margin-top:10px}.lhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.lhd b{font-size:17px}.lx{background:none;border:0;min-height:44px;padding:0 4px;color:var(--red);font-weight:700;font-size:14px}
 .l3,.l5,.l2{display:grid;gap:6px;margin-top:6px}.l3{grid-template-columns:repeat(3,minmax(0,1fr))}.l5{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0}.l2{grid-template-columns:1fr 1fr}.l5 .fld{padding:0 4px;text-align:center}.lk{align-self:center;font-size:14px;color:var(--mut)}.lplan{margin:8px 0;padding-left:20px;font-size:15px}.lst{margin:8px 0 0}
 .fopts.f4{grid-template-columns:1fr 1fr 1.5fr 1fr;gap:6px;margin-top:0}.fopts.f4 .fopt{text-align:center;padding:8px 2px;font-size:13px;min-height:46px}
+.fopts.f2{grid-template-columns:1fr 1fr;margin-top:0}.l3 .flab{margin-top:0}
 .frank{display:grid;grid-template-columns:30px minmax(0,1fr)}.fno{font:800 26px/1 "Barlow Condensed",sans-serif;padding-top:14px}
 .fbrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fwhy{padding-left:18px;margin:6px 0 0;font-size:15px}.fwhy li{margin-bottom:6px}
@@ -285,6 +286,7 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
  <button type="button" data-v="curve"><b>Curves</b><small>Convert a curve to every brand</small></button>
  <button type="button" data-v="models"><b>All sticks</b><small>Browse and search every model</small></button>
  <button type="button" data-v="ask"><b>Guide</b><small>Questions to ask, talking points</small></button>
+ <button type="button" data-v="pilot"><b>Pilot results</b><small>Staff only. Follow-ups and numbers</small></button>
  <button type="button" data-v="settings"><b>Logs</b><small>Send searches to your GitHub</small></button>
 </nav></div></div></header>
 
@@ -342,6 +344,7 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
  <table class="stack" id="ktab"><thead><tr><th>Brand</th><th>Family</th><th>Kick</th><th>Notes</th><th>Suits</th></tr></thead><tbody></tbody></table>
 </div></section>
 
+<section class="pane" id="pilot" hidden><div class="wrap" id="pilotw"></div></section>
 <section class="pane" id="settings" hidden><div class="wrap">
  <h2 class="t">Logs to GitHub</h2>
  <p class="note" style="margin-top:-4px">Each search, what it understood or missed, the best pick, and listings you open are saved to a private GitHub repo, one file per day. The token stays on this phone only.</p>
@@ -850,7 +853,7 @@ document.getElementById("out").addEventListener("click",e=>{const a=e.target.clo
 flushLogs();
 
 /* ---------- views ---------- */
-const VIEWS=["find","fit","kick","curve","models","ask","settings"];
+const VIEWS=["find","fit","kick","curve","models","ask","pilot","settings"];
 function show(v){view=v;VIEWS.forEach(id=>document.getElementById(id).hidden=id!==v);document.querySelectorAll(".mlist button").forEach(b=>{if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});closeMenu();if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);scrollTo(0,0)}
 const menu=document.getElementById("menu"),menub=document.getElementById("menub");
 function closeMenu(){menu.hidden=true;menub.setAttribute("aria-expanded","false")}
@@ -870,11 +873,14 @@ const FITQ=[
  {k:"shot",q:"Which shot do they use the most?",o:[["snap","Quick wristers and snapshots"],["wrist","Hard wristers from distance"],["slap","Slapshots and one-timers"],["mix","A bit of everything"]]},
  {k:"hands",q:"When they shoot, how far apart are their hands?",o:[["close","Close together, bottom hand high"],["mid","Medium"],["wide","Wide apart, bottom hand low"]]},
  {k:"bend",q:"On a hard wrister, does their stick bend?",o:[["lot","Yes, a lot. It feels whippy"],["some","A bit, it feels right"],["none","Barely. It feels like a board"],["dk","Not sure"]]},
- {k:"style",q:"What are they known for?",o:[["dangle","Dangles and toe drags"],["pass","Passing and setting up plays"],["shoot","Shooting and scoring"],["def","Defending and clearing the puck"]]},
+ /* play style: the choices follow the position picked on the first screen */
+ {k:"style",q:"How do they play?",o:[["play","Playmaker: sets up teammates"],["score","Shooter: shoots and scores"],["net","Net front: tips, rebounds, battles"],["carry","Puck carrier: dangles and rushes"],["home","Stay home: defends first"],["two","Two-way: a bit of everything"]],
+  od:[["mover","Puck mover: first pass and rushes"],["pshot","Point shooter: shoots from the blue line"],["home","Stay home: defends, blocks and clears"],["two","Two-way: a bit of everything"]]},
  {k:"stance",q:"How do they skate with the puck?",o:[["low","Low, knees deeply bent"],["mid","Normal"],["up","Fairly upright"]]},
  {k:"contact",q:"With the puck in their stance, which part of the blade touches the ice?",o:[["heel","The heel (toe is up)"],["flat","The whole blade, flat"],["toe","The toe (heel is up)"],["dk","Not sure"]]},
  {k:"reach",q:"In skates, where does their current stick reach?",o:[["below","Below the chin"],["chin","The chin"],["nose","The nose"],["above","Above the nose"],["dk","Not sure"]]},
- {k:"lift",q:"What do they want from the blade?",o:[["lift","Lift the puck easily (more open)"],["control","Control and backhands (more closed)"],["dk","Not sure, the most common one"]]},
+ /* golf fitters start from the clubs the player knows, then ask what the new ones should do that those don't */
+ {k:"want",now:1,q:"What do they use now, and what are they after?",o:[["same","Same feel, new stick"],["up","Sizing up"],["quick","Quicker release"],["hard","Harder shot"],["lift","More lift"],["new","Try something new"]]},
  {k:"grip",q:"Grip or smooth shaft?",o:[["grip","Grip (tacky)"],["clear","Smooth (no grip)"],["dk","No preference"]]},
  {k:"prio",q:"What matters most in the next stick?",o:[["light","Lightest and quickest feel"],["dur","Lasts longer"],["value","Best value for the money"],["bal","A good balance"]]},
  {k:"dislike",q:"What bugged them about their last stick?",o:[["stiff","Too stiff"],["whippy","Too whippy"],["long","Too long or short"],["broke","Broke too fast"],["none","Nothing really"]]},
@@ -883,43 +889,64 @@ const FITQ=[
 const FKN=k=>KN[k]||k, FCAT=c=>CATN[c]||c;
 const fHtIn=s=>{const m=String(s||"").match(/(\d)'\s*(\d{1,2})/);return m?(+m[1])*12+(+m[2]):null};
 const fSize=wt=>{const w=+wt;if(!(w>20&&w<400))return null;const b=w/2;return {cat:b<=32?"Y":b<=52?"J":b<=66?"I":"S"}};
-function fitCompute(c,a){const wt=+c.wt||0,pos=c.pos||"",kid=c.age==="kid";const r={why:[]};
- /* player style */
- r.style=a.style==="def"?(a.zone==="point"||a.shot==="slap"?"Stay-at-home D":"Two-way D"):pos==="D"&&(a.zone==="point"||a.shot==="slap")?"Offensive D":a.style==="dangle"?"Dangler":a.style==="pass"?"Playmaker":(a.shot==="slap"||a.zone==="point")?"Power shooter":a.zone==="tight"||a.shot==="snap"?"Sniper":"Two-way player";
- /* kick */
- let k=a.shot==="slap"||a.zone==="point"?"mid":a.shot==="snap"||a.zone==="tight"?"low":"hybrid";
- if(a.hands==="close"&&k==="mid")k="lowmid";if(a.hands==="wide"&&k==="low")k="lowmid";
- if(a.shot==="snap"&&a.zone==="tight"&&a.hands!=="wide")k=kid?"low":"ultra";
- if((kid||wt&&wt<100)&&k==="mid")k="lowmid";
- r.kick=k;r.why.push(`${FKN(k)} kick: ${(KC.find(x=>x[0]===k)||[,,,""])[3]}`);
+const STY={play:"Playmaker",score:"Shooter",net:"Net-front player",carry:"Puck carrier",home:"Stay-at-home player",two:"Two-way player",mover:"Puck-moving D",pshot:"Point shooter"};
+const fqo=q=>q.od&&FT.c.pos==="D"?q.od:q.o;
+/* Kick: each answer pulls towards a point on a line from ultra-low (0) to mid (3). [target, weight] */
+const KX={ultra:0,low:.5,duo:1,lowmid:1.5,hybrid:2,adaptive:2,mid:3};
+const KV={shot:{snap:[.25,3],wrist:[2,2],slap:[3,3],mix:[2,2]},zone:{tight:[0,2],slot:[1,1],point:[3,2],all:[2,1]},hands:{close:[.5,2],wide:[3,2]},
+ style:{play:[1.5,1],score:[1,1],net:[0,1],carry:[.5,1],two:[2,1],home:[3,1],mover:[1.5,1],pshot:[3,2]},want:{quick:[.5,2],hard:[3,2]}};
+function kickScores(a,noMid,noUltra){const v=Object.entries(KV).map(([q,t])=>t[a[q]]).filter(Boolean);const lk=M.find(m=>m.id===a.liked);
+ if(lk&&KX[lk.k]!=null&&a.want!=="new")v.push([KX[lk.k],a.want==="same"||!a.want?8:3]);if(!v.length)v.push([2,1]);
+ const o={};for(const [k,x] of Object.entries(KX)){if(k==="mid"&&noMid||k==="ultra"&&noUltra)continue;o[k]=v.reduce((t,[c,w])=>t+w*Math.max(0,1-Math.abs(x-c)/2),0)}
+ const mx=Math.max(...Object.values(o))||1;for(const k in o)o[k]/=mx;return o}
+const RNG={Y:[20,35],J:[30,50],I:[45,65],S:[65,105]};
+function fitCompute(c,a){const wt=+c.wt||0,pos=c.pos||"",kid=c.age==="kid",r={why:[]},hi=fHtIn(c.ht),notes=[];
+ r.style=STY[a.style]||(a.shot==="slap"||a.zone==="point"?"Power shooter":a.zone==="tight"?"Net-front player":"All-round player");
+ const small=kid||wt&&wt<100;r.ks=kickScores(a,small,kid);
+ r.kick=["low","hybrid","lowmid","mid","ultra","duo","adaptive"].reduce((b,k)=>(r.ks[k]||0)>(r.ks[b]||0)+1e-6?k:b,"low");
+ const lk=M.find(m=>m.id===a.liked);
+ r.why.push(`${FKN(r.kick)} kick: ${lk&&lk.k===r.kick&&a.want!=="new"?`same as the ${lk.b} ${lk.m} they like`:(KC.find(x=>x[0]===r.kick)||[,,,""])[3]}`);
  /* length */
- const reach=a.style==="dangle"||a.stance==="low"?"chin":a.style==="def"||a.zone==="point"?"nose":"chin";r.reach=reach;
- let cut=0;if(a.reach==="above")cut=reach==="nose"?1:2;else if(a.reach==="nose"&&reach==="chin")cut=1;else if(a.reach==="below"&&reach==="nose")cut=-1;
- r.cut=cut;r.lenTip=cut>0?`about ${cut}" shorter than their current stick`:cut<0?"a bit longer than their current stick (add an extension)":"same length as now";
- /* flex */
- let f=wt?wt/2:null;if(f!=null){if(a.level==="rec"||a.level==="adult")f-=10;else if(a.level==="comp")f-=5;
-  if(a.bend==="none"||a.dislike==="stiff")f-=10;if(a.bend==="lot"||a.dislike==="whippy")f+=10;if(kid)f-=5;
-  f=Math.max(20,Math.min(110,Math.round(f/5)*5))}
- const hi=fHtIn(c.ht),sz=wt?fSize(wt):null;let cat=c.size?c.size:hi?(hi<52?"Y":hi<60?"J":hi<66?"I":"S"):(sz?sz.cat:"");
- const RNG={Y:[20,35],J:[30,50],I:[45,65],S:[65,105]};
- if(f!=null&&cat){const [lo,up]=RNG[cat];if(f<lo){r.note=`${f} flex isn't made in ${FCAT(cat)}; ${lo} is the softest. A ${FCAT(cat==="S"?"I":cat==="I"?"J":"Y")} stick with an extension is the other option.`;f=lo}else if(f>up){if(cat!=="S")r.note=`${FCAT(cat)} sticks stop at about ${up} flex. Their answers point to ${f}, so this will feel softer.`;f=up}}
- r.flex=f;r.cat=cat;
- if(f!=null)r.why.push(`${f} flex: ${a.bend==="none"||a.dislike==="stiff"?"softer than their weight suggests, because their stick barely bends":a.bend==="lot"||a.dislike==="whippy"?"a bit stiffer, because their stick feels whippy":"about half their weight, then a little softer"}`);
+ const reach=a.style==="carry"||a.stance==="low"?"chin":["home","pshot"].includes(a.style)||a.zone==="point"?"nose":"chin";r.reach=reach;
+ let cut=0;if(a.reach==="above")cut=reach==="nose"?1:2;else if(a.reach==="nose"&&reach==="chin")cut=1;else if(a.reach==="below"||a.reach==="chin"&&reach==="nose")cut=-1;
+ r.cut=cut;r.lenTip=cut>0?`about ${cut}" shorter than their current stick`:cut<0?"a bit longer than their current stick":a.reach&&a.reach!=="dk"?"same length as now":"measure it before cutting";
+ /* flex: half their weight, then softer or stiffer by level, age, shot. A flex they know and like comes first. */
+ const quick=a.shot==="snap"||["net","carry"].includes(a.style),heavy=a.shot==="slap"||["home","pshot"].includes(a.style);
+ const soft=a.bend==="none"||a.dislike==="stiff",stiff=a.bend==="lot"||a.dislike==="whippy";
+ const byW=wt?wt/2*(a.level==="high"?1:a.level==="comp"?.93:a.level?.87:.93)*(kid?.93:1)*(heavy&&!quick?1.05:quick&&!heavy?.94:1):null;
+ const adj=soft&&!stiff?.87:stiff&&!soft?1.13:1,cur=+a.curflex||null;let f=null,fw="";
+ if(cur&&a.want==="up"){f=Math.max(cur+5,byW?Math.min(byW,cur+15):0);fw=`sizing up from their ${cur}`}
+ else if(cur&&a.want==="same"){f=cur*adj;fw=adj===1?`the ${cur} they already like`:`a bit ${adj<1?"softer":"stiffer"} than their ${cur}`}
+ else if(cur){f=adj!==1||a.bend==="some"||!byW?cur*adj:(cur+byW)/2;fw=adj!==1?`${adj<1?"softer":"stiffer"} than their ${cur}, because it feels ${adj<1?"too stiff":"too whippy"}`:a.bend==="some"||!byW?`their ${cur} bends right`:`between their ${cur} and the usual flex for their weight`;
+  if(a.want==="quick"&&adj===1){f-=5;fw+=", a little softer for a quicker release"}}
+ else if(byW){f=byW*adj;fw=`from their weight, level and shot${adj!==1?`, then ${adj<1?"softer, because their stick barely bends":"stiffer, because their stick feels whippy"}`:""}`}
+ if(f!=null)f=Math.max(20,Math.min(110,Math.round(f/5)*5));
+ /* size: kids by height. Grown players by flex, because under 65 is only made in Intermediate. */
+ const grown=!kid&&(hi?hi>=64:c.age==="adult"||wt>=125),sz=wt?fSize(wt):null;
+ r.sug=grown?(f==null?"S":f<65?"I":"S"):hi?(hi<52?"Y":hi<60?"J":hi<66?"I":"S"):sz?sz.cat:"";
+ const cat=r.cat=c.size||r.sug;
+ if(f!=null&&cat){const [lo,up]=RNG[cat],want=f;f=Math.max(lo,Math.min(up,f));
+  if(want<f&&cat!=="Y")notes.push(`${FCAT(cat)} sticks start at about ${lo} flex. Their answers point to ${want}, so look at ${FCAT(cat==="S"?"I":cat==="I"?"J":"Y")} too.`);
+  if(want>f&&cat!=="S")notes.push(`${FCAT(cat)} sticks stop at about ${up} flex. Their answers point to ${want}, so this will feel softer.`)}
+ if(grown&&cat==="I")notes.push("Intermediate sticks are shorter and thinner than Senior. Check the length on skates and how it feels in their hands.");
+ r.flex=f;if(f!=null)r.why.push(`${f} flex: ${fw}.${cut>0?" Cutting makes it stiffer, so check the flex at the cut line.":""}`);
  /* blade on the ice: lie numbers are rarely printed on sticks now, so no lie number, only a lane check */
  const lo=a.stance==="low"||a.contact==="heel",up=a.stance==="up"||a.contact==="toe";r.blade=lo&&!up?"heel":up&&!lo?"toe":"flat";
- r.why.push(r.blade==="heel"?"Blade: they skate low, so the toe may lift. In the lane, check the blade sits flat in their stance; if only the heel touches, compare the same curve in another brand, or a slightly shorter cut.":r.blade==="toe"?"Blade: they stand tall, so the heel may lift. In the lane, check the blade sits flat in their stance; if only the toe touches, compare the same curve in another brand, or leave it a bit longer.":"Blade: in the lane, check the blade sits flat in their stance with a puck.");
- /* curve: only the families stores actually stock (P28 and P92 are most of the wall; P90TM is third) */
- const cv=a.lift==="lift"||a.style==="dangle"?"P28":"P92";r.cv=cv;
- r.why.push(cv==="P28"?"P28 curve family (CCM P28, Warrior W28, Sherwood PP28, TRUE T28): open toe curve for quick lifts and toe drags. The most stocked curve.":"P92 curve family (CCM P29, Warrior W03, Sherwood PP92, TRUE T92): the all-round mid curve, easy backhands and control. Also worth a try: P90TM.");
- r.grip=a.grip==="clear"?"Smooth":a.grip==="grip"?"Grip":"Either";
- r.bud=a.bud==="any"?"":a.bud||"";r.lvl=a.level==="high"?"elite":a.level==="comp"?"comp":"rec";r.prio=a.prio;return r}
+ r.why.push(r.blade==="heel"?"Blade: the toe may lift. In the lane, check the blade sits flat in their stance; if only the heel touches, compare the same curve in another brand, or a slightly shorter cut.":r.blade==="toe"?"Blade: the heel may lift. In the lane, check the blade sits flat in their stance; if only the toe touches, compare the same curve in another brand, or leave it a bit longer.":"Blade: in the lane, check the blade sits flat in their stance with a puck.");
+ /* curve: start from the one they use; only the families stores actually stock */
+ const base=["net","carry"].includes(a.style)||a.style==="score"&&a.shot!=="slap"||a.zone==="tight"?"P28":"P92",own=["P28","P92","P90TM"].includes(a.curcv)?a.curcv:null;
+ const cv=a.want==="lift"?"P28":a.want==="new"&&own?(own==="P28"?"P92":"P28"):own||base;r.cv=cv;
+ const cw=a.want==="lift"?"more open toe, so the puck lifts more easily":a.want==="new"&&own?`a real change from their ${own}`:own?"the curve they already use":cv==="P28"?"open toe for quick lifts and toe drags":"all-round mid curve for passing, backhands and control";
+ r.why.push(`${cv} curve: ${cw}. ${{P28:"Same as W28, PP28 and T28.",P92:"Same as P29, W03, PP92 and T92.",P90TM:"Same as W9T and T90T."}[cv]}`);
+ r.grip=a.grip==="clear"?"Smooth":a.grip==="grip"?"Grip":"Either";r.note=notes.join(" ");
+ r.bud=a.bud==="any"?"":a.bud||"";r.any=!r.bud;r.lvl=a.level==="high"||a.level==="comp"&&a.ice==="4"?"elite":a.level==="comp"||a.ice==="4"?"comp":"rec";r.prio=a.prio;r.liked=a.want==="new"?"":a.liked||"";return r}
 function fitToB(c,r){const o=blank();o.strict=false;if(r.cat)o.cat=r.cat;if(r.flex)o.flex=`${r.flex-5}-${r.flex+5}`;o.kick=r.kick;
  if(r.cv){const p=parse(r.cv);if(p.cc!=null&&p.cc!==""){o.cc=p.cc;o.cn=p.cn;o.cb=p.cb}}
- if(r.bud)o.bud=r.bud;o.lvl=r.lvl;if(c.pos==="F"||c.pos==="D")o.pos=c.pos;return o}
+ if(r.bud){o.bud=r.bud;o.lvl=r.lvl}if(c.pos==="F"||c.pos==="D")o.pos=c.pos;return o}
 
 /* ---------- screens ---------- */
-let FT={step:-1,c:{wt:"",ht:"",pos:"",age:"",size:""},a:{},r:null};
-try{const s=JSON.parse(localStorage.getItem("sfg3fit")||"null");if(s&&s.c)FT=Object.assign(FT,s)}catch(e){}
+let FT={step:-1,c:{wt:"",ht:"",pos:"",age:""},a:{},r:null};
+try{const s=JSON.parse(localStorage.getItem("sfg3fit")||"null");if(s&&s.c){delete s.c.size;if(s.r&&!s.r.ks){s.r=null;s.step=-1;s.laneOpen=false}FT=Object.assign(FT,s)}}catch(e){}
 const fitSave=()=>{try{localStorage.setItem("sfg3fit",JSON.stringify(FT))}catch(e){}};
 const fitEl=document.getElementById("fitw");
 const fOpt=(name,v,l,on)=>`<button type="button" class="fopt" data-fk="${name}" data-fv="${esc(v)}" aria-pressed="${on}">${esc(l)}</button>`;
@@ -931,25 +958,48 @@ function fitBasics(){const c=FT.c;const sel=(id,arr,val,unit,ph)=>`<select class
  <label class="flab" for="fht">Height</label>${sel("fht",HTS,c.ht,"","Pick a height (optional)")}
  <div class="flab">Position</div><div class="fopts frow">${[["F","Forward"],["D","Defence"],["","Not sure"]].map(([v,l])=>fOpt("pos",v,l,c.pos===v)).join("")}</div>
  <div class="flab">Age</div><div class="fopts frow">${[["kid","Under 13"],["teen","13 to 17"],["adult","Adult"]].map(([v,l])=>fOpt("age",v,l,c.age===v)).join("")}</div>
- <label class="flab" for="fsz">Stick size</label><select class="fld" id="fsz"><option value="">Suggest from height and weight</option>${["Y","J","I","S"].map(k=>`<option value="${k}"${c.size===k?" selected":""}>${FCAT(k)}</option>`).join("")}</select>
  <div class="acts" style="margin-top:18px"><button class="btn red" type="button" id="fstart">Start the questions</button></div>
- ${FT.r?`<div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="flast">See the last Fit card</button></div>`:""}${fitLogHtml()}`}
+ ${FT.r?`<div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="flast">See the last Fit card</button></div>`:""}`}
+/* question 11: what they use now (from memory, all optional), then what they are after */
+const NOWCV=[["P28","P28 (W28, PP28, T28)"],["P92","P92 (P29, W03, PP92, T92)"],["P90TM","P90TM (W9T, T90T)"],["P88","P88 (W88, PP88, T88)"]];
+function nowHtml(){const a=FT.a,sl=(k,l,ph,o)=>`<div><label class="flab" for="fn-${k}">${l}</label><select class="fld" id="fn-${k}" data-now="${k}"><option value="">${ph}</option>${o.map(([v,t])=>`<option value="${esc(v)}"${String(a[k]||"")===String(v)?" selected":""}>${esc(t)}</option>`).join("")}</select></div>`;
+ return `<div class="fbrow">${sl("curflex","Flex now","Not sure",[20,30,35,40,45,50,55,60,65,70,75,77,80,85,87,90,95,100,105].map(x=>[x,x]))}${sl("curcv","Curve now","Not sure",NOWCV)}</div>${sl("liked","A stick they really liked","None, or not listed",M.slice().sort((x,y)=>mName(x).localeCompare(mName(y))).map(m=>[m.id,mName(m)]))}<div class="flab">What are they after?</div>`}
 function fitQuestion(){const q=FITQ[FT.step],n=FT.step+1;
  return `<div class="fdots" style="grid-template-columns:repeat(${FITQ.length},1fr)" aria-label="Question ${n} of ${FITQ.length}">${FITQ.map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>
  <p class="note" style="margin:8px 0 0">Fit test · ${n}/${FITQ.length}</p><h2 class="t" style="margin-top:4px">${esc(q.q)}</h2>
- <div class="fopts">${q.o.map(([v,l])=>fOpt("q",v,l,FT.a[q.k]===v)).join("")}</div>
+ ${q.now?nowHtml():""}<div class="fopts${q.now?" f2":""}">${fqo(q).map(([v,l])=>fOpt("q",v,l,FT.a[q.k]===v)).join("")}</div>
  <div class="acts" style="margin-top:14px"><button class="btn ghost" type="button" id="fback">Back</button><button class="btn ghost" type="button" id="fskip">Skip</button></div>`}
-function fitRaw(){const keep=[B,live,P];B=fitToB(FT.c,fitFinal());live={};P=B;let res;try{res=results()}finally{[B,live,P]=keep}return [...res.exact,...res.all.filter(x=>!res.exact.some(y=>y.m===x.m))]}
-/* ranked best first; only sticks sold in the chosen size */
-function fitMatches(){const cat=FT.r.cat,all=fitRaw(),ok=cat?all.filter(x=>x.m.cats.includes(cat)):all;return ok.slice(0,5)}
+/* Fit ranking: size is a must, then flex, curve, kick, budget, and what matters most to them */
+const cvGrp=c=>{const i=CEQ.findIndex(q=>q.includes(c));return i<0?c:i};
+function fitPts(m,r){const fx=(m.fx&&m.fx[r.cat])||[],gap=r.flex&&fx.length?Math.min(...fx.map(f=>Math.abs(f-r.flex))):null;let t=0;
+ t+=3*(gap==null?.3:gap<=5?1-gap*.02:Math.max(0,.9-(gap-5)*.12));
+ t+=3*(!m.cv||!m.cv.length?.3:m.cv.some(c=>cvGrp(c)===cvGrp(r.cv))?1:0);
+ t+=3*(m.k==="unknown"?.2:r.ks[m.k]||0);
+ if(r.bud){const [lo,hi]=r.bud.split("-").map(Number),p=m.pn;t+=4*(p==null?.4:p>hi?Math.max(0,.6-(p-hi)/150):p<lo?Math.max(.3,.8-(lo-p)/200):1)}
+ const tr=tierRank(m.tier);if(r.bud)t+=Math.max(0,1-Math.abs(tr-LVL[r.lvl])/1.75);
+ if(r.prio==="light")t+=.5*(tr-1)/2;if(r.prio==="value")t+=m.sc==="clear"?.5:0;if(r.prio==="dur")t+=tr>=1.5&&tr<=2.5?.5:0;
+ if(r.liked&&m.id===r.liked)t+=2;return t}
+const BANDS=[[350,1e5],[250,350],[150,250],[0,150]];
+function fitMatches(){const r=fitFinal();const keep=[B,live,P];B=fitToB(FT.c,r);live={};P=B;let L;
+ try{L=M.filter(m=>!r.cat||m.cats.includes(r.cat)).map(m=>({m,s:score(m),f:fitPts(m,r)})).sort((a,b)=>b.f-a.f||rank(a.m)-rank(b.m)||(b.m.pn||0)-(a.m.pn||0))}finally{[B,live,P]=keep}
+ if(!r.any)return L.slice(0,5);
+ /* any budget: the best fit in each price range, then the best of the rest from a brand not shown yet */
+ const pick=[];BANDS.forEach(([lo,hi])=>{const x=L.find(q=>!pick.includes(q)&&q.m.pn>=lo&&q.m.pn<hi);if(x&&x.f>=L[0].f-3)pick.push(x)});
+ const rest=L.filter(x=>!pick.includes(x));while(pick.length<5&&rest.length){const top=rest[0].f;let i=rest.findIndex(x=>x.f>=top-.5&&!pick.some(p=>p.m.b===x.m.b));pick.push(rest.splice(Math.max(0,i),1)[0])}
+ return pick.sort((a,b)=>b.f-a.f)}
 const rankCard=(x,i)=>`<div class="frank"><span class="fno" aria-label="Rank ${i+1}">${i+1}</span>${rowCard(x,true)}</div>`;
-function fitResult(){const r=FT.r;const L=fitMatches();const kc=KCOL[r.kick]||"#000";
+/* staff can change size, flex and curve; the suggestion is kept and logged next to the change */
+const edSel=(k,l,o,v,sug)=>`<div><label class="flab" for="fe-${k}">${l}</label><select class="fld" id="fe-${k}" data-ed="${k}">${o.map(([x,t])=>`<option value="${esc(x)}"${String(x)===String(v)?" selected":""}>${esc(t)}${String(x)===String(sug)?" ✓":""}</option>`).join("")}</select></div>`;
+function editHtml(r){const fx=[...new Set(M.flatMap(m=>(m.fx&&m.fx[r.cat])||[]).concat(r.flex||[]))].sort((a,b)=>a-b),e=FT.ed||{};
+ return `<h3 class="t" style="margin-top:16px">Adjust</h3><div class="l3">${edSel("size","Size",["Y","J","I","S"].map(k=>[k,FCAT(k)]),r.cat,FT.r.cat)}${edSel("flex","Flex",fx.map(f=>[f,f]),r.flex,r.sflex)}${edSel("cv","Curve",["P28","P92","P90TM","P88"].map(c=>[c,c]),r.cv,FT.r.cv)}</div>
+ <p class="note" style="margin:6px 0 0">✓ is the suggestion. The sticks below follow your changes.${Object.values(e).some(Boolean)?' <button type="button" class="lx" id="fereset">Back to the suggestion</button>':""}</p>`}
+function fitResult(){const r=fitFinal();const L=fitMatches();const kc=KCOL[r.kick]||"#000";
  return `<h2 class="t">Fit card</h2><p class="note" style="margin-top:-4px">Plays like a</p><div class="fstyle">${esc(r.style)}</div>
  <div class="fgrid"><div><b>${r.flex||"–"}</b><span>Flex</span></div><div><b style="color:${kc}">${esc(FKN(r.kick))}</b><span>Kick</span></div><div><b>${esc(r.cv)}</b><span>Curve</span></div><div><b>${r.blade==="flat"?"Flat":r.blade==="heel"?"Toe up?":"Heel up?"}</b><span>Blade check</span></div><div><b>${r.reach==="nose"?"Nose":"Chin"}</b><span>Length in skates</span></div><div><b>${r.cat?CATS[r.cat]:"–"}</b><span>Size</span></div></div>
+ ${FT.buy&&!FT.buyEdit?"":editHtml(r)}
  <h3 class="t" style="margin-top:16px">Why</h3><ul class="fwhy">${r.why.map(x=>`<li>${esc(x)}</li>`).join("")}${r.note?`<li>${esc(r.note)}</li>`:""}<li>Length: top of the stick at the ${r.reach==="nose"?"nose":"chin"} in skates, ${esc(r.lenTip)}.</li>${r.grip!=="Either"?`<li>Shaft: ${r.grip==="Grip"?"grip":"smooth (no grip)"}.</li>`:""}</ul>
  ${laneCard()}
- ${FT.buy&&!FT.buyEdit?"":`<div class="flab">Stick size</div><div class="fopts f4">${["Y","J","I","S"].map(k=>fOpt("size",k,FCAT(k),r.cat===k)).join("")}</div>`}
- <h3 class="t" style="margin-top:20px">Top 5 Trio sticks</h3><div id="fitlist">${L.length?L.map(rankCard).join(""):`<p class="note">No stick matches all of it. Open it in Find to loosen the filters.</p>`}</div>
+ <h3 class="t" style="margin-top:20px">Top 5 Trio sticks</h3>${r.any?`<p class="note" style="margin-top:-4px">Any budget: a mix of price ranges, best fit first.</p>`:""}<div id="fitlist">${L.length?L.map(rankCard).join(""):`<p class="note">No stick matches all of it. Open it in Find to loosen the filters.</p>`}</div>
  <div class="acts" style="margin-top:14px"><button class="btn red" type="button" id="ffind">Open in Find</button></div>
  ${fitBuyHtml(L)}
  <div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="fredo">Redo the questions</button><button class="btn ghost" type="button" id="fnew">New customer</button></div>
@@ -968,7 +1018,7 @@ function fitBuyHtml(L){const bu=FT.buy;
  <div id="fbx">${fitBuyExtra(bu&&bu.id)}</div>
  <label class="flab" for="fbr">Reference for the 30-day follow-up</label><input class="fld" id="fbr" type="text" maxlength="40" autocomplete="off" placeholder="Receipt number or initials" value="${esc((fRec()||{}).ref||"")}"><p class="note" style="margin:4px 0 0">Stays on this phone. It isn't sent with the logs.</p>
  <div class="acts" style="margin-top:12px"><button class="btn" type="button" id="fbsave">Save what they bought</button></div>`}
-function fitBuyExtra(id){if(!id||id==="none")return "";const m=M.find(x=>x.id===id);const cat=FT.r&&FT.r.cat;
+function fitBuyExtra(id){if(!id||id==="none")return "";const m=M.find(x=>x.id===id);const cat=FT.r&&fitFinal().cat;
  const fx=m?[...new Set((cat&&m.fx&&m.fx[cat])||Object.values(m.fx||{}).flat())].sort((a,b)=>a-b):[];const fxs=fx.length?fx:[20,25,30,35,40,45,50,55,60,65,70,75,77,80,85,87,90,95,100,102,110];
  const cvs=m&&m.cv&&m.cv.length?m.cv:["P28","P92","P29","P90TM","P88","W28","W03","PP28","PP92","T28","T92"];const bu=FT.buy||{};
  return `${id==="other"?`<label class="flab" for="fbo">Which stick</label><input class="fld" id="fbo" type="text" placeholder="Brand and model" value="${esc(bu.other||"")}">`:""}
@@ -1003,7 +1053,7 @@ function laneVerdict(rows){const l=laneLead(rows);if(!l)return "Enter at least 3
 const laneStatTxt=(x,rows)=>{const s=lStat(x),o=rows[0],b=o&&x!==o?lStat(o):null;if(!s.n)return "No shots yet";
  return `Average ${s.avg.toFixed(1)} km/h (${s.n} shot${s.n>1?"s":""})${b&&b.n>=3&&s.n>=3?` · ${s.avg-b.avg>=0?"+":""}${(s.avg-b.avg).toFixed(1)} vs stick 1`:""}`};
 function laneRowHtml(x,i,rows){const m=M.find(q=>q.id===x.id),sel=(f,v,opts,ph)=>`<select class="fld" data-lr="${i}" data-lf="${f}" aria-label="${ph}, ${esc(lName(x,i))}"><option value="">${ph}</option>${opts.map(o=>{const [a,b]=Array.isArray(o)?o:[o,o];return `<option value="${esc(a)}"${String(a)===String(v)?" selected":""}>${esc(b)}</option>`}).join("")}</select>`;
- const cat=FT.r&&FT.r.cat,fx=m?[...new Set((cat&&m.fx&&m.fx[cat])||Object.values(m.fx||{}).flat())].sort((a,b)=>a-b):[];const fxs=fx.length?fx:[20,25,30,35,40,45,50,55,60,65,70,75,77,80,85,87,90,95,100,102,110];
+ const cat=FT.r&&fitFinal().cat,fx=m?[...new Set((cat&&m.fx&&m.fx[cat])||Object.values(m.fx||{}).flat())].sort((a,b)=>a-b):[];const fxs=fx.length?fx:[20,25,30,35,40,45,50,55,60,65,70,75,77,80,85,87,90,95,100,102,110];
  const cvs=m&&m.cv&&m.cv.length?m.cv:LCV;const top=FT.r?fitMatches().map(q=>q.m):[];const rest=M.filter(q=>!top.includes(q)).sort((a,b)=>mName(a).localeCompare(mName(b)));const op=q=>`<option value="${q.id}"${q.id===x.id?" selected":""}>${esc(mName(q))}</option>`;
  return `<div class="lrow"><div class="lhd"><b>Test stick ${i+1}${i?"":" (reference)"}</b>${rows.length<2?"":`<button type="button" class="lx" data-ldel="${i}">Remove</button>`}</div>
  <select class="fld" data-lr="${i}" data-lf="id" aria-label="Test stick ${i+1} model"><option value="">Pick the demo stick</option><optgroup label="Fit card picks">${top.map(op).join("")}</optgroup><optgroup label="All sticks">${rest.map(op).join("")}</optgroup></select>
@@ -1011,7 +1061,7 @@ function laneRowHtml(x,i,rows){const m=M.find(q=>q.id===x.id),sel=(f,v,opts,ph)=
  <div class="flab">Shot speed (km/h)</div><div class="l5">${x.shots.map((s,j)=>`<input class="fld" type="number" inputmode="decimal" min="1" max="200" data-lr="${i}" data-ls="${j}" value="${esc(s)}" aria-label="${esc(lName(x,i))}, shot ${j+1}">`).join("")}</div>
  <div class="l2"><div><div class="flab">Target hits</div>${sel("hits",x.hits,[0,1,2,3,4,5],"–")}</div><div><div class="flab">Feel</div>${sel("feel",x.feel,[[5,"5 Love it"],[4,"4 Good"],[3,"3 OK"],[2,"2 Not great"],[1,"1 No"]],"–")}</div></div>
  <p class="note lst" id="lst${i}">${laneStatTxt(x,rows)}</p></div>`}
-function laneHtml(){const rows=laneRows(),r=FT.r,w=FT.lane.win;
+function laneHtml(){const rows=laneRows(),r=fitFinal(),w=FT.lane.win;
  return `<h2 class="t">Lane test</h2><p class="note" style="margin-top:-4px">5 shots per stick. Ask how it feels before you tell them the speed.</p>
  <ol class="lplan"><li>Start with the demo stick closest to the Fit card (${r.flex||"?"} flex, ${esc(FKN(r.kick).toLowerCase())} kick, ${esc(r.cv)}).</li><li>Try one flex softer or stiffer, with the same kick and curve.</li><li>Try another kick at the better flex.</li><li>Shoot the winner and stick 1 once more.</li></ol>
  <p class="note">Change one thing at a time. Test at the length they'll play, because cutting makes a stick stiffer.</p>
@@ -1024,7 +1074,12 @@ function laneHtml(){const rows=laneRows(),r=FT.r,w=FT.lane.win;
 /* The winner's specs replace the questionnaire's for the stick matches; the questionnaire result is kept for comparison. */
 function laneSpecs(){const l=FT.lane;if(!l||l.win==null||l.win==="")return null;const x=l.rows[l.win];if(!x)return null;const m=M.find(q=>q.id===x.id);const k=m&&m.k!=="unknown"?m.k:x.kick;
  return {name:lName(x,+l.win),flex:+x.flex||null,kick:k||null,cv:x.cv||null}}
-const fitFinal=()=>{const s=laneSpecs(),r=FT.r;return s?Object.assign({},r,{flex:s.flex||r.flex,kick:s.kick||r.kick,cv:s.cv||r.cv}):r};
+const fitFinal=()=>{const s=laneSpecs(),e=FT.ed||{};const r=e.size&&e.size!==FT.r.cat?fitCompute(Object.assign({},FT.c,{size:e.size}),FT.a):Object.assign({},FT.r);r.sflex=r.flex;
+ if(e.flex)r.flex=+e.flex;if(e.cv)r.cv=e.cv;
+ if(s&&s.kick){r.kick=s.kick;r.ks=Object.fromEntries(Object.entries(KX).map(([k,x])=>[k,k===s.kick?1:Math.max(0,.9-Math.abs(x-KX[s.kick])/2)]))}
+ if(r.flex!==r.sflex||r.cv!==FT.r.cv||s)r.why=r.why.map(w=>/^\d+ flex:/.test(w)&&r.flex!==r.sflex?`${r.flex} flex: ${s&&s.flex===r.flex?"from the lane test":"changed by you"} (suggested ${r.sflex}).`:/ curve:/.test(w)&&r.cv!==FT.r.cv?`${r.cv} curve: ${s&&s.cv===r.cv?"from the lane test":"changed by you"} (suggested ${FT.r.cv}).`:/ kick:/.test(w)&&s&&s.kick&&s.kick!==FT.r.kick?`${FKN(s.kick)} kick: from the lane test (suggested ${FKN(FT.r.kick).toLowerCase()}).`:w);
+ return r};
+const fitFinalBase=()=>{const e=FT.ed;FT.ed={size:e&&e.size};const r=fitFinal();FT.ed=e;return {flex:r.sflex}};
 function laneCard(){const s=laneSpecs();if(!s)return `<h3 class="t" style="margin-top:20px">Lane test</h3><p class="note" style="margin-top:-4px">Check the Fit card on the lane, using demo sticks.</p><div class="acts"><button class="btn red" type="button" id="lgo">${laneRows().some(x=>lStat(x).n)?"Continue the lane test":"Start the lane test"}</button></div>`;
  return `<h3 class="t" style="margin-top:20px">Lane test winner</h3><div class="fbuy"><b>${esc(s.name)}</b><span>${[s.flex&&s.flex+" flex",s.kick&&FKN(s.kick)+" kick",s.cv].filter(Boolean).map(esc).join(" · ")||"No specs entered"}</span><span>The picks below use these specs.</span></div><div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="lgo">Edit the lane test</button></div>`}
 const laneLog=()=>{const l=FT.lane;if(!l||!l.rows.some(x=>lStat(x).n))return null;const s=laneSpecs();
@@ -1033,7 +1088,7 @@ const laneLog=()=>{const l=FT.lane;if(!l||!l.rows.some(x=>lStat(x).n))return nul
 /* ---------- Session record, 30-day follow-up and pilot numbers ---------- */
 const fRec=()=>FL.find(x=>x.fitId===FT.fitId);
 function fitRecord(extra){let x=fRec();if(!x){x={fitId:FT.fitId};FL.push(x)}const r=FT.r;
- Object.assign(x,{ts:x.ts||new Date().toISOString(),customer:FT.c,answers:FT.a,fit:{style:r.style,flex:r.flex,kick:r.kick,curve:r.cv,size:r.cat,blade:r.blade,length:r.reach},lane:laneLog()},extra||{});flSave();return x}
+ Object.assign(x,{ts:x.ts||new Date().toISOString(),customer:FT.c,answers:FT.a,fit:{style:r.style,flex:r.flex,kick:r.kick,curve:r.cv,size:r.cat,blade:r.blade,length:r.reach},edited:FT.ed&&Object.values(FT.ed).some(Boolean)?FT.ed:null,lane:laneLog()},extra||{});flSave();return x}
 /* the reference stays on this phone: it is never logged or shared */
 const fPublic=x=>{const {ref,...o}=x;return o};
 const fLog=x=>logEvt(Object.assign({type:"fit"},fPublic(x)));
@@ -1046,39 +1101,50 @@ function fitLogHtml(){if(!FL.length)return "";const done=FL.filter(x=>x.bought!=
  const k=b.filter(x=>x.match&&x.match.kick!=null),c=b.filter(x=>x.match&&x.match.curve!=null),cell=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
  return `${followHtml()}<h3 class="t" style="margin-top:22px">Pilot results</h3><div class="fgrid">${cell(`${FL.length}/30`,"Fittings")}${cell(FL.filter(x=>x.lane&&x.lane.winner).length,"Lane tests")}${cell(mins.length?Math.round(mins.reduce((a,q)=>a+q,0)/mins.length)+" min":"–","Avg session")}${cell(pc(done,x=>x.bought),"Bought a stick")}${cell(pc(b,x=>x.bought.pick),"Bought a pick")}${cell(pc(fu,x=>x.follow.answer==="right"),"Happy at 30 days")}${cell(pc(k,x=>x.match.kick),"Same kick as Fit")}${cell(pc(c,x=>x.match.curve),"Same curve as Fit")}${cell(avg==null?"–":(avg>0?"+":"")+avg,"Flex vs Fit")}</div>
  <p class="note">${FL.length-done.length?`${FL.length-done.length} without a purchase answer. `:""}Saved on this phone.</p><div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="flshare">Share results</button></div>`}
-function renderFit(){fitEl.innerHTML=FT.laneOpen&&FT.r&&FT.step>=FITQ.length?laneHtml():FT.step<0?fitBasics():FT.step>=FITQ.length&&FT.r?fitResult():(FT.step=Math.min(FT.step,FITQ.length-1),fitQuestion())}
-function fitNext(){FT.step++;if(FT.step>=FITQ.length){FT.step=FITQ.length;FT.r=fitCompute(FT.c,FT.a);FT.fitId=Date.now();FT.buy=null;FT.buyEdit=false;FT.lane=null;FT.laneOpen=false;fitRecord()}fitSave();renderFit();scrollTo(0,0)}
+const pilotEl=document.getElementById("pilotw");
+function renderPilot(){pilotEl.innerHTML=fitLogHtml()||`<h2 class="t">Pilot results</h2><p class="note">Nothing yet. Finished Fit tests show up here.</p>`}
+function renderFit(){renderPilot();fitEl.innerHTML=FT.laneOpen&&FT.r&&FT.step>=FITQ.length?laneHtml():FT.step<0?fitBasics():FT.step>=FITQ.length&&FT.r?fitResult():(FT.step=Math.min(FT.step,FITQ.length-1),fitQuestion())}
+function fitNext(){FT.step++;if(FT.step>=FITQ.length){FT.step=FITQ.length;FT.r=fitCompute(FT.c,FT.a);FT.fitId=Date.now();FT.buy=null;FT.buyEdit=false;FT.lane=null;FT.ed={};FT.laneOpen=false;fitRecord()}fitSave();renderFit();scrollTo(0,0)}
 const laneIn=e=>{const t=e.target,i=t.dataset.lr;if(i==null)return false;const rows=laneRows(),x=rows[i];if(!x)return true;
  if(t.dataset.ls!=null)x.shots[t.dataset.ls]=t.value;else x[t.dataset.lf]=t.value;
  if(t.dataset.lf==="id"){const m=M.find(q=>q.id===x.id);x.name=m?mName(m):"";x.flex="";x.cv="";x.kick="";fitSave();renderFit();return true}
  rows.forEach((q,j)=>{const el=document.getElementById("lst"+j);if(el)el.textContent=laneStatTxt(q,rows)});const v=document.getElementById("lverd");if(v)v.textContent=laneVerdict(rows);fitSave();return true};
 fitEl.addEventListener("input",laneIn);
 fitEl.addEventListener("change",e=>{if(e.target.dataset.lr!=null){if(e.target.tagName!=="SELECT")laneIn(e);return}
+ if(e.target.dataset.now){FT.a[e.target.dataset.now]=e.target.value;if(e.target.dataset.now==="liked"){const m=M.find(q=>q.id===e.target.value);if(m){const all=[...new Set((m.cv||[]).map(cvGrp))];if(!FT.a.curcv&&all.length===1)FT.a.curcv=["P28","P92","P90TM","P88"].find(c=>cvGrp(c)===all[0])||""}}fitSave();renderFit();return}
+ if(e.target.dataset.ed){const k=e.target.dataset.ed,v=e.target.value;FT.ed=FT.ed||{};if(k==="size"){FT.ed.size=v===FT.r.cat?"":v;FT.ed.flex=""}else FT.ed[k]=String(v)===String(k==="cv"?FT.r.cv:fitFinalBase().flex)?"":v;fitRecord();fitSave();renderFit();return}
  if(e.target.id==="lwin"){FT.lane.win=e.target.value;fitSave();return}
- if(e.target.dataset.fu){const x=FL.find(q=>String(q.fitId)===e.target.dataset.fu);if(x&&e.target.value){x.follow={ts:new Date().toISOString(),answer:e.target.value};flSave();fLog(x);toast("Follow-up saved.");renderFit()}return}
-if(e.target.id==="fbs"){document.getElementById("fbx").innerHTML=fitBuyExtra(e.target.value);return}if(e.target.id==="fwt")FT.c.wt=e.target.value;if(e.target.id==="fsz")FT.c.size=e.target.value;if(e.target.id==="fht")FT.c.ht=e.target.value;fitSave()});
+if(e.target.id==="fbs"){document.getElementById("fbx").innerHTML=fitBuyExtra(e.target.value);return}if(e.target.id==="fwt")FT.c.wt=e.target.value;if(e.target.id==="fht")FT.c.ht=e.target.value;fitSave()});
 fitEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
- if(b.dataset.fk==="size"){FT.c.size=b.dataset.fv;FT.r=fitCompute(FT.c,FT.a);fitRecord();fitSave();renderFit();return}
- if(b.dataset.fk==="pos"||b.dataset.fk==="age"){FT.c[b.dataset.fk]=b.dataset.fv;fitSave();renderFit();return}
+ if(b.id==="fereset"){FT.ed={};fitRecord();fitSave();renderFit();return}
+ if(b.dataset.fk==="pos"||b.dataset.fk==="age"){FT.c[b.dataset.fk]=b.dataset.fv;if(b.dataset.fk==="pos")delete FT.a.style;fitSave();renderFit();return}
  if(b.dataset.fk==="q"){FT.a[FITQ[FT.step].k]=b.dataset.fv;fitEl.querySelectorAll("[data-fk=q]").forEach(x=>x.setAttribute("aria-pressed",x===b));setTimeout(fitNext,120);return}
  if(b.id==="fstart"){if(!FT.c.wt){toast("Pick their weight first.");return}FT.step=0;FT.a={};FT.r=null;FT.t0=Date.now();fitSave();renderFit();scrollTo(0,0);return}
  if(b.id==="lgo"){if(!FT.lane)FT.lane={rows:[lRow(),lRow()],win:""};FT.laneOpen=true;fitSave();renderFit();scrollTo(0,0);return}
  if(b.id==="ladd"){FT.lane.rows.push(lRow());fitSave();renderFit();return}
  if(b.dataset.ldel){const i=+b.dataset.ldel;FT.lane.rows.splice(i,1);FT.lane.win="";fitSave();renderFit();return}
  if(b.id==="lback"){FT.lane.win="";FT.laneOpen=false;fitRecord();fitSave();renderFit();scrollTo(0,0);return}
- if(b.id==="ldone"){const w=FT.lane.win;if(w===""||w==null){toast("Pick the winner first.");return}if(!lStat(FT.lane.rows[w]).n){toast("Enter at least one shot for the winner.");return}FT.laneOpen=false;fitRecord();fitSave();renderFit();scrollTo(0,0);return}
+ if(b.id==="ldone"){const w=FT.lane.win;if(w===""||w==null){toast("Pick the winner first.");return}if(!lStat(FT.lane.rows[w]).n){toast("Enter at least one shot for the winner.");return}const ls=laneSpecs(),lm=M.find(q=>q.id===FT.lane.rows[w].id),cc=fitFinal().cat;FT.ed=Object.assign({},FT.ed);
+  if(ls.flex){FT.ed.flex=ls.flex;if(lm&&lm.fx&&!(lm.fx[cc]||[]).includes(ls.flex)){const z=["S","I","J","Y"].find(k=>(lm.fx[k]||[]).includes(ls.flex));if(z)FT.ed.size=z}}
+  if(ls.cv)FT.ed.cv=["P28","P92","P90TM","P88"].find(c=>cvGrp(c)===cvGrp(ls.cv))||ls.cv;
+  FT.laneOpen=false;fitRecord();fitSave();renderFit();scrollTo(0,0);return}
  if(b.id==="fbsave"){fitBuySave();return}
  if(b.id==="fbedit"){FT.buyEdit=true;renderFit();return}
- if(b.id==="flshare"){const txt=JSON.stringify(FL.map(fPublic),null,1);(navigator.share?navigator.share({title:"Stick Finder fit results",text:txt}):navigator.clipboard.writeText(txt).then(()=>toast("Copied."))).catch(()=>{});return}
  if(b.id==="flast"){FT.step=FITQ.length;FT.laneOpen=false;renderFit();return}
  if(b.id==="fskip"){fitNext();return}
  if(b.id==="fback"){FT.step--;fitSave();renderFit();return}
  if(b.id==="fredo"){FT.step=0;FT.a={};FT.r=null;fitSave();renderFit();scrollTo(0,0);return}
- if(b.id==="fnew"){FT={step:-1,c:{wt:"",ht:"",pos:"",age:"",size:""},a:{},r:null};fitSave();renderFit();scrollTo(0,0);return}
+ if(b.id==="fnew"){FT={step:-1,c:{wt:"",ht:"",pos:"",age:""},a:{},r:null};fitSave();renderFit();scrollTo(0,0);return}
  if(b.id==="ffind"){B=fitToB(FT.c,fitFinal());if(FT.c.wt){B.wt=String(FT.c.wt);if(FT.r.cut>0)B.cut=String(FT.r.cut)}live={};shown=10;save();logH("");renderAll();show("find");return}
 });
+pilotEl.addEventListener("change",e=>{
+ if(e.target.dataset.fu){const x=FL.find(q=>String(q.fitId)===e.target.dataset.fu);if(x&&e.target.value){x.follow={ts:new Date().toISOString(),answer:e.target.value};flSave();fLog(x);toast("Follow-up saved.");renderPilot()}return}
+});
+pilotEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="flshare"){const txt=JSON.stringify(FL.map(fPublic),null,1);(navigator.share?navigator.share({title:"Stick Finder fit results",text:txt}):navigator.clipboard.writeText(txt).then(()=>toast("Copied."))).catch(()=>{});return}
+});
 renderFit();
-window.__fit={laneLead,laneRows,FITQ,fitCompute,fitToB};
+window.__fit={M,fitMatches,setFT:x=>{Object.assign(FT,x);FT.ed=x.ed||{};FT.lane=null;FT.r=fitCompute(FT.c,FT.a);return FT.r},laneLead,laneRows,FITQ,fitCompute,fitToB};
 
 document.getElementById("hsub").textContent=`${M.length} sticks · updated ${UPDATED}`;
 drawMChips();fillC();renderCurve();renderModels();renderAll();

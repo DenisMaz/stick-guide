@@ -13,24 +13,47 @@ with sync_playwright() as p:
     pg.click("[data-fk=pos][data-fv=F]"); pg.click("[data-fk=age][data-fv=adult]")
     pg.click("#fstart")
     n=pg.evaluate("FITQ.length") if False else 15
-    picks=["comp","4","tight","snap","close","some","shoot","mid","flat","chin","lift","grip","light","none","250-350"]
+    picks=["comp","4","tight","snap","close","some","score","mid","flat","chin","quick","grip","light","none","250-350"]
     for v in picks:
         pg.click(f"[data-fk=q][data-fv='{v}']"); pg.wait_for_timeout(200)
     txt=pg.inner_text("#fitw")
     print(txt[:400].replace("\n"," | "))
-    for w in ["SNIPER","ULTRA-LOW","P28","BLADE CHECK","TOP 5 TRIO STICKS"]:
+    for w in ["SHOOTER","ULTRA-LOW","P28","BLADE CHECK","TOP 5 TRIO STICKS"]:
         if w not in txt.upper(): fails.append("missing "+w)
     rows=pg.locator("#fitlist details.row").count(); print("rows",rows)
     if rows<3: fails.append("few rows")
     # ranked top 5, and any size at any age
     if pg.locator("#fitlist details.row").count()!=5 or pg.inner_text(".frank:nth-child(5) .fno")!="5": fails.append("top 5")
     if pg.locator("[data-fk=top]").count(): fails.append("top 3 toggle still there")
-    pg.click("[data-fk=size][data-fv=I]"); t=pg.inner_text("#fitw")
+    if pg.locator("#fsz").count() or "PILOT" in txt.upper(): fails.append("size or pilot still on the customer screens")
+    sf=pg.input_value("[data-ed=flex]"); pg.select_option("[data-ed=size]","I"); t=pg.inner_text("#fitw")
     metas=pg.eval_on_selector_all("#fitlist .meta","e=>e.map(x=>x.textContent)"); print("int:",metas)
-    if not metas or any("Int" not in m for m in metas) or "65" not in pg.inner_text(".fgrid"): fails.append("intermediate for an adult")
-    if "stop at about 65" not in t: fails.append("no softer-flex note")
-    pg.click("[data-fk=size][data-fv=S]")
-    bad=pg.evaluate("""()=>{const out=[];for(const age of ['kid','teen','adult'])for(const wt of [60,110,200])for(const size of ['Y','J','I','S']){const r=__fit.fitCompute({wt,ht:'',pos:'',age,size},{bud:'any',shot:'snap'});const b=__fit.fitToB({},r);if(r.cat!==size||b.bud)out.push([age,wt,size])}return out}""")
+    if not metas or any("Int" not in m for m in metas) or pg.input_value("[data-ed=flex]")!="65": fails.append("intermediate for an adult")
+    pg.select_option("[data-ed=flex]","55"); pg.select_option("[data-ed=cv]","P92"); t=pg.inner_text(".fgrid")
+    if "55" not in t or "P92" not in t or "changed by you" not in pg.inner_text(".fwhy"): fails.append("edit flex/curve "+t)
+    pg.reload(); pg.wait_for_timeout(300)
+    if pg.input_value("[data-ed=flex]")!="55": fails.append("edits lost on reload")
+    pg.click("#fereset")
+    if pg.input_value("[data-ed=flex]")!=sf or pg.input_value("[data-ed=size]")!="S": fails.append("reset")
+    print(pg.evaluate("""()=>{const q=__fit.FITQ.find(q=>q.k==='style');return q.od.length+'/'+q.o.length}"""))
+    # any budget spans price ranges; a stick they liked comes first; fixed budget stays in range
+    A={"level":"adult","ice":"2","zone":"slot","shot":"snap","hands":"mid","bend":"some","style":"score","stance":"mid","contact":"flat","reach":"chin","want":"same","curflex":"55","curcv":"P28","prio":"bal","dislike":"none","bud":"any"}
+    C={"wt":"150","ht":"5'8\"","pos":"F","age":"adult"}
+    run="""([c,a])=>{const old=JSON.stringify([c]);const r=__fit.setFT({c,a});return [r.cat,r.flex,r.kick,r.cv,__fit.fitMatches().map(x=>[x.m.m,x.m.pn])]}"""
+    saved=pg.evaluate("localStorage.getItem('sfg3fit')")
+    e=pg.evaluate("__fit.M.find(m=>/E40/.test(m.m)).id"); x=pg.evaluate(run,[C,{**A,"liked":e}]); print(x)
+    if x[:4]!=["I",55,"mid","P28"] or "E40" not in x[4][0][0]: fails.append("Denis's stick: "+str(x))
+    for a in (A,{**A,"level":"comp"},{**A,"shot":"slap","style":"two"}):
+        pr=[q[1] for q in pg.evaluate(run,[C,a])[4]]
+        if len({0 if v<150 else 1 if v<250 else 2 if v<350 else 3 for v in pr})<3: fails.append("any budget not spread "+str(pr))
+    pr=[q[1] for q in pg.evaluate(run,[C,{**A,"bud":"150-250"}])[4]]; print("150-250:",pr)
+    if sum(150<=v<=250 for v in pr)<4: fails.append("budget ignored "+str(pr))
+    # every question can change the result (grip is only a note on the card)
+    dead=pg.evaluate("""([c,A])=>__fit.FITQ.filter(q=>{const o=(q.o||[]).map(x=>x[0]);const ctx=[A,{...A,bud:'150-250',bend:'dk',want:'quick',curflex:'',curcv:''},{...A,level:'comp',bud:'250-350',bend:'dk',reach:'nose',stance:'up'}];
+      return !ctx.some(a=>new Set(o.map(v=>{const r=__fit.setFT({c,a:{...a,[q.k]:v}});return JSON.stringify([r.flex,r.kick,r.cv,r.cut,r.reach,r.blade,__fit.fitMatches().map(x=>x.m.id)])})).size>1)}).map(q=>q.k)""",[C,A]); print("no effect:",dead)
+    if set(dead)-{"grip"}: fails.append("dead questions "+str(dead))
+    pg.evaluate("s=>localStorage.setItem('sfg3fit',s)",saved); pg.reload(); pg.wait_for_timeout(300)
+    bad=pg.evaluate("""()=>{const out=[];for(const age of ['kid','teen','adult'])for(const wt of [60,110,200])for(const size of ['Y','J','I','S']){const r=__fit.fitCompute({wt,ht:'',pos:'',age,size},{bud:'any',shot:'snap'});const b=__fit.fitToB({},r);if(r.cat!==size||b.bud||b.lvl)out.push([age,wt,size])}return out}""")
     if bad: fails.append("size/any budget "+str(bad))
     # lane test: three demo sticks, no own stick, winner drives the picks
     pg.evaluate("localStorage.setItem('sfg3log',JSON.stringify({repo:'x/y',tok:'fake',dev:''}))"); pg.route("**/api.github.com/**",lambda r:r.abort())
@@ -86,20 +109,22 @@ with sync_playwright() as p:
     chips=pg.inner_text("#chips"); print("chips:",chips.replace("\n"," | "))
     # random answers never crash and always give a card
     for i in range(150):
-        pg.evaluate("""([c,a])=>{const r=__fit.fitCompute(c,a);if(!r.style||!r.kick||!["P28","P92"].includes(r.cv)||!r.blade)throw new Error('bad '+JSON.stringify(a))}""",
+        pg.evaluate("""([c,a])=>{const r=__fit.fitCompute(c,a);if(!r.style||!r.kick||!["P28","P92","P90TM"].includes(r.cv)||!__fit.setFT({c,a})||!__fit.fitMatches().length||!r.blade)throw new Error('bad '+JSON.stringify(a))}""",
           [{"wt":str(random.choice(range(40,261,5))),"ht":random.choice(["",'4\'2"','5\'1"','5\'7"','6\'2"']),"pos":random.choice(["F","D",""]),"age":random.choice(["kid","teen","adult"])},
-           {q:random.choice(o) for q,o in pg.evaluate("Object.fromEntries(__fit.FITQ.map(q=>[q.k,q.o.map(x=>x[0]).concat([undefined])]))").items()}])
+           {q:random.choice(o) for q,o in pg.evaluate("Object.fromEntries(__fit.FITQ.map(q=>[q.k,q.o.concat(q.od||[]).map(x=>x[0]).concat([undefined])]))").items()}])
     # reload keeps the card
     pg.goto(URL+"#fit"); pg.wait_for_timeout(300)
     if "FIT CARD" not in pg.inner_text("#fitw").upper(): fails.append("card not kept on reload")
     pg.click("#fnew"); pg.wait_for_timeout(100)
     if pg.locator("#fwt").count()!=1: fails.append("new customer")
-    if "PILOT RESULTS" not in pg.inner_text("#fitw").upper(): fails.append("no results summary")
+    if "PILOT" in pg.inner_text("#fitw").upper(): fails.append("pilot results on the customer screen")
+    pg.goto(URL+"#pilot"); pg.reload(); pg.wait_for_timeout(300)
+    if "PILOT RESULTS" not in pg.inner_text("#pilotw").upper(): fails.append("no results summary")
     # follow-up is due 30 days after the sale, not before
     if pg.locator("[data-fu]").count(): fails.append("follow-up too early")
     pg.evaluate("(()=>{const l=JSON.parse(localStorage.getItem('sfg3fitlog'));l[0].soldAt=new Date(Date.now()-31*864e5).toISOString();localStorage.setItem('sfg3fitlog',JSON.stringify(l))})()")
     pg.reload(); pg.wait_for_timeout(300)
-    if "R-1234" not in pg.inner_text("#fitw"): fails.append("follow-up not due")
+    if "R-1234" not in pg.inner_text("#pilotw"): fails.append("follow-up not due")
     pg.select_option("[data-fu]","right"); pg.wait_for_timeout(100)
     l=pg.evaluate("JSON.parse(localStorage.getItem('sfg3fitlog'))")
     if l[0].get("follow",{}).get("answer")!="right" or pg.locator("[data-fu]").count(): fails.append("follow-up not saved")
