@@ -70,7 +70,7 @@ function fitBasics(){const c=FT.c;const sel=(id,arr,val,unit,ph)=>`<select class
  <div class="flab">Position</div><div class="fopts frow">${[["F","Forward"],["D","Defence"],["","Not sure"]].map(([v,l])=>fOpt("pos",v,l,c.pos===v)).join("")}</div>
  <div class="flab">Age</div><div class="fopts frow">${[["kid","Under 13"],["teen","13 to 17"],["adult","Adult"]].map(([v,l])=>fOpt("age",v,l,c.age===v)).join("")}</div>
  <div class="acts" style="margin-top:18px"><button class="btn red" type="button" id="fstart">Start the questions</button></div>
- ${FT.r?`<div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="flast">See the last Fit card</button></div>`:""}`}
+ ${FT.r?`<div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="flast">See the last Fit card</button></div>`:""}${fitLogHtml()}`}
 function fitQuestion(){const q=FITQ[FT.step],n=FT.step+1;
  return `<div class="fdots" style="grid-template-columns:repeat(${FITQ.length},1fr)" aria-label="Question ${n} of ${FITQ.length}">${FITQ.map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>
  <p class="note" style="margin:8px 0 0">Fit test · ${n}/${FITQ.length}</p><h2 class="t" style="margin-top:4px">${esc(q.q)}</h2>
@@ -83,15 +83,53 @@ function fitResult(){const r=FT.r;const L=fitMatches();const kc=KCOL[r.kick]||"#
  <h3 class="t" style="margin-top:16px">Why</h3><ul class="fwhy">${r.why.map(x=>`<li>${esc(x)}</li>`).join("")}${r.note?`<li>${esc(r.note)}</li>`:""}<li>Length: top of the stick at the ${r.reach==="nose"?"nose":"chin"} in skates, ${esc(r.lenTip)}.</li>${r.grip!=="Either"?`<li>Shaft: ${r.grip==="Grip"?"grip":"smooth (no grip)"}.</li>`:""}</ul>
  <h3 class="t" style="margin-top:16px">Trio sticks that fit</h3><div id="fitlist">${L.length?L.map(x=>rowCard(x,true)).join(""):`<p class="note">No stick matches all of it. Open it in Find to loosen the filters.</p>`}</div>
  <div class="acts" style="margin-top:14px"><button class="btn red" type="button" id="ffind">Open in Find</button></div>
+ ${fitBuyHtml(L)}
  <div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="fredo">Redo the questions</button><button class="btn ghost" type="button" id="fnew">New customer</button></div>
  <p class="note" style="margin-top:12px">Check the exact hand, flex and curve in the POS before promising.</p>`}
+/* ---------- what they bought: saved locally (sfg3fitlog) and sent with the GitHub logs ---------- */
+let FL=[];try{FL=JSON.parse(localStorage.getItem("sfg3fitlog")||"[]")}catch(e){}
+const flSave=()=>{try{localStorage.setItem("sfg3fitlog",JSON.stringify(FL.slice(-500)))}catch(e){}};
+const mName=m=>`${m.b} ${m.m}`;
+function fitBuyHtml(L){const bu=FT.buy;
+ if(bu&&!FT.buyEdit)return `<h3 class="t" style="margin-top:20px">What they bought</h3><div class="fbuy"><b>${bu.none?"Didn't buy":esc(bu.stick)}</b>${bu.none?"":`<span>${[bu.flex&&bu.flex+" flex",bu.cv].filter(Boolean).map(esc).join(" · ")}</span>`}<span class="${bu.inTop?"g":"o"}">${bu.none?"":bu.inTop?`Pick #${bu.inTop} of the Fit card`:"Not in the Fit card's picks"}</span></div>
+ <div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="fbedit">Change</button></div>`;
+ const top=new Set(L.map(x=>x.m.id));const rest=M.filter(m=>!top.has(m.id)).sort((a,b)=>mName(a).localeCompare(mName(b)));
+ const opt=m=>`<option value="${m.id}"${bu&&bu.id===m.id?" selected":""}>${esc(mName(m))}</option>`;
+ return `<h3 class="t" style="margin-top:20px">What did they buy?</h3><p class="note" style="margin-top:-4px">Saves the result beside the Fit card, so we can compare what it picked with what sold.</p>
+ <label class="flab" for="fbs">Stick</label><select class="fld" id="fbs"><option value="">Pick the stick</option><option value="none">They didn't buy</option><optgroup label="Fit card picks">${L.map(x=>opt(x.m)).join("")}</optgroup><optgroup label="All sticks">${rest.map(opt).join("")}</optgroup><option value="other">Other (not listed)</option></select>
+ <div id="fbx">${fitBuyExtra(bu&&bu.id)}</div>
+ <div class="acts" style="margin-top:12px"><button class="btn" type="button" id="fbsave">Save what they bought</button></div>`}
+function fitBuyExtra(id){if(!id||id==="none")return "";const m=M.find(x=>x.id===id);const cat=FT.r&&FT.r.cat;
+ const fx=m?[...new Set((cat&&m.fx&&m.fx[cat])||Object.values(m.fx||{}).flat())].sort((a,b)=>a-b):[];const fxs=fx.length?fx:[20,25,30,35,40,45,50,55,60,65,70,75,77,80,85,87,90,95,100,102,110];
+ const cvs=m&&m.cv&&m.cv.length?m.cv:["P28","P92","P29","P90TM","P88","W28","W03","PP28","PP92","T28","T92"];const bu=FT.buy||{};
+ return `${id==="other"?`<label class="flab" for="fbo">Which stick</label><input class="fld" id="fbo" type="text" placeholder="Brand and model" value="${esc(bu.other||"")}">`:""}
+ <div class="fbrow"><div><label class="flab" for="fbf">Flex</label><select class="fld" id="fbf"><option value="">–</option>${fxs.map(f=>`<option${String(bu.flex)===String(f)?" selected":""}>${f}</option>`).join("")}</select></div>
+ <div><label class="flab" for="fbc">Curve</label><select class="fld" id="fbc"><option value="">–</option>${cvs.map(c=>`<option${bu.cv===c?" selected":""}>${esc(c)}</option>`).join("")}</select></div></div>`}
+function fitBuySave(){const id=document.getElementById("fbs").value;if(!id){toast("Pick the stick, or “They didn't buy”.");return}
+ const L=fitMatches(),r=FT.r,g=x=>{const e=document.getElementById(x);return e?e.value:""};
+ const m=M.find(x=>x.id===id),other=g("fbo").trim();if(id==="other"&&!other){toast("Type the brand and model.");return}
+ const idx=m?L.findIndex(x=>x.m.id===id):-1,flex=+g("fbf")||null,cv=g("fbc")||null;
+ const grp=c=>{const i=CEQ.findIndex(q=>q.includes(c));return i<0?c:i};
+ FT.buy={id,none:id==="none",stick:m?mName(m):id==="other"?other:"",other,flex,cv,inTop:idx>=0?idx+1:0};FT.buyEdit=false;
+ const rec={ts:new Date().toISOString(),customer:FT.c,answers:FT.a,fit:{style:r.style,flex:r.flex,kick:r.kick,curve:r.cv,size:r.cat,blade:r.blade,length:r.reach},picks:L.map(x=>mName(x.m)),
+  bought:FT.buy.none?null:{stick:FT.buy.stick,flex,curve:cv,kick:m?m.k:null,price:m?priceOf(m):null,pick:FT.buy.inTop||null},
+  match:FT.buy.none?null:{kick:m?m.k===r.kick:null,curve:cv?grp(cv)===grp(r.cv):null,flexDiff:flex&&r.flex?flex-r.flex:null}};
+ if(FT.logAt!=null&&FL[FT.logAt]&&FL[FT.logAt].fitId===FT.fitId)FL[FT.logAt]=Object.assign(rec,{fitId:FT.fitId});else{rec.fitId=FT.fitId;FL.push(rec);FT.logAt=FL.length-1}
+ flSave();fitSave();logEvt(Object.assign({type:"fit"},rec));toast("Saved.");renderFit()}
+function fitLogHtml(){if(!FL.length)return "";const b=FL.filter(x=>x.bought),n=b.length;const pc=(f,k)=>{const h=k?b.filter(x=>x.match[k]!=null):b;return h.length?Math.round(100*h.filter(f).length/h.length)+"%":"–"};
+ const fd=b.map(x=>x.match&&x.match.flexDiff).filter(x=>x!=null);const avg=fd.length?(fd.reduce((a,c)=>a+c,0)/fd.length).toFixed(0):"–";
+ return `<h3 class="t" style="margin-top:22px">Fit results so far</h3><div class="fgrid"><div><b>${FL.length}</b><span>Fit tests</span></div><div><b>${pc(x=>x.bought.pick)}</b><span>Bought a pick</span></div><div><b>${pc(x=>x.match.kick,"kick")}</b><span>Same kick</span></div><div><b>${pc(x=>x.match.curve,"curve")}</b><span>Same curve</span></div><div><b>${avg==="–"?avg:(avg>0?"+":"")+avg}</b><span>Flex vs Fit</span></div><div><b>${FL.length-n}</b><span>Didn't buy</span></div></div>
+ <div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="flshare">Share results</button></div>`}
 function renderFit(){fitEl.innerHTML=FT.step<0?fitBasics():FT.step>=FITQ.length&&FT.r?fitResult():(FT.step=Math.min(FT.step,FITQ.length-1),fitQuestion())}
-function fitNext(){FT.step++;if(FT.step>=FITQ.length){FT.step=FITQ.length;FT.r=fitCompute(FT.c,FT.a)}fitSave();renderFit();scrollTo(0,0)}
-fitEl.addEventListener("change",e=>{if(e.target.id==="fwt")FT.c.wt=e.target.value;if(e.target.id==="fht")FT.c.ht=e.target.value;fitSave()});
+function fitNext(){FT.step++;if(FT.step>=FITQ.length){FT.step=FITQ.length;FT.r=fitCompute(FT.c,FT.a);FT.fitId=Date.now();FT.buy=null;FT.buyEdit=false;FT.logAt=null}fitSave();renderFit();scrollTo(0,0)}
+fitEl.addEventListener("change",e=>{if(e.target.id==="fbs"){document.getElementById("fbx").innerHTML=fitBuyExtra(e.target.value);return}if(e.target.id==="fwt")FT.c.wt=e.target.value;if(e.target.id==="fht")FT.c.ht=e.target.value;fitSave()});
 fitEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.fk==="pos"||b.dataset.fk==="age"){FT.c[b.dataset.fk]=b.dataset.fv;fitSave();renderFit();return}
  if(b.dataset.fk==="q"){FT.a[FITQ[FT.step].k]=b.dataset.fv;fitEl.querySelectorAll("[data-fk=q]").forEach(x=>x.setAttribute("aria-pressed",x===b));setTimeout(fitNext,120);return}
  if(b.id==="fstart"){if(!FT.c.wt){toast("Pick their weight first.");return}FT.step=0;FT.a={};FT.r=null;fitSave();renderFit();scrollTo(0,0);return}
+ if(b.id==="fbsave"){fitBuySave();return}
+ if(b.id==="fbedit"){FT.buyEdit=true;renderFit();return}
+ if(b.id==="flshare"){const txt=JSON.stringify(FL,null,1);(navigator.share?navigator.share({title:"Stick Finder fit results",text:txt}):navigator.clipboard.writeText(txt).then(()=>toast("Copied."))).catch(()=>{});return}
  if(b.id==="flast"){FT.step=FITQ.length;renderFit();return}
  if(b.id==="fskip"){fitNext();return}
  if(b.id==="fback"){FT.step--;fitSave();renderFit();return}
