@@ -250,20 +250,19 @@ const fRec=()=>FL.find(x=>x.fitId===FT.fitId);
 function fitRecord(extra){let x=fRec();if(!x){x={fitId:FT.fitId};FL.push(x)}const r=FT.r;
  Object.assign(x,{ts:x.ts||new Date().toISOString(),customer:FT.c,answers:FT.a,fit:{style:r.style,flex:r.flex,kick:r.kick,curve:r.cv,size:r.cat,blade:r.blade,length:r.reach},edited:FT.ed&&Object.values(FT.ed).some(Boolean)?FT.ed:null,lane:laneLog()},extra||{});flSave();return x}
 /* the reference stays on this phone: it is never logged or shared */
-const fPublic=x=>{const {ref,...o}=x;return o};
-const fLog=x=>logEvt(Object.assign({type:"fit"},fPublic(x)));
+const fPublic=x=>{const {ref,queued,...o}=x;return o};
+const fLog=x=>{logEvt(Object.assign({type:"fit"},fPublic(x)));x.queued=!!(LG.tok&&LG.repo);flSave()};
 const FUD=30,fDue=x=>x.bought&&!x.follow&&Date.now()-Date.parse(x.soldAt||x.ts)>=FUD*864e5;
 const FUO=[["right","Happy with it"],["stiff","Too stiff"],["whippy","Too whippy"],["other","Unhappy, other reason"],["none","Couldn't reach them"]];
 function followHtml(){const d=FL.filter(fDue);if(!d.length)return "";
  return `<h3 class="t" style="margin-top:22px">30-day follow-ups (${d.length})</h3><p class="note" style="margin-top:-4px">Ask how the stick feels now.</p>${d.slice(0,20).map(x=>`<div class="lrow"><b>${esc(x.ref||"No reference")}</b><span class="note" style="display:block">${esc(x.bought.stick)}${x.bought.flex?` · ${x.bought.flex} flex`:""} · ${new Date(x.soldAt||x.ts).toLocaleDateString("en-CA")}</span><select class="fld" data-fu="${x.fitId}" aria-label="Follow-up for ${esc(x.ref||x.bought.stick)}"><option value="">Their answer</option>${FUO.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></div>`).join("")}`}
-function fitLogHtml(){if(!FL.length)return "";const done=FL.filter(x=>x.bought!==undefined),b=done.filter(x=>x.bought),pc=(a,f)=>a.length?Math.round(100*a.filter(f).length/a.length)+"%":"–";
- const mins=done.map(x=>x.mins).filter(x=>x>0),fu=b.filter(x=>x.follow&&x.follow.answer!=="none"),fd=b.map(x=>x.match&&x.match.flexDiff).filter(x=>x!=null),avg=fd.length?Math.round(fd.reduce((a,c)=>a+c,0)/fd.length):null;
- const k=b.filter(x=>x.match&&x.match.kick!=null),c=b.filter(x=>x.match&&x.match.curve!=null),cell=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
- return `${followHtml()}<h3 class="t" style="margin-top:22px">Pilot results</h3><div class="fgrid">${cell(`${FL.length}/30`,"Fittings")}${cell(FL.filter(x=>x.lane&&x.lane.winner).length,"Lane tests")}${cell(mins.length?Math.round(mins.reduce((a,q)=>a+q,0)/mins.length)+" min":"–","Avg session")}${cell(pc(done,x=>x.bought),"Bought a stick")}${cell(pc(b,x=>x.bought.pick),"Bought a pick")}${cell(pc(fu,x=>x.follow.answer==="right"),"Happy at 30 days")}${cell(pc(k,x=>x.match.kick),"Same kick as Fit")}${cell(pc(c,x=>x.match.curve),"Same curve as Fit")}${cell(avg==null?"–":(avg>0?"+":"")+avg,"Flex vs Fit")}</div>
- <p class="note">${FL.length-done.length?`${FL.length-done.length} without a purchase answer. `:""}Saved on this phone.</p><div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="flshare">Share results</button></div>`}
-const pilotEl=document.getElementById("pilotw");
-function renderPilot(){pilotEl.innerHTML=fitLogHtml()||`<h2 class="t">Pilot results</h2><p class="note">Nothing yet. Finished Fit tests show up here.</p>`}
-function renderFit(){renderPilot();fitEl.innerHTML=FT.laneOpen&&FT.r&&FT.step>=FITQ.length?laneHtml():FT.step<0?fitBasics():FT.step>=FITQ.length&&FT.r?fitResult():(FT.step=Math.min(FT.step,FITQ.length-1),fitQuestion())}
+/* results live in the private stick-guide-logs repo (its README is built from these entries); here only the follow-ups that are due */
+const followEl=document.getElementById("followw");
+function renderFollow(){followEl.innerHTML=followHtml()}
+/* a fitting saved while logging was off is sent once a token is added */
+function fitUnsent(q){const ids=new Set(q.filter(e=>e.type==="fit").map(e=>e.fitId));FL.forEach(x=>{if(ids.has(x.fitId))delete x.queued});flSave()}
+function fitResend(){if(LG.tok&&LG.repo)FL.filter(x=>x.bought!==undefined&&!x.queued).forEach(fLog)}
+function renderFit(){renderFollow();fitEl.innerHTML=FT.laneOpen&&FT.r&&FT.step>=FITQ.length?laneHtml():FT.step<0?fitBasics():FT.step>=FITQ.length&&FT.r?fitResult():(FT.step=Math.min(FT.step,FITQ.length-1),fitQuestion())}
 function fitNext(){FT.step++;if(FT.step>=FITQ.length){FT.step=FITQ.length;FT.r=fitCompute(FT.c,FT.a);FT.fitId=Date.now();FT.buy=null;FT.buyEdit=false;FT.lane=null;FT.ed={};FT.laneOpen=false;fitRecord()}fitSave();renderFit();scrollTo(0,0)}
 const laneIn=e=>{const t=e.target,i=t.dataset.lr;if(i==null)return false;const rows=laneRows(),x=rows[i];if(!x)return true;
  if(t.dataset.ls!=null)x.shots[t.dataset.ls]=t.value;else x[t.dataset.lf]=t.value;
@@ -297,11 +296,9 @@ fitEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retu
  if(b.id==="fnew"){FT={step:-1,c:{wt:"",ht:"",pos:"",age:""},a:{},r:null};fitSave();renderFit();scrollTo(0,0);return}
  if(b.id==="ffind"){B=fitToB(FT.c,fitFinal());if(FT.c.wt){B.wt=String(FT.c.wt);if(FT.r.cut>0)B.cut=String(FT.r.cut)}live={};shown=10;save();logH("");renderAll();show("find");return}
 });
-pilotEl.addEventListener("change",e=>{
- if(e.target.dataset.fu){const x=FL.find(q=>String(q.fitId)===e.target.dataset.fu);if(x&&e.target.value){x.follow={ts:new Date().toISOString(),answer:e.target.value};flSave();fLog(x);toast("Follow-up saved.");renderPilot()}return}
+followEl.addEventListener("change",e=>{
+ if(e.target.dataset.fu){const x=FL.find(q=>String(q.fitId)===e.target.dataset.fu);if(x&&e.target.value){x.follow={ts:new Date().toISOString(),answer:e.target.value};flSave();fLog(x);toast("Follow-up saved.");renderFollow()}return}
 });
-pilotEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
- if(b.id==="flshare"){const txt=JSON.stringify(FL.map(fPublic),null,1);(navigator.share?navigator.share({title:"Stick Finder fit results",text:txt}):navigator.clipboard.writeText(txt).then(()=>toast("Copied."))).catch(()=>{});return}
-});
+fitResend();
 renderFit();
 window.__fit={M,fitMatches,setFT:x=>{Object.assign(FT,x);FT.ed=x.ed||{};FT.lane=null;FT.r=fitCompute(FT.c,FT.a);return FT.r},laneLead,laneRows,FITQ,fitCompute,fitToB};

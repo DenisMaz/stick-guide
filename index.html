@@ -285,9 +285,7 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
  <button type="button" data-v="kick"><b>Kick</b><small>Which kick fits which player</small></button>
  <button type="button" data-v="curve"><b>Curves</b><small>Convert a curve to every brand</small></button>
  <button type="button" data-v="models"><b>All sticks</b><small>Browse and search every model</small></button>
- <button type="button" data-v="ask"><b>Guide</b><small>Questions to ask, talking points</small></button>
- <button type="button" data-v="pilot"><b>Pilot results</b><small>Staff only. Follow-ups and numbers</small></button>
- <button type="button" data-v="settings"><b>Logs</b><small>Send searches to your GitHub</small></button>
+ <button type="button" data-v="settings"><b>Logs</b><small>Staff only. GitHub and 30-day follow-ups</small></button>
 </nav></div></div></header>
 
 <main>
@@ -344,10 +342,9 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
  <table class="stack" id="ktab"><thead><tr><th>Brand</th><th>Family</th><th>Kick</th><th>Notes</th><th>Suits</th></tr></thead><tbody></tbody></table>
 </div></section>
 
-<section class="pane" id="pilot" hidden><div class="wrap" id="pilotw"></div></section>
 <section class="pane" id="settings" hidden><div class="wrap">
  <h2 class="t">Logs to GitHub</h2>
- <p class="note" style="margin-top:-4px">Each search, what it understood or missed, the best pick, and listings you open are saved to a private GitHub repo, one file per day. The token stays on this phone only.</p>
+ <p class="note" style="margin-top:-4px">Each search, what it understood or missed, the best pick, listings you open, and every Fit test with what they bought are saved to a private GitHub repo, one file per day. The token stays on this phone only.</p>
  <label class="flab" for="lrepo">Private repo</label>
  <input class="fld" id="lrepo" type="text" autocapitalize="off" spellcheck="false" placeholder="DenisMaz/stick-guide-logs">
  <label class="flab" for="ltok">GitHub token (Contents: read and write, this repo only)</label>
@@ -357,30 +354,9 @@ nav.tabs button[aria-selected=true]{color:#fff;border-top-color:var(--red)}
  <div class="acts" style="margin-top:12px"><button class="btn" id="lsave" type="button">Save</button><button class="btn ghost" id="ltest" type="button">Send test</button></div>
  <div class="acts" style="margin-top:8px"><button class="btn ghost" id="loff" type="button">Turn logging off</button></div>
  <p class="lstat" id="lstat" role="status"></p>
+ <div id="followw"></div>
 </div></section>
 
-<section class="pane" id="ask" hidden><div class="wrap">
- <h2 class="t">Questions to ask</h2>
- <ol class="steps">
-  <li><b>Who is it for: size and weight?</b>Youth sticks are about 10-30 flex, Junior 30-50, Intermediate 55-65, Senior 65+. Say their weight and it suggests a flex.</li>
-  <li><b>What do they use now, and do they like it?</b>Get the brand, curve and flex. Say the curve (e.g. “P29”) and it converts to every brand.</li>
-  <li><b>How do they score?</b>Quick shots in tight → low kick. Shots from everywhere → hybrid or dual-zone. One-timers and slappers → mid.</li>
-  <li><b>Will they cut it?</b>Each inch cut makes the stick about 3% stiffer.</li>
-  <li><b>How often do they play, and what's the budget?</b>The second tier (~$230-300) keeps the flagship's kick with a heavier build. Clearance flagships are often 35-50% off.</li>
-  <li><b>Hand and stock</b>Check the exact hand, flex and curve in the POS before promising.</li>
- </ol>
- <h3 class="t">Talking points</h3>
- <div class="pts">
-  <p><b>Spec checks:</b> “Maker-checked” means the kick and key specs match the brand's own site (Bauer.com, CCM, Warrior.com) as of 11 Dec 2026. “Retailer-checked” means they match two or more major retailers. Unmarked sticks use Trio Hockey's listing text only.</p>
-  <p><b>Bauer Pulse 2 “FUSION”:</b> loads like a mid and releases like a low. Let them flex it beside a Vapor and a Supreme.</p>
-  <p><b>CCM Vizion:</b> the 2026 Vizion 26 is a supercharged mid. The older Vizion still on the rack is ultra-low.</p>
-  <p><b>Sherwood DuoFire:</b> a low kick plus a second zone higher up for shots with the hands high.</p>
-  <p><b>TRUE SmartFlex AI:</b> marketed as adaptive. One big retailer calls it low-kick, so let the customer judge.</p>
-  <p><b>S25 vs S26 Vapor FlyLite:</b> same price and same listed specs. Mostly a colourway difference.</p>
-  <p><b>HZRDUS 24 Pro Stock:</b> no warranty.</p>
- </div>
- <p class="note" style="margin-top:14px">Store stock is not verified here. Always check the POS.</p>
-</div></section>
 </main>
 
 <div class="cbar" id="cbar" hidden><span id="ccount"></span><button class="clr" id="cclr" type="button">Clear</button><button class="go" id="cgo" type="button">Compare</button></div>
@@ -773,7 +749,7 @@ mbEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b){mb=b.
 mkEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b){mk=b.dataset.v;drawMChips();renderModels()}});
 document.getElementById("q").addEventListener("input",renderModels);
 
-/* ---------- guide ---------- */
+/* ---------- kick ladder ---------- */
 document.getElementById("askladder").innerHTML=KC.map(k=>`<div><i style="background:${k[2]}"></i><span><b>${k[1]}</b><small>${k[3]} ${k[4]}.</small></span><em>${M.filter(m=>m.k===k[0]).length}</em></div>`).join("");
 const ktab=document.getElementById("ktab");ktab.tBodies[0].innerHTML=K.map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join("");lab(ktab);
 
@@ -847,13 +823,13 @@ async function flushLogs(){if(flushing||!LQ.length||!LG.tok||!LG.repo||!navigato
 setInterval(flushLogs,60000);addEventListener("online",flushLogs);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushLogs()});
 document.getElementById("out").addEventListener("click",e=>{const a=e.target.closest("a.btn[href^='http']");if(!a)return;const art=a.closest("article,details");const nm=art&&art.querySelector("h2,.nm");logEvt({type:"opened",stick:nm?nm.textContent.trim():a.href})});
 {const r=document.getElementById("lrepo"),t=document.getElementById("ltok"),dv=document.getElementById("ldev");r.value=LG.repo||"DenisMaz/stick-guide-logs";t.value=LG.tok?"••••••••":"";dv.value=LG.dev||"";lst(lsum());
- document.getElementById("lsave").addEventListener("click",()=>{LG.repo=r.value.trim().replace(/^https?:\/\/github.com\//,"").replace(/\/$/,"");if(t.value&&!/^•+$/.test(t.value))LG.tok=t.value.trim();LG.dev=dv.value.trim();try{localStorage.setItem("sfg3log",JSON.stringify(LG))}catch(e){}t.value=LG.tok?"••••••••":"";lst(lsum());flushLogs()});
+ document.getElementById("lsave").addEventListener("click",()=>{LG.repo=r.value.trim().replace(/^https?:\/\/github.com\//,"").replace(/\/$/,"");if(t.value&&!/^•+$/.test(t.value))LG.tok=t.value.trim();LG.dev=dv.value.trim();try{localStorage.setItem("sfg3log",JSON.stringify(LG))}catch(e){}t.value=LG.tok?"••••••••":"";fitResend();lst(lsum());flushLogs()});
  document.getElementById("ltest").addEventListener("click",()=>{if(!LG.tok||!LG.repo){lst("Save the repo and token first.");return}lst("Sending test…");LQ.push({ts:new Date().toISOString(),type:"test",dev:LG.dev||undefined});saveLQ();flushLogs()});
- document.getElementById("loff").addEventListener("click",()=>{LG.tok="";try{localStorage.setItem("sfg3log",JSON.stringify(LG))}catch(e){}t.value="";LQ=[];saveLQ();lst("Logging off. Token removed from this phone.")})}
+ document.getElementById("loff").addEventListener("click",()=>{LG.tok="";try{localStorage.setItem("sfg3log",JSON.stringify(LG))}catch(e){}t.value="";fitUnsent(LQ);LQ=[];saveLQ();lst("Logging off. Token removed from this phone.")})}
 flushLogs();
 
 /* ---------- views ---------- */
-const VIEWS=["find","fit","kick","curve","models","ask","pilot","settings"];
+const VIEWS=["find","fit","kick","curve","models","settings"];
 function show(v){view=v;VIEWS.forEach(id=>document.getElementById(id).hidden=id!==v);document.querySelectorAll(".mlist button").forEach(b=>{if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});closeMenu();if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);scrollTo(0,0)}
 const menu=document.getElementById("menu"),menub=document.getElementById("menub");
 function closeMenu(){menu.hidden=true;menub.setAttribute("aria-expanded","false")}
@@ -1115,20 +1091,19 @@ const fRec=()=>FL.find(x=>x.fitId===FT.fitId);
 function fitRecord(extra){let x=fRec();if(!x){x={fitId:FT.fitId};FL.push(x)}const r=FT.r;
  Object.assign(x,{ts:x.ts||new Date().toISOString(),customer:FT.c,answers:FT.a,fit:{style:r.style,flex:r.flex,kick:r.kick,curve:r.cv,size:r.cat,blade:r.blade,length:r.reach},edited:FT.ed&&Object.values(FT.ed).some(Boolean)?FT.ed:null,lane:laneLog()},extra||{});flSave();return x}
 /* the reference stays on this phone: it is never logged or shared */
-const fPublic=x=>{const {ref,...o}=x;return o};
-const fLog=x=>logEvt(Object.assign({type:"fit"},fPublic(x)));
+const fPublic=x=>{const {ref,queued,...o}=x;return o};
+const fLog=x=>{logEvt(Object.assign({type:"fit"},fPublic(x)));x.queued=!!(LG.tok&&LG.repo);flSave()};
 const FUD=30,fDue=x=>x.bought&&!x.follow&&Date.now()-Date.parse(x.soldAt||x.ts)>=FUD*864e5;
 const FUO=[["right","Happy with it"],["stiff","Too stiff"],["whippy","Too whippy"],["other","Unhappy, other reason"],["none","Couldn't reach them"]];
 function followHtml(){const d=FL.filter(fDue);if(!d.length)return "";
  return `<h3 class="t" style="margin-top:22px">30-day follow-ups (${d.length})</h3><p class="note" style="margin-top:-4px">Ask how the stick feels now.</p>${d.slice(0,20).map(x=>`<div class="lrow"><b>${esc(x.ref||"No reference")}</b><span class="note" style="display:block">${esc(x.bought.stick)}${x.bought.flex?` · ${x.bought.flex} flex`:""} · ${new Date(x.soldAt||x.ts).toLocaleDateString("en-CA")}</span><select class="fld" data-fu="${x.fitId}" aria-label="Follow-up for ${esc(x.ref||x.bought.stick)}"><option value="">Their answer</option>${FUO.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></div>`).join("")}`}
-function fitLogHtml(){if(!FL.length)return "";const done=FL.filter(x=>x.bought!==undefined),b=done.filter(x=>x.bought),pc=(a,f)=>a.length?Math.round(100*a.filter(f).length/a.length)+"%":"–";
- const mins=done.map(x=>x.mins).filter(x=>x>0),fu=b.filter(x=>x.follow&&x.follow.answer!=="none"),fd=b.map(x=>x.match&&x.match.flexDiff).filter(x=>x!=null),avg=fd.length?Math.round(fd.reduce((a,c)=>a+c,0)/fd.length):null;
- const k=b.filter(x=>x.match&&x.match.kick!=null),c=b.filter(x=>x.match&&x.match.curve!=null),cell=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
- return `${followHtml()}<h3 class="t" style="margin-top:22px">Pilot results</h3><div class="fgrid">${cell(`${FL.length}/30`,"Fittings")}${cell(FL.filter(x=>x.lane&&x.lane.winner).length,"Lane tests")}${cell(mins.length?Math.round(mins.reduce((a,q)=>a+q,0)/mins.length)+" min":"–","Avg session")}${cell(pc(done,x=>x.bought),"Bought a stick")}${cell(pc(b,x=>x.bought.pick),"Bought a pick")}${cell(pc(fu,x=>x.follow.answer==="right"),"Happy at 30 days")}${cell(pc(k,x=>x.match.kick),"Same kick as Fit")}${cell(pc(c,x=>x.match.curve),"Same curve as Fit")}${cell(avg==null?"–":(avg>0?"+":"")+avg,"Flex vs Fit")}</div>
- <p class="note">${FL.length-done.length?`${FL.length-done.length} without a purchase answer. `:""}Saved on this phone.</p><div class="acts" style="margin-top:8px"><button class="btn ghost" type="button" id="flshare">Share results</button></div>`}
-const pilotEl=document.getElementById("pilotw");
-function renderPilot(){pilotEl.innerHTML=fitLogHtml()||`<h2 class="t">Pilot results</h2><p class="note">Nothing yet. Finished Fit tests show up here.</p>`}
-function renderFit(){renderPilot();fitEl.innerHTML=FT.laneOpen&&FT.r&&FT.step>=FITQ.length?laneHtml():FT.step<0?fitBasics():FT.step>=FITQ.length&&FT.r?fitResult():(FT.step=Math.min(FT.step,FITQ.length-1),fitQuestion())}
+/* results live in the private stick-guide-logs repo (its README is built from these entries); here only the follow-ups that are due */
+const followEl=document.getElementById("followw");
+function renderFollow(){followEl.innerHTML=followHtml()}
+/* a fitting saved while logging was off is sent once a token is added */
+function fitUnsent(q){const ids=new Set(q.filter(e=>e.type==="fit").map(e=>e.fitId));FL.forEach(x=>{if(ids.has(x.fitId))delete x.queued});flSave()}
+function fitResend(){if(LG.tok&&LG.repo)FL.filter(x=>x.bought!==undefined&&!x.queued).forEach(fLog)}
+function renderFit(){renderFollow();fitEl.innerHTML=FT.laneOpen&&FT.r&&FT.step>=FITQ.length?laneHtml():FT.step<0?fitBasics():FT.step>=FITQ.length&&FT.r?fitResult():(FT.step=Math.min(FT.step,FITQ.length-1),fitQuestion())}
 function fitNext(){FT.step++;if(FT.step>=FITQ.length){FT.step=FITQ.length;FT.r=fitCompute(FT.c,FT.a);FT.fitId=Date.now();FT.buy=null;FT.buyEdit=false;FT.lane=null;FT.ed={};FT.laneOpen=false;fitRecord()}fitSave();renderFit();scrollTo(0,0)}
 const laneIn=e=>{const t=e.target,i=t.dataset.lr;if(i==null)return false;const rows=laneRows(),x=rows[i];if(!x)return true;
  if(t.dataset.ls!=null)x.shots[t.dataset.ls]=t.value;else x[t.dataset.lf]=t.value;
@@ -1162,12 +1137,10 @@ fitEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retu
  if(b.id==="fnew"){FT={step:-1,c:{wt:"",ht:"",pos:"",age:""},a:{},r:null};fitSave();renderFit();scrollTo(0,0);return}
  if(b.id==="ffind"){B=fitToB(FT.c,fitFinal());if(FT.c.wt){B.wt=String(FT.c.wt);if(FT.r.cut>0)B.cut=String(FT.r.cut)}live={};shown=10;save();logH("");renderAll();show("find");return}
 });
-pilotEl.addEventListener("change",e=>{
- if(e.target.dataset.fu){const x=FL.find(q=>String(q.fitId)===e.target.dataset.fu);if(x&&e.target.value){x.follow={ts:new Date().toISOString(),answer:e.target.value};flSave();fLog(x);toast("Follow-up saved.");renderPilot()}return}
+followEl.addEventListener("change",e=>{
+ if(e.target.dataset.fu){const x=FL.find(q=>String(q.fitId)===e.target.dataset.fu);if(x&&e.target.value){x.follow={ts:new Date().toISOString(),answer:e.target.value};flSave();fLog(x);toast("Follow-up saved.");renderFollow()}return}
 });
-pilotEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
- if(b.id==="flshare"){const txt=JSON.stringify(FL.map(fPublic),null,1);(navigator.share?navigator.share({title:"Stick Finder fit results",text:txt}):navigator.clipboard.writeText(txt).then(()=>toast("Copied."))).catch(()=>{});return}
-});
+fitResend();
 renderFit();
 window.__fit={M,fitMatches,setFT:x=>{Object.assign(FT,x);FT.ed=x.ed||{};FT.lane=null;FT.r=fitCompute(FT.c,FT.a);return FT.r},laneLead,laneRows,FITQ,fitCompute,fitToB};
 

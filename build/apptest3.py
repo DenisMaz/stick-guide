@@ -86,7 +86,7 @@ with sync_playwright() as p:
     pg.click("#newc"); pg.fill("#ai","Junior, about 90 pounds, uses a W03, under two hundred"); pg.press("#ai","Enter"); pg.wait_for_timeout(100)
     pg.screenshot(path="/home/claude/build/shots/junior.png",full_page=True)
     print("junior best:",pg.inner_text(".best h2"),"| helpers:",pg.locator(".hb").count())
-    for v in ["kick","curve","models","ask"]:
+    for v in ["kick","curve","models","settings"]:
         pg.click("#menub"); pg.click(f".mlist button[data-v={v}]"); pg.wait_for_timeout(100); pg.screenshot(path=f"/home/claude/build/shots/{v}.png")
     print("models count",pg.inner_text("#mcount") if False else "")
     pg.click("#menub"); pg.click(".mlist button[data-v=models]"); print("models",pg.inner_text("#mcount"))

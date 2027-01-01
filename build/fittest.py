@@ -135,13 +135,18 @@ with sync_playwright() as p:
     pg.click("#fnew"); pg.wait_for_timeout(100)
     if pg.locator("#fwt").count()!=1: fails.append("new customer")
     if "PILOT" in pg.inner_text("#fitw").upper(): fails.append("pilot results on the customer screen")
-    pg.goto(URL+"#pilot"); pg.reload(); pg.wait_for_timeout(300)
-    if "PILOT RESULTS" not in pg.inner_text("#pilotw").upper(): fails.append("no results summary")
+    if pg.locator("[data-v=ask],[data-v=pilot],#ask,#pilot").count(): fails.append("guide or pilot page still there")
+    # a fitting saved while logging was off goes out once a token is there, and only once
+    pg.evaluate("(()=>{const l=JSON.parse(localStorage.getItem('sfg3fitlog'));l.forEach(x=>delete x.queued);localStorage.setItem('sfg3fitlog',JSON.stringify(l));localStorage.setItem('sfg3q','[]')})()")
+    for k in (1,2):
+        pg.goto(URL+"#settings"); pg.reload(); pg.wait_for_timeout(300)
+        n=pg.evaluate("JSON.parse(localStorage.getItem('sfg3q')).filter(e=>e.type==='fit').length"); print("queued after load",k,n)
+        if n!=1: fails.append(f"resend {k}: {n}")
     # follow-up is due 30 days after the sale, not before
     if pg.locator("[data-fu]").count(): fails.append("follow-up too early")
     pg.evaluate("(()=>{const l=JSON.parse(localStorage.getItem('sfg3fitlog'));l[0].soldAt=new Date(Date.now()-31*864e5).toISOString();localStorage.setItem('sfg3fitlog',JSON.stringify(l))})()")
     pg.reload(); pg.wait_for_timeout(300)
-    if "R-1234" not in pg.inner_text("#pilotw"): fails.append("follow-up not due")
+    if "R-1234" not in pg.inner_text("#followw"): fails.append("follow-up not due")
     pg.select_option("[data-fu]","right"); pg.wait_for_timeout(100)
     l=pg.evaluate("JSON.parse(localStorage.getItem('sfg3fitlog'))")
     if l[0].get("follow",{}).get("answer")!="right" or pg.locator("[data-fu]").count(): fails.append("follow-up not saved")
