@@ -12,8 +12,8 @@ with sync_playwright() as p:
     pg.select_option("#fwt","170"); pg.select_option("#fht",'5\'10"')
     pg.click("[data-fk=pos][data-fv=F]"); pg.click("[data-fk=age][data-fv=adult]")
     pg.click("#fstart")
-    n=pg.evaluate("FITQ.length") if False else 15
-    picks=["comp","4","tight","snap","close","some","score","mid","flat","chin","quick","grip","light","none","250-350"]
+    n=pg.evaluate("FITQ.length") if False else 16
+    picks=["comp","4","tight","snap","close","snap","some","score","mid","flat","chin","quick","grip","light","none","250-350"]
     for v in picks:
         pg.click(f"[data-fk=q][data-fv='{v}']"); pg.wait_for_timeout(200)
     txt=pg.inner_text("#fitw")
@@ -37,9 +37,13 @@ with sync_playwright() as p:
     if pg.input_value("[data-ed=flex]")!=sf or pg.input_value("[data-ed=size]")!="S": fails.append("reset")
     print(pg.evaluate("""()=>{const q=__fit.FITQ.find(q=>q.k==='style');return q.od.length+'/'+q.o.length}"""))
     # any budget spans price ranges; a stick they liked comes first; fixed budget stays in range
-    A={"level":"adult","ice":"2","zone":"slot","shot":"snap","hands":"mid","bend":"some","style":"score","stance":"mid","contact":"flat","reach":"chin","want":"same","curflex":"55","curcv":"P28","prio":"bal","dislike":"none","bud":"any"}
+    A={"level":"adult","ice":"2","zone":"slot","shot":"snap","hands":"mid","load":"dk","bend":"some","style":"score","stance":"mid","contact":"flat","reach":"chin","want":"same","curflex":"55","curcv":"P28","prio":"bal","dislike":"none","bud":"any"}
     C={"wt":"150","ht":"5'8\"","pos":"F","age":"adult"}
     run="""([c,a])=>{const old=JSON.stringify([c]);const r=__fit.setFT({c,a});return [r.cat,r.flex,r.kick,r.cv,__fit.fitMatches().map(x=>[x.m.m,x.m.pn])]}"""
+    # technique outweighs play style: every style gives the same kick when hands and load agree
+    for h,l,ok in (("wide","lean",{"mid"}),("close","snap",{"low","ultra","duo"})):
+        ks={pg.evaluate(run,[C,{**A,"hands":h,"load":l,"style":v}])[2] for v in ("play","score","net","carry","home","two")}; print(h,l,ks)
+        if not ks<=ok: fails.append("style beat technique "+str(ks))
     saved=pg.evaluate("localStorage.getItem('sfg3fit')")
     e=pg.evaluate("__fit.M.find(m=>/E40/.test(m.m)).id"); x=pg.evaluate(run,[C,{**A,"liked":e}]); print(x)
     if x[:4]!=["I",55,"mid","P28"] or "E40" not in x[4][0][0]: fails.append("Denis's stick: "+str(x))

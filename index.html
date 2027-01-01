@@ -872,6 +872,7 @@ const FITQ=[
  {k:"zone",q:"Where do most of their shots come from?",o:[["tight","In tight, around the net"],["slot","The slot, off the rush"],["point","The point or the blue line"],["all","All over"]]},
  {k:"shot",q:"Which shot do they use the most?",o:[["snap","Quick wristers and snapshots"],["wrist","Hard wristers from distance"],["slap","Slapshots and one-timers"],["mix","A bit of everything"]]},
  {k:"hands",q:"When they shoot, how far apart are their hands?",o:[["close","Close together, bottom hand high"],["mid","Medium"],["wide","Wide apart, bottom hand low"]]},
+ {k:"load",q:"How do they put power into the shot?",o:[["lean","Lean on it: body weight over the stick"],["snap","Snap it: mostly hands and wrists"],["sweep","Sweep it: long pull from behind"],["dk","Not sure"]]},
  {k:"bend",q:"On a hard wrister, does their stick bend?",o:[["lot","Yes, a lot. It feels whippy"],["some","A bit, it feels right"],["none","Barely. It feels like a board"],["dk","Not sure"]]},
  /* play style: the choices follow the position picked on the first screen */
  {k:"style",q:"How do they play?",o:[["play","Playmaker: sets up teammates"],["score","Shooter: shoots and scores"],["net","Net front: tips, rebounds, battles"],["carry","Puck carrier: dangles and rushes"],["home","Stay home: defends first"],["two","Two-way: a bit of everything"]],
@@ -893,8 +894,11 @@ const STY={play:"Playmaker",score:"Shooter",net:"Net-front player",carry:"Puck c
 const fqo=q=>q.od&&FT.c.pos==="D"?q.od:q.o;
 /* Kick: each answer pulls towards a point on a line from ultra-low (0) to mid (3). [target, weight] */
 const KX={ultra:0,low:.5,duo:1,lowmid:1.5,hybrid:2,adaptive:2,mid:3};
-const KV={shot:{snap:[.25,3],wrist:[2,2],slap:[3,3],mix:[2,2]},zone:{tight:[0,2],slot:[1,1],point:[3,2],all:[2,1]},hands:{close:[.5,2],wide:[3,2]},
- style:{play:[1.5,1],score:[1,1],net:[0,1],carry:[.5,1],two:[2,1],home:[3,1],mover:[1.5,1],pshot:[3,2]},want:{quick:[.5,2],hard:[3,2]}};
+/* Technique (hands, load) leads. Play style is only a tie-breaker: a sensor study predicted each player's best kick from hand motion
+   (pmc.ncbi.nlm.nih.gov/articles/PMC9105185), and the bend point follows the bottom hand (twu.tennis-warehouse.com hockeykickpoint).
+   Which way each answer points is retail convention, to be checked against lane tests and sales. */
+const KV={hands:{close:[.5,3],wide:[3,3]},load:{lean:[3,3],snap:[.5,3],sweep:[2,2]},shot:{snap:[.25,2],wrist:[2,1.5],slap:[3,2],mix:[2,1.5]},
+ zone:{tight:[0,1],slot:[1,.5],point:[3,1],all:[2,.5]},style:{play:[1.5,.5],score:[1,.5],net:[0,.5],carry:[.5,.5],two:[2,.5],home:[3,.5],mover:[1.5,.5],pshot:[3,.5]},want:{quick:[.5,1],hard:[3,1]}};
 function kickScores(a,noMid,noUltra){const v=Object.entries(KV).map(([q,t])=>t[a[q]]).filter(Boolean);const lk=M.find(m=>m.id===a.liked);
  if(lk&&KX[lk.k]!=null&&a.want!=="new")v.push([KX[lk.k],a.want==="same"||!a.want?8:3]);if(!v.length)v.push([2,1]);
  const o={};for(const [k,x] of Object.entries(KX)){if(k==="mid"&&noMid||k==="ultra"&&noUltra)continue;o[k]=v.reduce((t,[c,w])=>t+w*Math.max(0,1-Math.abs(x-c)/2),0)}
@@ -904,8 +908,8 @@ function fitCompute(c,a){const wt=+c.wt||0,pos=c.pos||"",kid=c.age==="kid",r={wh
  r.style=STY[a.style]||(a.shot==="slap"||a.zone==="point"?"Power shooter":a.zone==="tight"?"Net-front player":"All-round player");
  const small=kid||wt&&wt<100;r.ks=kickScores(a,small,kid);
  r.kick=["low","hybrid","lowmid","mid","ultra","duo","adaptive"].reduce((b,k)=>(r.ks[k]||0)>(r.ks[b]||0)+1e-6?k:b,"low");
- const lk=M.find(m=>m.id===a.liked);
- r.why.push(`${FKN(r.kick)} kick: ${lk&&lk.k===r.kick&&a.want!=="new"?`same as the ${lk.b} ${lk.m} they like`:(KC.find(x=>x[0]===r.kick)||[,,,""])[3]}`);
+ const lk=M.find(m=>m.id===a.liked),tech=[["hands",{close:"bottom hand high",wide:"bottom hand low"}],["load",{lean:"leans on the stick",snap:"snaps it with the hands",sweep:"long sweep"}]].filter(([q])=>{const t=KV[q][a[q]];return t&&Math.abs(KX[r.kick]-t[0])<=1}).map(([q,w])=>w[a[q]]);
+ r.why.push(`${FKN(r.kick)} kick: ${lk&&lk.k===r.kick&&a.want!=="new"?`same as the ${lk.b} ${lk.m} they like`:`${(KC.find(x=>x[0]===r.kick)||[,,,""])[3]}${tech.length?` Mostly from their technique: ${tech.join(", ")}.`:""}`}`);
  /* length */
  const reach=a.style==="carry"||a.stance==="low"?"chin":["home","pshot"].includes(a.style)||a.zone==="point"?"nose":"chin";r.reach=reach;
  let cut=0;if(a.reach==="above")cut=reach==="nose"?1:2;else if(a.reach==="nose"&&reach==="chin")cut=1;else if(a.reach==="below"||a.reach==="chin"&&reach==="nose")cut=-1;
