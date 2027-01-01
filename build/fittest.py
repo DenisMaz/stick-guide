@@ -47,6 +47,9 @@ with sync_playwright() as p:
     # never more than 10 flex away from the stick they use, unless they're sizing up
     far=pg.evaluate("""([c,A])=>{const o=[];for(const wt of ['110','155','240'])for(const cf of ['55','77','87','100'])for(const bend of ['none','lot','some','dk'])for(const want of ['same','quick','hard','lift','new'])for(const level of ['adult','high']){const r=__fit.fitCompute({...c,wt},{...A,curflex:cf,bend,want,level});if(r.cat==='S'&&r.flex===65||r.cat==='I'&&r.flex===45)continue;if(Math.abs(r.flex-cf)>10)o.push([wt,cf,bend,want,level,r.flex])}return o}""",[C,A])
     if far: fails.append("flex jump "+str(far[:3]))
+    # sizing up a 75 lb kid from 40 flex must not pass half their weight by much; women's models only when asked for
+    x=pg.evaluate("""([c,A])=>{const r=__fit.setFT({c:{...c,wt:'75',ht:`4'8"`,age:'kid'},a:{...A,want:'up',curflex:'40'}});return [r.flex,__fit.fitMatches().some(x=>/women/.test(x.m.m))]}""",[C,A]); print("kid up:",x)
+    if x[0]>40 or x[1]: fails.append("kid sizing up "+str(x))
     saved=pg.evaluate("localStorage.getItem('sfg3fit')")
     e=pg.evaluate("__fit.M.find(m=>/E40/.test(m.m)).id"); x=pg.evaluate(run,[C,{**A,"liked":e}]); print(x)
     if x[:4]!=["I",55,"mid","P28"] or "E40" not in x[4][0][0]: fails.append("Denis's stick: "+str(x))
