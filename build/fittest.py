@@ -44,6 +44,9 @@ with sync_playwright() as p:
     for h,l,ok in (("wide","lean",{"mid"}),("close","lean",{"mid"}),("close","snap",{"low","ultra","duo"}),("wide","snap",{"low","ultra","duo"})):
         ks={pg.evaluate(run,[C,{**A,"hands":h,"load":l,"style":v}])[2] for v in ("play","score","net","carry","home","two")}; print(h,l,ks)
         if not ks<=ok: fails.append("style beat technique "+str(ks))
+    # never more than 10 flex away from the stick they use, unless they're sizing up
+    far=pg.evaluate("""([c,A])=>{const o=[];for(const wt of ['110','155','240'])for(const cf of ['55','77','87','100'])for(const bend of ['none','lot','some','dk'])for(const want of ['same','quick','hard','lift','new'])for(const level of ['adult','high']){const r=__fit.fitCompute({...c,wt},{...A,curflex:cf,bend,want,level});if(r.cat==='S'&&r.flex===65||r.cat==='I'&&r.flex===45)continue;if(Math.abs(r.flex-cf)>10)o.push([wt,cf,bend,want,level,r.flex])}return o}""",[C,A])
+    if far: fails.append("flex jump "+str(far[:3]))
     saved=pg.evaluate("localStorage.getItem('sfg3fit')")
     e=pg.evaluate("__fit.M.find(m=>/E40/.test(m.m)).id"); x=pg.evaluate(run,[C,{**A,"liked":e}]); print(x)
     if x[:4]!=["I",55,"mid","P28"] or "E40" not in x[4][0][0]: fails.append("Denis's stick: "+str(x))

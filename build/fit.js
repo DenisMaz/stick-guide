@@ -53,14 +53,16 @@ function fitCompute(c,a){const wt=+c.wt||0,pos=c.pos||"",kid=c.age==="kid",r={wh
  /* flex: half their weight, then softer or stiffer by level, age, shot. A flex they know and like comes first. */
  const quick=a.shot==="snap"||["net","carry"].includes(a.style),heavy=a.shot==="slap"||["home","pshot"].includes(a.style);
  const soft=a.bend==="none"||a.dislike==="stiff",stiff=a.bend==="lot"||a.dislike==="whippy";
- const byW=wt?wt/2*(a.level==="high"?1:a.level==="comp"?.93:a.level?.87:.93)*(kid?.93:1)*(heavy&&!quick?1.05:quick&&!heavy?.94:1)*(a.hands==="close"?.93:1):null;
+ const byW=wt?wt/2*(a.level==="high"?.96:a.level==="comp"?.93:a.level?.87:.93)*(kid?.93:1)*(heavy&&!quick?1.05:quick&&!heavy?.94:1)*(a.hands==="close"?.93:1):null;
  const adj=soft&&!stiff?.87:stiff&&!soft?1.13:1,cur=+a.curflex||null;let f=null,fw="";
  if(cur&&a.want==="up"){f=Math.max(cur+5,byW?Math.min(byW,cur+15):0);fw=`sizing up from their ${cur}`}
  else if(cur&&a.want==="same"){f=cur*adj;fw=adj===1?`the ${cur} they already like`:`a bit ${adj<1?"softer":"stiffer"} than their ${cur}`}
  else if(cur){f=adj!==1||a.bend==="some"||!byW?cur*adj:(cur+byW)/2;fw=adj!==1?`${adj<1?"softer":"stiffer"} than their ${cur}, because it feels ${adj<1?"too stiff":"too whippy"}`:a.bend==="some"||!byW?`their ${cur} bends right`:`between their ${cur} and the usual flex for their weight`;
   if(a.want==="quick"&&adj===1){f-=5;fw+=", a little softer for a quicker release"}}
  else if(byW){f=byW*adj;fw=`from their weight, level and shot${a.hands==="close"?", a bit softer because hands close together make a stick feel stiffer":""}${adj!==1?`, then ${adj<1?"softer, because their stick barely bends":"stiffer, because their stick feels whippy"}`:""}`}
+ /* 15 flex away from what they play cost speed and accuracy in a 2026 study of 30 juniors (mdpi.com/2673-7078/6/4/99), so move at most 10 at once */
  if(f!=null)f=Math.max(20,Math.min(110,Math.round(f/5)*5));
+ if(f!=null&&cur&&a.want!=="up"&&Math.abs(f-cur)>10){f=Math.round((cur+(f>cur?10:-10))/5)*5;if(Math.abs(f-cur)>10)f+=f>cur?-5:5;notes.push("Moved 10 flex at most from what they use now. A bigger jump can cost speed and accuracy.")}
  /* size: kids by height. Grown players by flex, because under 65 is only made in Intermediate. */
  const grown=!kid&&(hi?hi>=64:c.age==="adult"||wt>=125),sz=wt?fSize(wt):null;
  r.sug=grown?(f==null?"S":f<65?"I":"S"):hi?(hi<52?"Y":hi<60?"J":hi<66?"I":"S"):sz?sz.cat:"";
